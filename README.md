@@ -8,9 +8,6 @@ Style Studio try-ons, and assistants for doctors, advocates and businesses.
 It talks to the server in
 [myassistant-backend](https://github.com/MyAssistantApps/myassistant-backend).
 
-> **This repository is public.** Never commit `google-services.json`,
-> `.env.dev.json`, keystores or any key. `.gitignore` already blocks them,
-> so do not force-add. Secrets live in the team's Bitwarden vault.
 
 ## Version
 
