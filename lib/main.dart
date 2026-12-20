@@ -281,11 +281,20 @@ class AuthGate extends StatefulWidget {
 
 class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   bool get _restoring => AuthGate.splash.value;
+  Timer? _selfCheckPoll;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this); // F1 — relock on background
+    // A self-check asked for while the app stays open (2026-12-20): it used
+    // to wait until the app was left and reopened. The push brings it at
+    // once; this catches a missed push within two minutes.
+    _selfCheckPoll = Timer.periodic(const Duration(minutes: 2), (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(SelfCheck.instance.runIfRequested());
+      }
+    });
     AppLock.instance.addListener(_onAuthChanged);
     AuthService.instance.addListener(_onAuthChanged);
     AuthGate.splash.addListener(_onAuthChanged);
@@ -309,6 +318,7 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _selfCheckPoll?.cancel();
     PhoneGateSkip.active.removeListener(_onAuthChanged);
     AuthGate.splash.removeListener(_onAuthChanged);
     AuthService.instance.removeListener(_onAuthChanged);

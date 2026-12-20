@@ -372,6 +372,7 @@ class ToolServer {
     required List<Map<String, Object?>> tools,
     required Map<String, int> latency,
     int? cutOffAfter,
+    String? cutCause,
     Map<String, int> usage = const {},
     Duration timeout = const Duration(seconds: 5),
   }) async {
@@ -389,6 +390,7 @@ class ToolServer {
           'latency': latency,
           'mode': 'live',
           if (cutOffAfter != null) 'cutOffAfter': cutOffAfter,
+          if (cutCause != null) 'cutCause': cutCause,
           // The model's own token counts for this turn's replies: what the
           // server meters the turn at (an older server ignores it).
           if (usage.isNotEmpty) 'usage': usage,

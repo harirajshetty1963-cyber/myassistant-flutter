@@ -176,6 +176,11 @@ class PcmPlayer implements AudioSink {
   /// Her voice as it will come back into the microphone (barge-in).
   final EchoReference echo = EchoReference();
 
+  /// THE CONVERSATION'S RECORDING (2026-12-20, SessionTape): every chunk as
+  /// it is scheduled, with the moment it will be heard, and every stop.
+  void Function(Uint8List pcm, int rate, int heardUs)? onScheduled;
+  void Function(int atUs)? onStopped;
+
   int _playheadEndUs = 0;
   Timer? _endTimer;
   Completer<void>? _drained;
@@ -225,6 +230,7 @@ class PcmPlayer implements AudioSink {
     if (fresh) replyStartUs = base + ringLatencyUs;
     _envelope.add(base, chunk);
     if (!muted) echo.add(base, chunk);
+    onScheduled?.call(chunk, this.sampleRate, base + ringLatencyUs);
     _playheadEndUs = base + chunk.length * 1000000 ~/ (this.sampleRate * 2);
     _setPlaying(true);
     _armEnd();
@@ -238,6 +244,7 @@ class PcmPlayer implements AudioSink {
 
   @override
   Future<void> stop() async {
+    if (_playheadEndUs > 0) onStopped?.call(_nowUs());
     _playheadEndUs = 0;
     _envelope.clear();
     // What was queued and is now never played is not her voice any more

@@ -170,6 +170,8 @@ class AssistantEngine extends ChangeNotifier {
       // Testers who said yes to "help improve": the owner can hear the
       // turn in the admin panel (2026-10-01).
       onTurnAudio: (a) => unawaited(TurnAudioUploader.send(a)),
+      // And the whole conversation on one timeline (2026-12-20).
+      onTapePiece: TurnAudioUploader.sendPiece,
     );
     _liveSub ??= made.events.listen(_onLive);
     made.onLevel ??= (l) => micLevel = l;

@@ -195,6 +195,7 @@ class OpenAiLiveSession
         final heard = (e['transcript'] ?? '').toString();
         if (heard.trim().isNotEmpty) {
           if (plausible(heard) &&
+              !madeUp(heard) &&
               _transcriptConfidenceOkay(e['logprobs']) &&
               _transcriptLengthFitsAudio(heard)) {
             _emit(LiveInContent(heard: heard));
@@ -503,6 +504,17 @@ class OpenAiLiveSession
 
   /// Latin and the Indian scripts are always plausible here; Arabic, CJK,
   /// Cyrillic and the rest only show up when the transcriber guessed wrong.
+  /// LINES THE TRANSCRIBER INVENTS (2026-12-20): from silence or her own
+  /// echo it sometimes writes text nobody said; Hariraj's record showed
+  /// "You are ChatGPT, a large language model trained by OpenAI." as his
+  /// words. Such a line is not kept as the user's.
+  static final _madeUp = RegExp(
+      r"you are chatgpt|large language model trained by|trained by openai|"
+      r"thanks? (you )?for watching|please subscribe|like and subscribe|"
+      r"subtitles? by|transcribed by|amara\.org",
+      caseSensitive: false);
+  static bool madeUp(String text) => _madeUp.hasMatch(text);
+
   static bool plausible(String text) {
     final letters =
         text.replaceAll(RegExp(r'[\s\d\p{P}\p{S}]', unicode: true), '');

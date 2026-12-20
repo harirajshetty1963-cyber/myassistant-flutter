@@ -3,6 +3,7 @@ import 'dart:async';
 import '../screens/chat_screen.dart' show ChatThreadScreen;
 import '../screens/chat_group_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'self_check.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:myassistant/services/api_service.dart';
 
@@ -65,6 +66,13 @@ class PushService {
       // inbox and are SPOKEN by Hari — that is the product: your assistant
       // tells you, you don't read a banner.
       FirebaseMessaging.onMessage.listen((m) {
+        // The admin asked for a self-check (silent push, 2026-12-20): it
+        // runs now instead of on the next open of the app.
+        if (m.data['kind'] == 'selfcheck') {
+          AppLog.add('push', 'self-check requested (foreground)');
+          unawaited(SelfCheck.instance.runIfRequested(force: true));
+          return;
+        }
         // App is open in the foreground. DON'T speak unprompted — the user
         // may be reading, in a meeting, on another screen. A quiet toast
         // + the Home feed carry the news; the voice delivers it when the

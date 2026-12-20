@@ -45,10 +45,11 @@ class SelfCheck {
   bool _running = false;
   DateTime _lastPoll = DateTime.fromMillisecondsSinceEpoch(0);
 
-  /// The admin asked for a check: run it. Cheap; at most once a minute.
-  Future<void> runIfRequested() async {
+  /// The admin asked for a check: run it. Cheap; at most once a minute,
+  /// unless [force] (the admin's push says a request is waiting).
+  Future<void> runIfRequested({bool force = false}) async {
     if (!AuthService.instance.isSignedIn) return;
-    if (DateTime.now().difference(_lastPoll) < const Duration(minutes: 1)) return;
+    if (!force && DateTime.now().difference(_lastPoll) < const Duration(minutes: 1)) return;
     _lastPoll = DateTime.now();
     await _sendUnsent();
     final r = await ApiService.getJson('/diagnostics/pending');

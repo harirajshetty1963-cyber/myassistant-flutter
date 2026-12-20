@@ -1,11 +1,14 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
 import '../ai/listen.dart' show RecordedAudio;
 import '../ai/live_voice.dart' show LiveTurnAudio;
+import '../ai/session_tape.dart' show TapePiece, SessionTape;
 import '../core/log.dart';
 import 'api_service.dart';
+import 'privacy_prefs_service.dart';
 
 /// HEARING A LIVE TURN (2026-10-01). The fast voice runs phone ↔ Gemini,
 /// so the server never hears it; the owner needs to, for the testers who
@@ -81,6 +84,52 @@ class TurnAudioUploader {
       }
     } catch (e) {
       AppLog.add('live', 'turn audio not uploaded: ${e.runtimeType}');
+    }
+  }
+
+  /// When the server last said it keeps nothing for this account: pieces
+  /// are not sent again for a while (2 MB each, for nothing).
+  static DateTime? _declinedAt;
+
+  /// One piece of the whole conversation (SessionTape, 2026-12-20). True
+  /// when it needs no retry: stored, declined, or not wanted at all.
+  static Future<bool> sendPiece(TapePiece p) async {
+    if (!enabled()) return true;
+    final prefs = PrivacyPrefsService.instance;
+    if (prefs.loaded && !prefs.isOn) return true;
+    final d = _declinedAt;
+    if (d != null && DateTime.now().difference(d) < const Duration(minutes: 10)) return true;
+    try {
+      final req = http.MultipartRequest(
+          'POST', Uri.parse('${ApiService.baseUrl}/ai/session-audio'))
+        ..headers.addAll(Map.of(ApiService.authHeaders)..remove('Content-Type'))
+        ..fields['tape_id'] = p.tapeId
+        ..fields['piece'] = p.piece.toString()
+        ..fields['offset_ms'] = p.offsetMs.toString()
+        ..fields['started_at'] = p.startedAt.millisecondsSinceEpoch.toString()
+        ..fields['rate'] = SessionTape.rate.toString()
+        ..fields['events'] = jsonEncode(p.events);
+      if (p.conversationId != null) req.fields['conversation_id'] = p.conversationId!;
+      if (p.pcm.isNotEmpty) {
+        req.files.add(http.MultipartFile.fromBytes('audio', p.pcm, filename: 'piece.pcm'));
+      }
+      final res = await req.send().timeout(const Duration(seconds: 40));
+      if (res.statusCode == 204) {
+        _declinedAt = DateTime.now();
+        AppLog.add('live', 'conversation audio declined (help improve is off)');
+        return true;
+      }
+      if (res.statusCode == 200) {
+        _declinedAt = null;
+        AppLog.add('live', 'conversation audio piece ${p.piece} uploaded (${p.pcm.length ~/ 1024} KB)');
+        return true;
+      }
+      AppLog.add('live', 'conversation audio piece ${p.piece} not uploaded: ${res.statusCode}');
+      // A refused piece (400) would be refused again.
+      return res.statusCode >= 400 && res.statusCode < 500 && res.statusCode != 401 && res.statusCode != 429;
+    } catch (e) {
+      AppLog.add('live', 'conversation audio piece ${p.piece} not uploaded: ${e.runtimeType}');
+      return false;
     }
   }
 

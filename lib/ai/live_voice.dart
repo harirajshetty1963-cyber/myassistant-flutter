@@ -47,6 +47,7 @@ import '../services/audio/barge_in.dart';
 import '../services/audio/mic_stats.dart';
 import '../services/audio/mic_stream.dart';
 import '../services/audio/pcm_player.dart';
+import 'session_tape.dart';
 import 'brain.dart';
 import 'config.dart';
 import 'json_schema.dart';
@@ -528,6 +529,9 @@ class _LiveTurn {
   bool spoke = false;
   bool serverDone = false;
   bool interrupted = false;
+
+  /// Why she was cut off (voice, button, closed, dropped, server).
+  String? cutCause;
   bool nudged = false;
   bool finished = false;
   int? cutOffAfter;
@@ -560,6 +564,7 @@ class LiveVoice {
     this.timeouts = const LiveTimeouts(),
     bool Function()? enabled,
     this.onTurnAudio,
+    this.onTapePiece,
   })  : _connector = connector,
         _server = server,
         _brain = brain,
@@ -575,6 +580,7 @@ class LiveVoice {
     required PcmPlayer player,
     Future<Map<String, Object?>> Function()? deviceContext,
     void Function(LiveTurnAudio audio)? onTurnAudio,
+    Future<bool> Function(TapePiece piece)? onTapePiece,
   }) =>
       LiveVoice(
         connector: OpenAiLiveConnector(),
@@ -583,6 +589,7 @@ class LiveVoice {
         player: player,
         deviceContext: deviceContext,
         onTurnAudio: onTurnAudio,
+        onTapePiece: onTapePiece,
       );
 
   final LiveConnector _connector;
@@ -598,6 +605,11 @@ class LiveVoice {
   /// Given both halves of each recorded turn's audio (review uploads);
   /// null keeps nothing beyond the utterance the revive path needs.
   void Function(LiveTurnAudio audio)? onTurnAudio;
+
+  /// The whole conversation's recording, in pieces (SessionTape, review
+  /// uploads); null records nothing.
+  Future<bool> Function(TapePiece piece)? onTapePiece;
+  SessionTape? _tape;
   final LiveTimeouts timeouts;
 
   final _events = StreamController<LiveEvent>.broadcast();
@@ -1122,7 +1134,44 @@ class LiveVoice {
     }
     _armMicWatch();
     _armCap();
+    _openTape();
     return true;
+  }
+
+  /// One recording for the whole conversation (pause and resume included).
+  void _openTape() {
+    final send = onTapePiece;
+    if (send == null || _tape != null) return;
+    final now = _now();
+    final tape = _tape = SessionTape(
+      id: '${DateTime.now().millisecondsSinceEpoch}-${now % 1000003}',
+      startUs: now,
+      send: send,
+    )..startTimer();
+    tape.event('start', now);
+    _player.onScheduled = (pcm, rate, heardUs) {
+      tape.conversationId ??= _sid;
+      tape.her(pcm, rate, heardUs);
+    };
+    _player.onStopped = tape.herStopped;
+  }
+
+  Future<void> _closeTape() async {
+    final tape = _tape;
+    if (tape == null) return;
+    _tape = null;
+    _player.onScheduled = null;
+    _player.onStopped = null;
+    tape.conversationId ??= _sid;
+    await tape.close(_now());
+  }
+
+  /// Marks [t] as cut off and says why (the server log, the admin panel's
+  /// transcript and the recording's timeline all show [cause]).
+  void _cut(_LiveTurn t, String cause) {
+    if (!t.interrupted) t.cutCause = cause;
+    t.interrupted = true;
+    _tape?.event('cut', _now(), cause);
   }
 
   Future<bool> _openMic() => _mic.start(_onMic,
@@ -1277,7 +1326,7 @@ class LiveVoice {
     if (s case final CancellableReply c) c.cancelReply();
     if (answering) _truncateHeard(t);
     if (answering) {
-      t.interrupted = true;
+      _cut(t, 'button: the Interrupt button');
       t.cutOffAfter ??= _heardChars(t);
       _dropOutput = !t.serverDone;
     }
@@ -1319,7 +1368,7 @@ class LiveVoice {
     final t = _turn;
     if (t != null && !t.finished) {
       t.tools?.cancel();
-      if (t.answered) t.interrupted = true;
+      if (t.answered) _cut(t, 'closed: the conversation was ended while she spoke');
       _finish(t, quiet: true);
     }
     _turn = null;
@@ -1327,6 +1376,7 @@ class LiveVoice {
       _micOn = false;
       await _mic.stop();
     }
+    unawaited(_closeTape());
     await _closeSession();
     _backlog.clear();
     _cancelledIds.clear();
@@ -1374,6 +1424,7 @@ class LiveVoice {
     final ms = MicStream.msOf(c);
     final now = _now();
     _lastFrameUs = now;
+    _tape?.mic(c, now);
     if (_capFromUs == null) _armCap();
     if (_managerHold) {
       _send(Uint8List(c.length));
@@ -1440,8 +1491,25 @@ class LiveVoice {
       _send(Uint8List(c.length));
       return;
     }
+    // HER FIRST SECOND IS HERS (2026-12-20): Hariraj's recordings showed
+    // replies cut after two to six words with no words from him at all
+    // ("—"): her own voice, coming back loud before the leak was matched,
+    // passed for his. Talking over her still works a moment later, and the
+    // Interrupt button always does.
+    final began = _player.replyStartUs;
+    if (began != null && now - began < bargeGraceUs) {
+      final why = 'voice in her first ${bargeGraceUs ~/ 1000} ms: '
+          '${BargeInWatch.detector.describeLast()}';
+      AppLog.add('live', 'barge-in ignored, $why');
+      _tape?.event('ignored', now, why);
+      _send(Uint8List(c.length));
+      return;
+    }
     _bargeIn(now, said);
   }
+
+  /// How long after her voice starts it cannot be stopped by voice.
+  static int bargeGraceUs = 1000000;
 
   /// How much of her reply [t] had been heard, in ms of its audio.
   int _heardMs(_LiveTurn t) {
@@ -1483,7 +1551,8 @@ class LiveVoice {
     MicStats.echoCoupling = BargeInWatch.detector.coupling;
     final t = _turn;
     if (t != null && !t.finished) {
-      t.interrupted = true;
+      _cut(t, 'voice: ${BargeInWatch.detector.describeLast()}, '
+          '${_heardMs(t)} ms into her reply');
       t.cutOffAfter ??= _heardChars(t);
       _dropOutput = !t.serverDone;
     }
@@ -1532,6 +1601,7 @@ class LiveVoice {
   }
 
   void _onOnset(int now, List<List<int>> leadIn) {
+    _tape?.event('heard', now);
     final cur = _turn;
     if (cur != null &&
         !cur.finished &&
@@ -1826,6 +1896,7 @@ class LiveVoice {
     unawaited(_player.play(pcm, sampleRate: rate).catchError((Object _) {}));
     if (first) {
       t.playUs = _player.replyStartUs;
+      _tape?.event('reply', t.playUs ?? _now());
       _emit(const LiveSpeaking());
     }
   }
@@ -1835,7 +1906,7 @@ class LiveVoice {
     final t = _turn;
     if (t == null || t.finished || !t.answered) return;
     // Live heard the owner over her: never keep talking over them.
-    t.interrupted = true;
+    _cut(t, 'server: OpenAI heard speech over her');
     t.cutOffAfter ??= _heardChars(t);
     unawaited(_player.stop());
     _emit(const LiveInterrupted());
@@ -2203,6 +2274,7 @@ class LiveVoice {
         tools: toolLogForServer(t.tools?.toolLog ?? const []),
         latency: t.latency(),
         cutOffAfter: t.interrupted ? (t.cutOffAfter ?? 0) : null,
+        cutCause: t.interrupted ? (t.cutCause ?? 'unknown') : null,
         usage: usage,
         timeout: timeouts.record,
       );
@@ -2334,7 +2406,7 @@ class LiveVoice {
           t.speechMs >= _deafSpeechMs) {
         line = missedLine;
       }
-      if (t.answered) t.interrupted = true;
+      if (t.answered) _cut(t, 'dropped: $reason');
       _finish(t, quiet: true, record: words == null);
     }
     _emit(LiveFallback(

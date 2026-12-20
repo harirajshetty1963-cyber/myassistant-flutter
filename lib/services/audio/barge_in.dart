@@ -88,6 +88,19 @@ class BargeInDetector {
   /// Barge-ins confirmed since the app started (for the diagnostics report).
   int confirmed = 0;
 
+  ({double mic, double bar, double echo, double coupling, double room, int held})? _last;
+
+  /// The numbers behind the last confirmed interruption, for the logs and
+  /// the recording's timeline: what the mic heard, the bar it beat, her
+  /// predicted echo and this phone's measured leak.
+  String describeLast() {
+    final l = _last;
+    if (l == null) return 'no measurement';
+    String f(double v) => v.toStringAsFixed(3);
+    return 'mic ${f(l.mic)} over bar ${f(l.bar)} for ${l.held} ms '
+        '(her echo ${f(l.echo)}, leak ${f(l.coupling)}, room ${f(l.room)})';
+  }
+
   /// How much of her voice comes back into the microphone, per unit of her
   /// level. 0 before anything is learnt.
   double get coupling {
@@ -176,6 +189,7 @@ class BargeInDetector {
       _runMs += ms;
       _forgiven = false;
       if (_runMs >= holdMs) {
+        _last = (mic: mic, bar: bar, echo: echo, coupling: c, room: room, held: _runMs);
         resetRun();
         confirmed++;
         return true;
