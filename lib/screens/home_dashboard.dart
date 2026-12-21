@@ -5,6 +5,7 @@ import '../design/dock_metrics.dart';
 import '../design/motion.dart';
 import '../design/neon_tokens.dart';
 import '../features/home/home_cards.dart';
+import '../features/home/inbox_triage_card.dart';
 import '../features/home/promises_card.dart';
 import '../features/home/quote_cards_sheet.dart';
 import '../features/home/quote_of_day.dart';
@@ -178,6 +179,9 @@ class HomeDashboard extends StatelessWidget {
             // YOUR PROMISES (Promise Keeper, 2026-12): what the user said
             // they would do, soonest first; hidden when there is none.
             const PromisesCard(),
+            // YOUR INBOX (2026-12-21): mail that needs a reply and mail
+            // nobody answered; hidden without a mailbox or the route.
+            const InboxTriageCard(),
           ],
         );
       },

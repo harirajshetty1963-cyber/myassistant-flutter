@@ -11,6 +11,8 @@ import '../../../core/store_build.dart';
 import '../../home/quick_app_store.dart';
 import '../../home/ride_strip.dart';
 import '../../home/order_strip.dart';
+import '../../home/inbox_triage_card.dart';
+import '../../../widgets/slot_picker_sheet.dart';
 import 'contact_pick.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -661,11 +663,29 @@ class AssistantEngine extends ChangeNotifier {
   /// calendar, and the panel says so rather than looking complete.
   List<String> scheduleFailed = const [];
 
+  /// True when the panel holds the AI DAY PLAN (plan_day, 2026-12-21)
+  /// rather than the day's commitments: same sheet, time blocks instead of
+  /// appointments, and a one-line note of advice for the day.
+  bool schedulePlan = false;
+  String schedulePlanNote = '';
+
+  /// "14:30" → "2:30 pm", the way the schedule panel shows times.
+  static String _clock12(String hhmm) {
+    final m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(hhmm.trim());
+    if (m == null) return hhmm;
+    final h = int.parse(m.group(1)!);
+    final min = m.group(2)!;
+    final h12 = h % 12 == 0 ? 12 : h % 12;
+    return '$h12:$min ${h < 12 ? 'am' : 'pm'}';
+  }
+
   void clearSchedule() {
     if (scheduleItems.isEmpty) return;
     scheduleItems = const [];
     scheduleDay = '';
     scheduleFailed = const [];
+    schedulePlan = false;
+    schedulePlanNote = '';
     notifyListeners();
   }
 
@@ -3485,6 +3505,64 @@ class AssistantEngine extends ChangeNotifier {
         scheduleFailed = ((e['failed'] as List?) ?? const [])
             .whereType<String>()
             .toList(growable: false);
+        schedulePlan = false;
+        schedulePlanNote = '';
+        break;
+
+      case 'show_day_plan':
+        // THE AI DAY PLAN, in the schedule's own sheet. Each block becomes a
+        // row: its start time in the time column, its end under the title.
+        {
+          final plan = (e['plan'] as Map?)?.cast<String, dynamic>() ?? const {};
+          scheduleItems = ((plan['blocks'] as List?) ?? const [])
+              .whereType<Map>()
+              .map((b) => b.cast<String, dynamic>())
+              .map((b) => ScheduleItem(
+                    kind: (b['kind'] as String?) ?? 'task',
+                    title: (b['title'] as String?) ?? '',
+                    time: _clock12((b['start'] as String?) ?? ''),
+                    note: (b['end'] as String?)?.isNotEmpty == true
+                        ? 'Until ${_clock12(b['end'] as String)}'
+                        : '',
+                    source: 'plan',
+                  ))
+              .where((x) => x.title.isNotEmpty)
+              .toList(growable: false);
+          scheduleDay = 'today';
+          scheduleFailed = ((plan['failed'] as List?) ?? const [])
+              .whereType<String>()
+              .toList(growable: false);
+          schedulePlan = true;
+          schedulePlanNote = (plan['note'] as String?)?.trim() ?? '';
+        }
+        break;
+
+      case 'show_slots':
+        // FIND A TIME: three free slots as chips. A tap goes back to the
+        // assistant as words, so the booking takes the normal approval.
+        {
+          final slots = ((e['slots'] as List?) ?? const [])
+              .whereType<Map>()
+              .map((m) => SlotOption.fromJson(m.cast<String, dynamic>()))
+              .whereType<SlotOption>()
+              .toList(growable: false);
+          final ctx = AvatarMessageService.navigatorKey.currentContext;
+          if (slots.isNotEmpty && ctx != null && _foreground) {
+            unawaited(SlotPickerSheet.show(
+              ctx,
+              slots: slots,
+              who: (e['with'] as String?)?.trim() ?? '',
+              title: (e['title'] as String?)?.trim() ?? '',
+              durationMin: (e['durationMin'] as num?)?.toInt() ?? 30,
+              ask: askAssistant,
+            ));
+          }
+        }
+        break;
+
+      case 'show_inbox_triage':
+        // The Home card re-reads the sorted inbox the tool just made.
+        InboxTriageCard.refresh.value++;
         break;
 
       case 'check_for_update':

@@ -59,6 +59,12 @@ class _SchedulePanelState extends State<SchedulePanel> {
     // Goes through the ordinary turn pipeline, so whatever the assistant
     // knows about this person or this meeting is in the conversation
     // afterwards and follow-up questions just work.
+    if (item.source == 'plan' && item.kind != 'meeting') {
+      // A block of the day plan: help getting it started, not a briefing.
+      engine.askAssistant('Help me get started on "${item.title}" '
+          '(planned for ${item.time.toLowerCase()}).');
+      return;
+    }
     final who = item.who.isNotEmpty ? item.who : item.title;
     engine.askAssistant('Tell me about $who — what do I need to know '
         'before ${item.time.toLowerCase()}?');
@@ -70,6 +76,12 @@ class _SchedulePanelState extends State<SchedulePanel> {
         'patient' => Icons.medical_information_rounded,
         'client' => Icons.badge_rounded,
         'reminder' => Icons.alarm_rounded,
+        // Day-plan blocks (plan_day, 2026-12-21).
+        'focus' => Icons.center_focus_strong_rounded,
+        'break' => Icons.free_breakfast_rounded,
+        'admin' => Icons.inbox_rounded,
+        'task' => Icons.task_alt_rounded,
+        'personal' => Icons.self_improvement_rounded,
         _ => Icons.schedule_rounded,
       };
 
@@ -124,6 +136,8 @@ class _SchedulePanelState extends State<SchedulePanel> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _header(items.length),
+                            if (engine.schedulePlan && engine.schedulePlanNote.isNotEmpty)
+                              _planNote(engine.schedulePlanNote),
                             if (engine.scheduleFailed.isNotEmpty) _incomplete(),
                             Flexible(
                               child: ListView.separated(
@@ -155,8 +169,11 @@ class _SchedulePanelState extends State<SchedulePanel> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              // The count IS the answer to "how many do I have".
-              n == 1 ? '1 item $day' : '$n items $day',
+              // The count IS the answer to "how many do I have". A day plan
+              // is a plan, not a count of commitments.
+              engine.schedulePlan
+                  ? 'Your plan for $day'
+                  : (n == 1 ? '1 item $day' : '$n items $day'),
               style: GoogleFonts.interTight(
                 color: Neon.textHi,
                 fontSize: 19,
@@ -165,10 +182,50 @@ class _SchedulePanelState extends State<SchedulePanel> {
               ),
             ),
           ),
+          if (engine.schedulePlan)
+            // One tap re-plans: a meeting moved, or the morning went sideways.
+            TextButton.icon(
+              onPressed: () => engine.askAssistant('Re-plan my day.'),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              icon: Icon(Icons.refresh_rounded, size: 18, color: Neon.cyanInk),
+              label: Text(
+                'Re-plan',
+                style: GoogleFonts.interTight(
+                  color: Neon.cyanInk,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           IconButton(
             onPressed: _close,
             icon: Icon(Icons.close_rounded, color: Neon.textLo),
             tooltip: 'Close',
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The plan's one line of advice for the day.
+  Widget _planNote(String note) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.lightbulb_outline_rounded, size: 15, color: Neon.cyanInk),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              note,
+              style: GoogleFonts.interTight(
+                color: Neon.textLo,
+                fontSize: 13,
+                height: 1.35,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
