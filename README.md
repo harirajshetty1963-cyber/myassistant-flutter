@@ -6,7 +6,7 @@ reminders and a calendar, documents, meetings, a shopping list, news,
 Style Studio try-ons, and assistants for doctors, advocates and businesses.
 
 It talks to the server in
-[myassistant-backend](https://github.com/MyAssistantApps/myassistant-backend).
+[myassistant-backend](https://github.com/harirajshetty1963-cyber/myassistant-backend).
 
 
 ## Version
@@ -57,7 +57,7 @@ The quickest path sets up the app **and** the backend. It is the same
 `setup.sh` in both repositories:
 
 ```bash
-git clone https://github.com/MyAssistantApps/myassistant-flutter.git
+git clone https://github.com/harirajshetty1963-cyber/myassistant-flutter.git
 cd myassistant-flutter
 ./setup.sh            # full setup, then backend + app running on the phone
 ./setup.sh --no-run   # set everything up, start nothing
