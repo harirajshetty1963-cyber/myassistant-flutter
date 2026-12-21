@@ -243,7 +243,9 @@ class ApiService {
         if (r.statusCode == 402) {
           try {
             final d = jsonDecode(r.body);
-            if (d is Map && d['error'] is String) onPaymentRequired?.call(d['error'] as String);
+            if (d is Map && d['error'] is String && d['code'] != 'budget_exceeded') {
+              onPaymentRequired?.call(d['error'] as String);
+            }
           } catch (_) {}
         }
         return null;
@@ -839,11 +841,15 @@ class ApiService {
   static void checkQuota(int statusCode, String body) {
     if (statusCode != 402) return;
     String msg = 'You have reached your plan limit.';
+    var serverLimit = false;
     try {
-      msg = (jsonDecode(body)['error'] as String?) ?? msg;
+      final d = jsonDecode(body);
+      msg = (d['error'] as String?) ?? msg;
+      serverLimit = d['code'] == 'budget_exceeded';
     } catch (_) {}
-    // The same "Add Credits" notice as every other 402 (2026-12-12).
-    onPaymentRequired?.call(msg);
+    // The same "Add Credits" notice as every other 402 (2026-12-12), but
+    // not for the server's own daily spend limit, which is not the wallet.
+    if (!serverLimit) onPaymentRequired?.call(msg);
     throw QuotaExceeded(msg);
   }
 
