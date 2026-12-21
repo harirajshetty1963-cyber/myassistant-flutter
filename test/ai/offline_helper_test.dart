@@ -169,12 +169,12 @@ void main() {
       expect(await helper.tryAnswer(''), isNull);
     });
 
-    test('offline: connect to the internet; credits out: recharge the wallet', () async {
+    test('offline: connect to the internet; credits out: never "recharge", try later', () async {
       expect(await helper.answer('write me a poem', OfflineReason.offline), OfflineHelper.offlineLine);
-      expect(await helper.answer('write me a poem', OfflineReason.walletEmpty), OfflineHelper.rechargeLine);
+      expect(await helper.answer('write me a poem', OfflineReason.walletEmpty), OfflineHelper.laterLine);
       // Our own credits gone: the user is not asked to pay for our problem.
       expect(await helper.answer('write me a poem', OfflineReason.unavailable), OfflineHelper.laterLine);
-      expect(OfflineHelper.rechargeLine, contains('recharge your wallet'));
+      expect(OfflineHelper.laterLine, isNot(contains('recharge')));
       expect(await helper.answer('write me a poem', OfflineReason.unknown), isNull);
       expect(await helper.answer('open swiggy', OfflineReason.unknown), 'Opening Swiggy.');
     });

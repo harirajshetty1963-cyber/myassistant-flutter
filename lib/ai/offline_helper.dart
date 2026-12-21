@@ -10,7 +10,7 @@
 ///   • "what is 25 times 4" — simple sums.
 ///
 /// Anything else gets one honest line: offline → connect to the internet;
-/// otherwise → please recharge your wallet. The words are matched by plain
+/// otherwise → please try again a little later (never "recharge"). The words are matched by plain
 /// rules (no model), in English, with the common Hindi and Kannada words
 /// for "open" and "remind".
 library;
@@ -65,8 +65,6 @@ class OfflineHelper {
   static const offlineLine =
       'I am offline right now. I can still open apps, set reminders, alarms and timers, '
       'tell the time and do quick sums. Please connect to the internet for anything else.';
-  static const rechargeLine =
-      'I am unable to answer that right now. Please recharge your wallet to continue.';
   static const laterLine =
       'I am unable to answer that right now. I can still open apps, set reminders, alarms and timers, '
       'tell the time and do quick sums. Please try again a little later for anything else.';
@@ -94,7 +92,8 @@ class OfflineHelper {
       await tryAnswer(words) ??
       switch (reason) {
         OfflineReason.offline => offlineLine,
-        OfflineReason.walletEmpty => rechargeLine,
+        // Never "recharge your wallet" (owner, 2026-12-21).
+        OfflineReason.walletEmpty => laterLine,
         OfflineReason.unavailable => laterLine,
         OfflineReason.unknown => null,
       };

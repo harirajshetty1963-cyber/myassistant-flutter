@@ -52,7 +52,7 @@ void main() {
 
   test('the reason for each failure', () {
     expect(AssistantBrain.offlineReasonFor(ServerModelException(429, 'insufficient_quota')), OfflineReason.unavailable);
-    expect(AssistantBrain.offlineReasonFor(ServerModelException(402, 'wallet')), OfflineReason.walletEmpty);
+    expect(AssistantBrain.offlineReasonFor(ServerModelException(402, 'wallet')), OfflineReason.unavailable);
     expect(AssistantBrain.offlineReasonFor(ServerModelException(502, 'bad gateway')), OfflineReason.unavailable);
     // The server's own limits are not the wallet: never "recharge" (2026-12-21).
     expect(AssistantBrain.offlineReasonFor(ServerModelException(402,
@@ -63,7 +63,7 @@ void main() {
     expect(AssistantBrain.offlineReasonFor(ServerModelException(402, "HD voice is part of the paid plans. The phone's voice is used instead.")),
         OfflineReason.unavailable);
     expect(AssistantBrain.offlineReasonFor(ServerModelException(402,
-        'You have used your credits for today. Add credits in Wallet, or continue tomorrow.')), OfflineReason.walletEmpty);
+        'You have used your credits for today. Add credits in Wallet, or continue tomorrow.')), OfflineReason.unavailable);
     expect(AssistantBrain.offlineReasonFor(const SocketException('no route')), OfflineReason.offline);
     expect(AssistantBrain.offlineReasonFor(ServerModelException(400, 'bad request')), isNull);
     expect(AssistantBrain.offlineReasonFor(ServerModelException(0, 'could not be processed')), OfflineReason.unknown);
@@ -85,7 +85,7 @@ void main() {
 
   test("the user's wallet empty (402): the phone answers with that reason", () async {
     final events = await _brain(ServerModelException(402, 'credits')).turn(text: 'open swiggy').toList();
-    expect(asked.single.$2, OfflineReason.walletEmpty);
+    expect(asked.single.$2, OfflineReason.unavailable, reason: 'never the recharge line');
     expect(events.whereType<BrainFinalText>(), isNotEmpty);
   });
 

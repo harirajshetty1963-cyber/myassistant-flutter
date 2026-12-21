@@ -243,7 +243,9 @@ class ApiService {
         if (r.statusCode == 402) {
           try {
             final d = jsonDecode(r.body);
-            if (d is Map && d['error'] is String && d['code'] != 'budget_exceeded') {
+            // Voice refusals (/ai/…) are quiet: the standard or phone voice
+            // simply carries on, with no "Add Credits" notice (2026-12-21).
+            if (d is Map && d['error'] is String && d['code'] != 'budget_exceeded' && !path.startsWith('/ai/')) {
               onPaymentRequired?.call(d['error'] as String);
             }
           } catch (_) {}

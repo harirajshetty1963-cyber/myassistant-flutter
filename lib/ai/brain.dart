@@ -359,29 +359,16 @@ class AssistantBrain {
   /// (main.dart); null leaves the plain error.
   static Future<String?> Function(String words, OfflineReason reason)? offlineAnswer;
 
-  /// Is this 402 body the wallet saying the person is out of credits?
-  static bool isWalletRefusal(String body) {
-    final b = body.toLowerCase();
-    if (b.contains('budget_exceeded') || b.contains('daily usage limit') || b.contains('"saver"') ||
-        b.contains('hd voice')) {
-      return false;
-    }
-    return b.contains('credit') || b.contains('wallet');
-  }
-
   /// Why [e] means the AI cannot answer now, or null for any other failure.
   static OfflineReason? offlineReasonFor(Object e) {
     final code = BrainError.from(e).code;
     if (code == 'offline') return OfflineReason.offline;
     if (code == 'timeout' && NetStatus.instance.state.value == NetState.offline) return OfflineReason.offline;
-    // Only the wallet's own refusal (its words name credits) asks for a
-    // recharge. Other 402s are the server's daily spend limit
-    // ("budget_exceeded") or HD voice not on the plan ("saver"): neither is
-    // the person's wallet, so they get the "try again later" line
-    // (2026-12-21: an unlimited client was told to recharge every evening).
-    if (e is ServerModelException && e.status == 402) {
-      return isWalletRefusal(e.body) ? OfflineReason.walletEmpty : OfflineReason.unavailable;
-    }
+    // THE ANSWER NEVER STOPS FOR CREDITS (owner, 2026-12-21): the server no
+    // longer refuses a reply for an empty wallet (credits only buy the HD
+    // voice), so any 402 here is a server limit: the phone does what it can
+    // and otherwise says "try again a little later", never "recharge".
+    if (e is ServerModelException && e.status == 402) return OfflineReason.unavailable;
     if (e is ServerModelException && (e.status == 429 || e.status >= 500)) {
       return OfflineReason.unavailable;
     }

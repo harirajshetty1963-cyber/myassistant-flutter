@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../../ai/config.dart';
+import '../../ai/hd_voice.dart';
 import '../../services/api_service.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────
@@ -362,6 +366,12 @@ class WalletService {
     if (j == null) return null;
     final s = WalletSummary.fromJson(j);
     summary.value = s;
+    // Credits back (a recharge, a new month): the HD voice returns at once,
+    // not after the 30-minute hold of an earlier refusal (2026-12-21).
+    if (s.enforced && s.total > 0 && HdVoice.refusedAt.value != null) {
+      HdVoice.refusedAt.value = null;
+      unawaited(AiConfigStore.instance.refresh().then((_) {}, onError: (_) {}));
+    }
     return s;
   }
 
