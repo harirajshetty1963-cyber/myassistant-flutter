@@ -3,7 +3,8 @@ name: Flutter CI
 on:
   pull_request:
   push:
-    branches: ["**"]
+    # development-no-app is the owner's save branch: no Actions run there.
+    branches: ["**", "!development-no-app"]
 
 jobs:
   check:
