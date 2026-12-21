@@ -28,7 +28,7 @@ class ApiService {
   /// api.hariassistant.tech to myassistant.wishme.today; 2026-11-14 to
   /// backend.envisionsit.in (the Docker VPS, see backend deploy/docker-vps);
   /// 2026-12-12 to api.myassistantapp.tech, the owner's own domain, on the
-  /// new VPS (the old one only forwards backend.envisionsit.in there).
+  /// new VPS. 2026-12-21: backend.envisionsit.in and the old VPS retired.
   static String get _defaultBaseUrl {
     if (_envBaseUrl.isNotEmpty) return _envBaseUrl;
     return 'https://api.myassistantapp.tech';
@@ -67,9 +67,9 @@ class ApiService {
   static const ownDomains = <String>[
     'myassistantapp.tech',
     '200-97-184-110.sslip.io',
-    // Previous servers, kept so saved overrides and older builds still work.
-    'envisionsit.in',
-    '189-72-146-77.sslip.io',
+    // The old servers (envisionsit.in, 189-72-146-77.sslip.io) are retired
+    // (2026-12-21): a saved override to one is ignored, so the app falls
+    // back to the default.
   ];
 
   /// Load a saved runtime override (called once at app start).

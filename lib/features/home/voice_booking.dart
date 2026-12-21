@@ -357,7 +357,7 @@ VoiceListener bookingListener() {
 /// Speak to book thinks and speaks with the same AI as the main assistant
 /// (2026-11-22, Manish: "don't use Gemini, use OpenAI for the booking
 /// too"): the app's model port, which follows /ai/config — the backend
-/// serves OpenAI (backend.envisionsit.in, src/ai/config.js), so the words
+/// serves OpenAI (api.myassistantapp.tech, src/ai/config.js), so the words
 /// go to our server's OpenAI and the replies come back in the assistant's
 /// OpenAI voice. (An earlier build called Gemini directly while the old
 /// server's OpenAI key was failing.)

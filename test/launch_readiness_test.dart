@@ -25,15 +25,13 @@ void main() {
       expect(ok('https://dev.200-97-184-110.sslip.io'), isTrue);
       expect(ok('https://api.myassistantapp.tech.evil.example.com'), isFalse);
       expect(ok('https://evilmyassistantapp.tech'), isFalse);
-      expect(ok('https://backend.envisionsit.in'), isTrue);
-      expect(ok('https://dev.backend.envisionsit.in'), isTrue);
-      expect(ok('https://dev.189-72-146-77.sslip.io'), isTrue);
+      // Retired servers are no longer followed.
+      expect(ok('https://backend.envisionsit.in'), isFalse);
+      expect(ok('https://dev.189-72-146-77.sslip.io'), isFalse);
       // A stranger's server never receives the session token.
       expect(ok('https://evil.example.com'), isFalse);
-      expect(ok('https://backend.envisionsit.in.evil.example.com'), isFalse);
-      expect(ok('https://evilenvisionsit.in'), isFalse);
-      expect(ok('https://user:pass@backend.envisionsit.in'), isFalse);
-      expect(ok('http://backend.envisionsit.in'), isFalse, reason: 'https only');
+      expect(ok('https://user:pass@api.myassistantapp.tech'), isFalse);
+      expect(ok('http://api.myassistantapp.tech'), isFalse, reason: 'https only');
       expect(ok('not a url'), isFalse);
       expect(ok(''), isFalse);
     });
