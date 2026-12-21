@@ -7,6 +7,7 @@ import '../design/neon_tokens.dart';
 import '../features/home/home_cards.dart';
 import '../features/home/inbox_triage_card.dart';
 import '../features/home/promises_card.dart';
+import '../features/wallet/credits_chip.dart';
 import '../features/home/quote_cards_sheet.dart';
 import '../features/home/quote_of_day.dart';
 import '../widgets/call_led.dart';
@@ -114,6 +115,8 @@ class HomeDashboard extends StatelessWidget {
                   ),
                 ),
                 // The agents' hexagon was removed (owner, 2026-11-04).
+                // Credits, always in sight (owner, 2026-12-21).
+                const CreditsChip(),
                 _SearchRing(
                   onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const SearchScreen())),

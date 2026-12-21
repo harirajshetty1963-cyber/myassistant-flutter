@@ -113,7 +113,10 @@ jobs:
             echo "name=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_OUTPUT"
             echo "→ build number given: ${{ inputs.code }}"; exit 0
           fi
-          current=$(curl -fsS -m 30 --retry 4 --retry-delay 5 --retry-all-errors "$BACKEND/config" | python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("latestVersionCode") or 0))')
+          # Wait up to 10 minutes for the live server: a backend deploy
+          # restarts it, and pushes to both repos land together (2026-12-21).
+          wait_code() { for i in $(seq 1 40); do v=$(curl -fsS -m 20 "$1/config" 2>/dev/null | python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("latestVersionCode") or 0))' 2>/dev/null) && [ "${v:-0}" -gt 0 ] && { echo "$v"; return 0; }; echo "waiting for $1 ($i)" >&2; sleep 15; done; return 1; }
+          current=$(wait_code "$BACKEND") || { echo "::error::could not read latestVersionCode from $BACKEND"; exit 1; }
           # Above any preview build too (preview.yml), so a release always
           # installs over the preview on the owner's phone. Dev down → 0.
           dev=$(curl -fsS -m 30 --retry 2 --retry-delay 5 --retry-all-errors "$DEV_BACKEND/config" 2>/dev/null | python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("latestVersionCode") or 0))' 2>/dev/null || echo 0)

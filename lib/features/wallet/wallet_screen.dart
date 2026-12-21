@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/store_build.dart';
@@ -123,9 +122,8 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
   /// A payment being confirmed after its page closed.
   bool _confirming = false;
 
-  /// Credit Packs showing (else Monthly Plans); the two folded lists.
-  bool _packsTab = false;
-  bool _prices = false;
+  /// The two folded lists.
+  bool _prices = true; // what things cost, shown open (2026-12-21)
   bool _allActivity = false;
   bool _allPayments = false;
 
@@ -262,8 +260,6 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
     // The Play build sells through Google Play once this server can confirm
     // Play purchases; the other builds through the payment page.
     final sell = widget.playBuild ? s.playBilling : s.canBuy;
-    final paid = s.plans.where((p) => p.pricePaise > 0).toList();
-    final showPacks = _packsTab && s.packs.isNotEmpty || paid.isEmpty;
     final shown = _allActivity ? s.activity.take(30).toList() : s.activity.take(4).toList();
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -284,105 +280,20 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
             ),
           ),
         _balance(s),
-        if (s.low) _lowCard(s, sell),
-        if (s.trialDays > 0) _trialCard(s) else if (s.trialNeedsNumber) _trialNeedsNumberCard(),
-        if (paid.isNotEmpty || s.packs.isNotEmpty) ...[
-          const SizedBox(height: 22),
-          Text('Get More Credits', style: NeonType.manrope(18, FontWeight.w800).copyWith(color: Neon.textHi)),
-          const SizedBox(height: 10),
-          if (paid.isNotEmpty && s.packs.isNotEmpty) ...[
-            SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, label: Text('Monthly Plans')),
-                ButtonSegment(value: true, label: Text('Credit Packs')),
-              ],
-              selected: {_packsTab},
-              showSelectedIcon: false,
-              onSelectionChanged: (v) => setState(() => _packsTab = v.first),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (!showPacks)
-            for (var i = 0; i < paid.length; i++)
-              _planCard(s, paid[i], sell, popular: paid.length > 1 && i == 0)
-          else
-            for (var i = 0; i < s.packs.length; i++)
-              _packCard(s, s.packs[i], sell, best: s.packs.length > 1 && i == s.packs.length - 1),
+        if (s.low && !s.unlimited) _lowCard(s, sell),
+        // THREE TIERS ONLY (owner, 2026-12-21): no monthly plans, no trial,
+        // no invite or streak gifts on this page. One balance, recharged
+        // with the button on the balance card.
+        if (!s.unlimited && !sell)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: 10),
             child: Text(
-                !sell
-                    ? (widget.playBuild
-                        ? 'Plans and credits will be available here through Google Play.'
-                        : 'Recharges are not available yet. Your free credits return every day.')
-                    : (showPacks
-                        ? 'Bought credits do not expire.'
-                        : 'A plan lasts 30 days and does not renew by itself.'),
+                widget.playBuild
+                    ? 'Recharges will be available here through Google Play.'
+                    : 'Recharge is coming soon. Until then, replies keep coming when credits run out, '
+                        "in your phone's own voice.",
                 style: TextStyle(color: Neon.textLo, fontSize: 13, height: 1.4)),
           ),
-        ],
-        if (s.invite.code.isNotEmpty) ...[
-          const SizedBox(height: 22),
-          GlassCard(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Icon(Icons.group_add_rounded, color: Neon.violet, size: 22),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text('Invite a Friend, Both Get ${WalletService.count(s.invite.friendCredits)}',
-                      style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
-                ),
-              ]),
-              const SizedBox(height: 10),
-              Row(children: [
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                        color: Neon.surfaceHigh,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Neon.line)),
-                    child: Text('Your Code · ${s.invite.code}',
-                        style: NeonType.manrope(15, FontWeight.w700).copyWith(color: Neon.textHi, letterSpacing: 0.5)),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                FilledButton(onPressed: () => _share(s.invite), child: const Text('Share')),
-              ]),
-              const SizedBox(height: 10),
-              // ONE TAP TO WHATSAPP (growth): the invite as a poster, the
-              // link with the code in it as its caption.
-              WhatsAppShareButton(
-                label: 'Invite on WhatsApp',
-                share: widget.whatsApp,
-                text: () => s.invite.shareText,
-                poster: () => SharePoster.save(
-                  name: 'aira_invite',
-                  headline: 'Join me on AIRA. We both get',
-                  big: '${WalletService.count(s.invite.friendCredits)} credits',
-                  sub: 'Your AI assistant for calls, reminders, bills and the best prices',
-                  footer: 'Invite code ${s.invite.code}',
-                ),
-              ),
-              if (s.invite.joined > 0) ...[
-                const SizedBox(height: 8),
-                Text(
-                    '${s.invite.joined} ${s.invite.joined == 1 ? 'friend has' : 'friends have'} joined · '
-                    '${WalletService.count(s.invite.earned)} credits earned',
-                    style: TextStyle(color: Neon.textLo, fontSize: 13)),
-              ],
-              if (s.invite.canRedeem)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: _enterCode,
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(48, 40)),
-                    child: const Text('Enter a Friend\'s Code'),
-                  ),
-                ),
-            ]),
-          ),
-        ],
         const SizedBox(height: 22),
         GroupedCard(children: [
           AppleRow(
@@ -452,73 +363,14 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
         ]),
         const SizedBox(height: 4),
         Text(
-            s.enforced
-                ? 'Credits are used free ones first, then your plan\'s, then bought ones. '
-                    'When they run out, live voice changes to standard voice until you add more.'
-                : 'Credits are used free ones first, then your plan\'s, then bought ones. '
-                    'For now nothing stops when they run out.',
+            s.unlimited
+                ? 'Your account is unlimited: nothing is ever taken from it.'
+                : 'Each use takes its credits from your balance. When it runs out, replies keep coming '
+                    "in your phone's own voice; pictures and AI calls need a recharge.",
             style: TextStyle(color: Neon.textDim, fontSize: 12, height: 1.45)),
       ],
     );
   }
-
-  Widget _tag(String text) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(color: Neon.violet.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(100)),
-        child: Text(text, style: NeonType.manrope(11, FontWeight.w700).copyWith(color: Neon.textHi)),
-      );
-
-  Widget _planCard(WalletSummary s, WalletPlan p, bool sell, {required bool popular}) {
-    final mine = p.id == s.planId;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: GlassCard(
-        glow: popular ? Neon.violet : null,
-        child: Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text(p.name, style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
-                if (mine) _tag('Your Plan') else if (popular) _tag('Most Popular'),
-              ]),
-              const SizedBox(height: 4),
-              Text.rich(TextSpan(children: [
-                TextSpan(
-                    text: WalletService.rupees(p.pricePaise),
-                    style: NeonType.manrope(22, FontWeight.w800).copyWith(color: Neon.textHi)),
-                TextSpan(text: '  for 30 days', style: TextStyle(color: Neon.textLo, fontSize: 13)),
-              ])),
-              const SizedBox(height: 4),
-              Text('${WalletService.count(p.credits)} credits${p.liveVoice ? ' · Live voice' : ''}',
-                  style: TextStyle(color: Neon.textLo, fontSize: 13)),
-            ]),
-          ),
-          if (sell) _buyButton(p.id, mine ? 'Renew' : 'Get', '${p.name} plan'),
-        ]),
-      ),
-    );
-  }
-
-  Widget _packCard(WalletSummary s, WalletPack p, bool sell, {required bool best}) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: GlassCard(
-          child: Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                  Text('${WalletService.count(p.credits)} Credits',
-                      style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
-                  if (best) _tag('Best Value'),
-                ]),
-                const SizedBox(height: 4),
-                Text(WalletService.rupees(p.pricePaise),
-                    style: NeonType.manrope(22, FontWeight.w800).copyWith(color: Neon.textHi)),
-              ]),
-            ),
-            if (sell) _buyButton(p.id, 'Buy', '${WalletService.count(p.credits)} credits'),
-          ]),
-        ),
-      );
 
   Future<void> _openPage(String path) async {
     final ok = await launchUrl(Uri.parse('${ApiService.baseUrl}$path'), mode: LaunchMode.externalApplication)
@@ -526,80 +378,6 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
     if (!ok && mounted) {
       AppFeedback.show('Unable to open the page. Please try again.', context: context, tone: FeedbackTone.error);
     }
-  }
-
-  Future<void> _share(WalletInvite invite) async {
-    HapticFeedback.selectionClick();
-    final share = widget.share ?? (t) async => Share.share(t);
-    try {
-      await share(invite.shareText);
-    } catch (_) {
-      if (mounted) {
-        AppFeedback.show('Unable to open sharing. Please try again.', context: context, tone: FeedbackTone.error);
-      }
-    }
-  }
-
-  /// A friend's code on the clipboard (their shared invite was copied),
-  /// never this account's own. Null when there is none or no access.
-  Future<String?> _codeFromClipboard() async {
-    try {
-      final read = widget.readClipboard ??
-          () async => (await Clipboard.getData(Clipboard.kTextPlain))?.text;
-      final text = await read().timeout(const Duration(milliseconds: 600));
-      return InviteCode.find(text, own: (_s ?? _service.summary.value)?.invite.code ?? '');
-    } catch (_) {
-      return null;
-    }
-  }
-
-  Future<void> _enterCode() async {
-    final found = await _codeFromClipboard();
-    if (!mounted) return;
-    final field = TextEditingController(text: found ?? '');
-    final code = await showDialog<String>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Enter Invite Code'),
-        content: TextField(
-          controller: field,
-          autofocus: true,
-          textCapitalization: TextCapitalization.characters,
-          decoration: InputDecoration(
-            hintText: 'Your friend\'s code',
-            helperText: found == null ? null : 'Filled in from the invite you copied',
-          ),
-          onSubmitted: (v) => Navigator.of(c).pop(v),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.of(c).pop(field.text), child: const Text('Apply')),
-        ],
-      ),
-    );
-    if (code == null || code.trim().isEmpty || !mounted) return;
-    final err = await _service.redeem(code);
-    if (!mounted) return;
-    if (err == null) {
-      setState(() => _s = _service.summary.value ?? _s);
-      AppFeedback.show('Invite code applied. Credits were added to your wallet.',
-          context: context, tone: FeedbackTone.success);
-    } else {
-      AppFeedback.show(err, context: context, tone: FeedbackTone.error);
-    }
-  }
-
-  Future<void> _startTrial() async {
-    if (_buying != null) return;
-    setState(() => _buying = 'trial');
-    final err = await _service.startTrial();
-    if (!mounted) return;
-    setState(() {
-      _buying = null;
-      if (err == null) _s = _service.summary.value ?? _s;
-    });
-    AppFeedback.show(err ?? 'Your Professional trial has started.',
-        context: context, tone: err == null ? FeedbackTone.success : FeedbackTone.error);
   }
 
   Widget _lowCard(WalletSummary s, bool sell) => Padding(
@@ -610,58 +388,9 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
             const SizedBox(height: 4),
             Text(
                 sell
-                    ? 'Add credits below to keep going today, or invite a friend for more.'
-                    : 'Your free credits return tomorrow. Invite a friend for more today.',
+                    ? 'Recharge to keep the HD voice, pictures and AI calls going.'
+                    : "Replies keep coming when credits run out, in your phone's own voice.",
                 style: TextStyle(color: Neon.textLo, fontSize: 13, height: 1.4)),
-          ]),
-        ),
-      );
-
-  /// THE TRIAL NEEDS A VERIFIED NUMBER (server, 2026-12-17): one trial per
-  /// number. The way to it is one tap away; the wallet is read again after.
-  Future<void> _verifyForTrial() async {
-    HapticFeedback.selectionClick();
-    final open = widget.verifyNumber ??
-        (ctx) => Navigator.of(ctx).push<bool>(MaterialPageRoute(builder: (_) => const PhoneVerifyScreen(asPage: true)));
-    await open(context);
-    if (mounted) await _load();
-  }
-
-  Widget _trialNeedsNumberCard() => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: GlassCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Verify Your Number to Start Your Free Trial',
-                style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
-            const SizedBox(height: 4),
-            Text('The free trial is for accounts with a verified phone number, one trial per number. '
-                'It takes a minute.',
-                style: TextStyle(color: Neon.textLo, fontSize: 13, height: 1.4)),
-            const SizedBox(height: 10),
-            FilledButton(
-              onPressed: _verifyForTrial,
-              child: const Text('Verify Number'),
-            ),
-          ]),
-        ),
-      );
-
-  Widget _trialCard(WalletSummary s) => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: GlassCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Try Professional Free for ${s.trialDays} Days',
-                style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
-            const SizedBox(height: 4),
-            Text(
-                '${WalletService.count(s.trialCredits)} credits and reminder calls for your practice. '
-                'No payment is taken; it returns to Free when the trial ends.',
-                style: TextStyle(color: Neon.textLo, fontSize: 13, height: 1.4)),
-            const SizedBox(height: 10),
-            FilledButton(
-              onPressed: _buying == null ? _startTrial : null,
-              child: Text(_buying == 'trial' ? '…' : 'Start Free Trial'),
-            ),
           ]),
         ),
       );
@@ -672,36 +401,42 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
           Text('CREDITS', style: NeonType.eyebrow.copyWith(color: Neon.textLo)),
           const SizedBox(height: 4),
           Semantics(
-            label: '${WalletService.count(s.total)} credits',
+            label: s.unlimited ? 'Unlimited credits' : '${WalletService.count(s.total)} credits',
             excludeSemantics: true,
-            child: Text(WalletService.count(s.total),
+            child: Text(s.unlimited ? 'Unlimited' : WalletService.count(s.total),
                 style: NeonType.manrope(40, FontWeight.w800).copyWith(color: Neon.textHi, letterSpacing: -1)),
           ),
           const SizedBox(height: 4),
           Text(
-              s.periodEnd == null
-                  ? '${s.planName} plan'
-                  : '${s.planName} plan until ${_date(s.periodEnd!)}',
+              s.unlimited
+                  ? 'Unlimited VIP: never runs out'
+                  : (s.periodEnd == null
+                      ? 'Used as you go; recharged credits never expire'
+                      : '${s.planName} plan until ${_date(s.periodEnd!)}'),
               style: TextStyle(color: Neon.textLo, fontSize: 13)),
-          if (s.streakDays > 0) ...[
-            const SizedBox(height: 10),
-            Row(children: [
-              Icon(Icons.local_fire_department_rounded, size: 18, color: Neon.warning),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                    '${s.streakDays} ${s.streakDays == 1 ? 'day' : 'days'} in a row'
-                    '${s.streakTomorrow > 0 ? ' · ${WalletService.count(s.streakTomorrow)} credits tomorrow' : ''}',
-                    style: TextStyle(color: Neon.textLo, fontSize: 13)),
+          if (!s.unlimited) ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('wallet-recharge'),
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: _buying == null ? () => _rechargeSheet(s) : null,
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Recharge'),
               ),
+            ),
+          ],
+          // The pots mean nothing to an unlimited account; a plan with no
+          // daily allowance (Free, 2026-12-21) has no "Free Today".
+          if (!s.unlimited) ...[
+            const SizedBox(height: 14),
+            Row(children: [
+              if (s.freeDaily > 0) Expanded(child: _pot('Free Today', s.free)),
+              Expanded(child: _pot('This Month', s.monthly)),
+              Expanded(child: _pot('Credits', s.pack)),
             ]),
           ],
-          const SizedBox(height: 14),
-          Row(children: [
-            Expanded(child: _pot('Free Today', s.free)),
-            Expanded(child: _pot('This Month', s.monthly)),
-            Expanded(child: _pot('Bought', s.pack)),
-          ]),
         ]),
       );
 
@@ -711,12 +446,55 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
         Text(WalletService.count(n), style: NeonType.manrope(16, FontWeight.w700).copyWith(color: Neon.textHi)),
       ]);
 
-  Widget _buyButton(String sku, String label, String name) => FilledButton(
-        onPressed: _buying == null ? () => _buy(sku, name) : null,
-        style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), minimumSize: const Size(64, 36)),
-        child: Text(_buying == sku ? '…' : label),
-      );
+  /// RECHARGE (owner, 2026-12-21: "a plus button or a recharge button"):
+  /// the amounts on sale, one tap each; the payment then runs as before.
+  Future<void> _rechargeSheet(WalletSummary s) async {
+    final sell = widget.playBuild ? s.playBilling : s.canBuy;
+    if (!sell || s.packs.isEmpty) {
+      AppFeedback.show(
+          widget.playBuild
+              ? 'Recharges will be available here through Google Play.'
+              : 'Recharge is coming soon.',
+          context: context);
+      return;
+    }
+    final packs = [...s.packs]..sort((a, b) => a.pricePaise.compareTo(b.pricePaise));
+    final pick = await showModalBottomSheet<WalletPack>(
+      context: context,
+      backgroundColor: Neon.bg,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Recharge', style: NeonType.manrope(20, FontWeight.w800).copyWith(color: Neon.textHi)),
+            const SizedBox(height: 4),
+            Text('Credits never expire.', style: TextStyle(color: Neon.textLo, fontSize: 13)),
+            const SizedBox(height: 12),
+            for (final p in packs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      side: BorderSide(color: Neon.lineBright),
+                      padding: const EdgeInsets.symmetric(horizontal: 16)),
+                  onPressed: () => Navigator.pop(c, p),
+                  child: Row(children: [
+                    Text(WalletService.rupees(p.pricePaise),
+                        style: NeonType.manrope(18, FontWeight.w800).copyWith(color: Neon.textHi)),
+                    const Spacer(),
+                    Text('${WalletService.count(p.credits)} credits',
+                        style: NeonType.manrope(15, FontWeight.w700).copyWith(color: Neon.violet)),
+                  ]),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (pick != null && mounted) await _buy(pick.id, '${WalletService.count(pick.credits)} credits');
+  }
 
   /// The price list in the order people meet the things.
   static List<(String, String, int)> _priceRows(Map<String, int> p) => [

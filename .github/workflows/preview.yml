@@ -83,7 +83,11 @@ jobs:
         id: ver
         run: |
           code() { curl -fsS -m 20 "$1/config" | python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("latestVersionCode") or 0))'; }
-          live=$(code "$LIVE"); dev=$(code "$DEV")
+          # Wait up to 10 minutes for the live server: a backend deploy
+          # restarts it, and pushes to both repos land together (2026-12-21).
+          wait_code() { for i in $(seq 1 40); do v=$(curl -fsS -m 20 "$1/config" 2>/dev/null | python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("latestVersionCode") or 0))' 2>/dev/null) && [ "${v:-0}" -gt 0 ] && { echo "$v"; return 0; }; echo "waiting for $1 ($i)" >&2; sleep 15; done; return 1; }
+          live=$(wait_code "$LIVE") || { echo "::error::could not read latestVersionCode from $LIVE"; exit 1; }
+          dev=$(code "$DEV" 2>/dev/null) || dev=0
           next=$(( (live > dev ? live : dev) + 1 ))
           name=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')
           echo "code=$next" >> "$GITHUB_OUTPUT"

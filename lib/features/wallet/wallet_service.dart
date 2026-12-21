@@ -234,9 +234,14 @@ class WalletSummary {
     this.streakWeekAt = 0,
     this.streakWeekBonus = 0,
     this.orders = const [],
+    this.unlimited = false,
   });
 
   static const off = WalletSummary(enabled: false);
+
+  /// Set by the owner in the admin panel: never runs out, never charged.
+  /// The wallet shows "Unlimited", never the server's big placeholder.
+  final bool unlimited;
 
   final bool enabled;
 
@@ -310,6 +315,7 @@ class WalletSummary {
         [for (final x in (v is List ? v : const [])) parse(x)].whereType<T>().toList();
     return WalletSummary(
       enabled: true,
+      unlimited: plan['unlimited'] == true,
       enforced: j['enforced'] == true,
       canBuy: j['canBuy'] == true,
       playBilling: j['playBilling'] == true,

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:myassistant/features/premium/premium_plans.dart';
 import 'package:myassistant/features/wallet/reward_popup.dart';
 import 'package:myassistant/features/wallet/wallet_screen.dart';
-import 'package:myassistant/features/share/poster_share.dart';
 import 'package:myassistant/features/wallet/wallet_service.dart';
 
 Map<String, dynamic> _summary({bool canBuy = true, bool enforced = false}) => {
@@ -120,38 +119,36 @@ void main() {
     }
   });
 
-  testWidgets('the wallet shows the three pots, the price list, plans, packs and activity', (tester) async {
-    await _pump(tester, WalletScreen(service: _service(_summary), playBuild: false));
+  testWidgets('the wallet: the balance, Recharge, what things cost and activity; no plans', (tester) async {
+    final free = {..._summary(), 'plan': {'id': 'free', 'name': 'Free'},
+      'credits': {'free': 0, 'freeDaily': 0, 'monthly': 0, 'pack': 50, 'total': 50}};
+    await _pump(tester, WalletScreen(service: _service(() => free), playBuild: false));
     expect(tester.takeException(), isNull);
-    expect(find.text('6,300'), findsOneWidget);
-    expect(find.text('Plus plan until 28 Dec 2026'), findsOneWidget);
-    expect(find.text('60'), findsOneWidget);
-    expect(find.text('1,240'), findsOneWidget);
-    // One thing at a time: plans first, with the reference lists folded.
-    expect(find.text('Get More Credits'), findsOneWidget);
-    expect(find.text('Pro'), findsOneWidget);
-    expect(find.textContaining('₹499', findRichText: true), findsOneWidget);
-    expect(find.text('Your Plan'), findsOneWidget);
-    expect(find.text('Most Popular'), findsNothing, reason: 'the first plan is already theirs');
-    expect(find.widgetWithText(FilledButton, 'Renew'), findsOneWidget);
-    expect(find.text('10,000 Credits'), findsNothing, reason: 'packs are behind their tab');
-    expect(find.text('320 credits'), findsNothing, reason: 'the price list is folded');
+    expect(find.text('50'), findsWidgets);
+    expect(find.text('Used as you go; recharged credits never expire'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Recharge'), findsOneWidget);
+    expect(find.text('Free Today'), findsNothing, reason: 'no daily pot');
+    // Three tiers only (2026-12-21): no plans, trial or invites here.
+    expect(find.text('Get More Credits'), findsNothing);
+    expect(find.text('Monthly Plans'), findsNothing);
+    expect(find.text('Pro'), findsNothing);
+    // What things cost, open; and the activity.
+    expect(find.text('320 credits'), findsOneWidget);
     expect(find.text('Live voice, 1 min'), findsOneWidget);
     expect(find.text('+5,000'), findsOneWidget);
-
-    await tester.tap(find.text('Credit Packs'));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('10,000 Credits'), findsOneWidget);
-    expect(find.text('₹999'), findsOneWidget);
-    expect(find.text('Best Value'), findsOneWidget);
-    expect(find.text('Pro'), findsNothing);
-
-    await tester.tap(find.text('What Things Cost'));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('320 credits'), findsOneWidget);
   });
 
-  testWidgets('buying opens the payment page; back in the app the wallet is read again', (tester) async {
+  testWidgets('an Unlimited VIP sees Unlimited and no Recharge', (tester) async {
+    final vip = {..._summary(), 'plan': {'id': 'pro', 'name': 'Pro', 'unlimited': true},
+      'credits': {'free': 0, 'freeDaily': 0, 'monthly': 0, 'pack': 1000000000, 'total': 1000000000}};
+    await _pump(tester, WalletScreen(service: _service(() => vip), playBuild: false));
+    expect(find.text('Unlimited'), findsOneWidget);
+    expect(find.text('Unlimited VIP: never runs out'), findsOneWidget);
+    expect(find.textContaining('1,000,000,000'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Recharge'), findsNothing);
+  });
+
+  testWidgets('Recharge: pick an amount, the payment page opens; back in the app the wallet is read again', (tester) async {
     final sent = <Object>[];
     final opened = <String>[];
     var loads = 0;
@@ -164,10 +161,12 @@ void main() {
       return true;
     }));
     expect(loads, 1);
-    await tester.tap(find.text('Credit Packs'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.widgetWithText(FilledButton, 'Buy').first);
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.widgetWithText(FilledButton, 'Recharge'));
+    await tester.pumpAndSettle();
+    expect(find.text('₹999'), findsOneWidget);
+    expect(find.text('10,000 credits'), findsOneWidget);
+    await tester.tap(find.text('₹99'));
+    await tester.pumpAndSettle();
     expect(sent, [{'sku': 'pack_1000'}]);
     expect(opened, ['https://rzp.io/i/abc']);
     expect(find.textContaining('Complete the payment'), findsOneWidget);
@@ -238,13 +237,15 @@ void main() {
     expect(find.text('Unable to Load Your Wallet'), findsOneWidget);
   });
 
-  testWidgets('no Buy on a Google Play build, nor when the server cannot sell', (tester) async {
+  testWidgets('no sale on a Google Play build without Play billing, nor when the server cannot sell', (tester) async {
     await _pump(tester, WalletScreen(service: _service(_summary), playBuild: true));
-    expect(find.byType(FilledButton), findsNothing);
     expect(find.textContaining('through Google Play'), findsOneWidget);
     await _pump(tester, WalletScreen(key: UniqueKey(), service: _service(() => _summary(canBuy: false)), playBuild: false));
-    expect(find.byType(FilledButton), findsNothing);
-    expect(find.textContaining('Recharges are not available yet'), findsOneWidget);
+    expect(find.textContaining('Recharge is coming soon'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Recharge'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('₹99'), findsNothing, reason: 'no amounts when nothing can be sold');
+    await tester.pump(const Duration(seconds: 6));
   });
 
   testWidgets('the way in shows the wallet when the server has one', (tester) async {
@@ -280,101 +281,6 @@ void main() {
       final old = WalletSummary.fromJson(_summary());
       expect([old.low, old.invite.code, old.trialDays], [false, '', 0]);
       expect(WalletInvite.fromJson({'code': 'X', 'link': 'intent://evil'}).link, '');
-    });
-
-    testWidgets('share the code, enter a friend\'s code, start the trial', (tester) async {
-      final sent = <(String, Object)>[];
-      final shared = <String>[];
-      await _pump(tester, WalletScreen(service: svc(sent), playBuild: false, share: (t) async => shared.add(t)));
-      expect(find.text('Your Code · ABC2345'), findsOneWidget);
-      expect(find.text('Invite a Friend, Both Get 500'), findsOneWidget);
-      expect(find.text('You Are Running Low'), findsNothing);
-      await tester.tap(find.widgetWithText(FilledButton, 'Share'));
-      await tester.pump();
-      expect(shared.single, contains('ABC2345'));
-
-      await tester.tap(find.text("Enter a Friend's Code"));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'xyz7890');
-      await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
-      await tester.pumpAndSettle();
-      expect(sent.single.$1, '/wallet/invite');
-      expect(sent.single.$2, {'code': 'xyz7890'});
-      expect(find.text("Enter a Friend's Code"), findsNothing, reason: 'a code is used once');
-      await tester.pump(const Duration(seconds: 8));
-    });
-
-    testWidgets('a copied invite fills the code in; the invite goes to WhatsApp in one tap', (tester) async {
-      final sent = <(String, Object)>[];
-      final launched = <Uri>[];
-      final wa = PosterShare()
-        ..invokeShareImage = ((_) async => 'ok')
-        ..launch = (u) async {
-          launched.add(u);
-          return true;
-        };
-      await _pump(
-          tester,
-          WalletScreen(
-              service: svc(sent),
-              playBuild: false,
-              whatsApp: wa,
-              readClipboard: () async => 'Join me on AIRA. https://example.test/get?ref=QWE7894'));
-      await tester.tap(find.text("Enter a Friend's Code"));
-      await tester.pumpAndSettle();
-      expect(find.text('Filled in from the invite you copied'), findsOneWidget);
-      await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
-      await tester.pumpAndSettle();
-      expect(sent.single.$2, {'code': 'QWE7894'});
-      await tester.pump(const Duration(seconds: 8));
-      expect(find.text('Invite on WhatsApp'), findsOneWidget);
-    });
-
-    testWidgets('the trial card starts the trial and goes away', (tester) async {
-      final sent = <(String, Object)>[];
-      await _pump(tester, WalletScreen(service: svc(sent), playBuild: false));
-      expect(find.text('Try Professional Free for 14 Days'), findsOneWidget);
-      await tester.tap(find.widgetWithText(FilledButton, 'Start Free Trial'));
-      await tester.pumpAndSettle();
-      expect(sent.single.$1, '/wallet/trial');
-      expect(find.text('Try Professional Free for 14 Days'), findsNothing);
-      await tester.pump(const Duration(seconds: 8));
-    });
-
-    testWidgets('no verified number: the trial card asks for it, then the wallet is read again', (tester) async {
-      var verified = false;
-      var reads = 0;
-      final s = WalletService();
-      s.getJson = (_) async {
-        reads++;
-        final w = grown();
-        w['trial'] = verified
-            ? {'available': true, 'days': 14, 'credits': 3000, 'plan': 'professional'}
-            : {'available': false, 'needsNumber': true};
-        return w;
-      };
-      s.send = (path, body) async => throw StateError('nothing is sent');
-      var opened = 0;
-      await _pump(
-          tester,
-          WalletScreen(
-              service: s,
-              playBuild: false,
-              verifyNumber: (_) async {
-                opened++;
-                verified = true;
-              }));
-      expect(WalletSummary.fromJson({...grown(), 'trial': {'available': false, 'needsNumber': true}}).trialNeedsNumber, isTrue);
-      expect(find.text('Verify Your Number to Start Your Free Trial'), findsOneWidget);
-      expect(find.text('Start Free Trial'), findsNothing);
-      final before = reads;
-      await tester.tap(find.widgetWithText(FilledButton, 'Verify Number'));
-      await tester.pumpAndSettle();
-      expect(opened, 1, reason: 'the number verification screen opens');
-      expect(reads, greaterThan(before), reason: 'the wallet is read again afterwards');
-      expect(find.text('Verify Your Number to Start Your Free Trial'), findsNothing);
-      expect(find.text('Try Professional Free for 14 Days'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 8));
     });
 
     test('a refused code says the server\'s words', () async {
@@ -439,10 +345,5 @@ void main() {
       expect(loads, 1);
     });
 
-    testWidgets('the wallet shows the days in a row', (tester) async {
-      final s = WalletService()..getJson = (_) async => withGift();
-      await _pump(tester, WalletScreen(service: s, playBuild: false));
-      expect(find.text('3 days in a row · 20 credits tomorrow'), findsOneWidget);
-    });
   });
 }
