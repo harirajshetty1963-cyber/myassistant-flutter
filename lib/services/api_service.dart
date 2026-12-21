@@ -24,11 +24,8 @@ class ApiService {
 
   /// When no override is provided, default to the production backend.
   /// Diagnostics can override at runtime (persisted), --dart-define=BASE_URL
-  /// overrides at build. 2026-10-31: production moved from
-  /// api.hariassistant.tech to myassistant.wishme.today; 2026-11-14 to
-  /// backend.envisionsit.in (the Docker VPS, see backend deploy/docker-vps);
-  /// 2026-12-12 to api.myassistantapp.tech, the owner's own domain, on the
-  /// new VPS. 2026-12-21: backend.envisionsit.in and the old VPS retired.
+  /// overrides at build. Production is api.myassistantapp.tech (the Docker
+  /// VPS, see backend deploy/docker-vps).
   static String get _defaultBaseUrl {
     if (_envBaseUrl.isNotEmpty) return _envBaseUrl;
     return 'https://api.myassistantapp.tech';
@@ -67,9 +64,6 @@ class ApiService {
   static const ownDomains = <String>[
     'myassistantapp.tech',
     '200-97-184-110.sslip.io',
-    // The old servers (envisionsit.in, 189-72-146-77.sslip.io) are retired
-    // (2026-12-21): a saved override to one is ignored, so the app falls
-    // back to the default.
   ];
 
   /// Load a saved runtime override (called once at app start).
