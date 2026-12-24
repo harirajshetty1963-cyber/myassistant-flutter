@@ -593,6 +593,8 @@ class _AirportPickerState extends State<_AirportPicker> {
           const SizedBox(height: 8),
           Expanded(
             child: ListView.builder(
+              // The last ones scroll clear of the keyboard.
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
               itemCount: list.length,
               itemBuilder: (_, i) {
                 final a = list[i];

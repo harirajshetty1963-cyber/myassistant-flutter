@@ -231,7 +231,11 @@ class ShareIntakeService {
           continue;
         }
         var bytes = await File(path).readAsBytes();
-        if (bytes.isEmpty) continue;
+        if (bytes.isEmpty) {
+          refusal ??= 'The file is empty.';
+          skipped++;
+          continue;
+        }
         var name = path.split('/').last;
         var type = mime;
         if (type.startsWith('image/') && !_readableImages.contains(type)) {
@@ -287,26 +291,55 @@ class ShareIntakeService {
       _lastWasText = false;
       return; // its own message was already shown
     }
-    if (saved == 1 && notice != null) {
-      AppFeedback.toast(notice);
+    final said = outcome(
+        saved: saved, failed: failed, skipped: skipped, tooLarge: tooLarge, refusal: refusal, notice: notice);
+    if (said != null) AppFeedback.toast(said.$1, tone: said.$2);
+  }
+
+  /// What to say after a share, and how. Some files saved and some not says
+  /// both: "Reading 3 files now" alone hid the two that were lost
+  /// (2026-12-25).
+  @visibleForTesting
+  static (String, FeedbackTone)? outcome({
+    int saved = 0,
+    int failed = 0,
+    int skipped = 0,
+    int tooLarge = 0,
+    String? refusal,
+    String? notice,
+  }) {
+    final String? lost;
+    final missed = failed + skipped + tooLarge;
+    if (missed == 0) {
+      lost = null;
     } else if (saved > 0) {
-      AppFeedback.toast(
-          saved == 1
-              ? 'File received. Reading it now…'
-              : 'Files received. Reading $saved files now…',
-          tone: FeedbackTone.progress);
+      final many = missed > 1;
+      final why = failed == missed
+          ? 'Check your internet connection and share ${many ? 'them' : 'it'} again.'
+          : tooLarge == missed
+              ? 'The maximum is 20 MB each.'
+              : skipped == missed
+                  ? (refusal ?? 'The file type is not supported.')
+                  : 'Please share ${many ? 'them' : 'it'} again to see why.';
+      lost = '$missed ${many ? 'files were' : 'file was'} not saved. $why';
     } else if (tooLarge > 0 && failed == 0) {
-      AppFeedback.toast(tooLarge == 1
+      lost = tooLarge == 1
           ? 'The file is too large to save (maximum 20 MB).'
-          : 'The files are too large to save (maximum 20 MB each).');
+          : 'The files are too large to save (maximum 20 MB each).';
     } else if (failed > 0) {
-      AppFeedback.toast("Unable to save. Check your internet connection.");
-    } else if (refusal != null) {
-      AppFeedback.toast(refusal);
-    } else if (skipped > 0) {
-      AppFeedback.toast("Unable to read this file type. Photos, PDFs, "
-          'documents, sheets and slides are supported.');
+      lost = 'Unable to save. Check your internet connection.';
+    } else {
+      lost = refusal ??
+          'Unable to read this file type. Photos, PDFs, documents, sheets and slides are supported.';
     }
+    if (saved == 0) return lost == null ? null : (lost, FeedbackTone.info);
+    final got = saved == 1
+        ? (notice ?? (lost == null ? 'File received. Reading it now…' : '1 file received.'))
+        : lost == null
+            ? 'Files received. Reading $saved files now…'
+            : '$saved files received.';
+    if (lost != null) return ('$got $lost', FeedbackTone.warning);
+    return (got, saved == 1 && notice != null ? FeedbackTone.info : FeedbackTone.progress);
   }
 
   /// "Add to shopping list" for a shared link, text or photo: the

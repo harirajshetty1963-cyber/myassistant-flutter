@@ -359,6 +359,8 @@ class _CityPickerState extends State<_CityPicker> {
           ),
           Expanded(
             child: ListView(
+              // The last ones scroll clear of the keyboard.
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
               children: [
                 for (final c in list)
                   ListTile(

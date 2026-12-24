@@ -249,7 +249,7 @@ class AuthService extends ChangeNotifier {
         final body = jsonDecode(r.body);
         final m = body['user'];
         user = AppUser.fromJson(m);
-        _storage.write(key: _userCacheKey, value: jsonEncode(m));
+        _storage.write(key: _userCacheKey, value: jsonEncode(m)).catchError((_) {});
         _adoptRenewedToken(body);
         // Returning user: re-assert the token. FCM rotates it on reinstall,
         // restore and app-data clear, and a stale token silently drops
@@ -263,6 +263,9 @@ class AuthService extends ChangeNotifier {
         user ??= const AppUser(id: -1, provider: 'cached');
       }
     } catch (_) {
+      // Signed out meanwhile: a stand-in user here would look signed in
+      // with no session behind it.
+      if (ApiService.sessionToken != token) return;
       user ??= const AppUser(id: -1, provider: 'cached'); // offline — stay signed in
     }
     notifyListeners();
@@ -278,10 +281,12 @@ class AuthService extends ChangeNotifier {
         Uri.parse('${ApiService.baseUrl}/auth/me'),
         headers: {'Authorization': 'Bearer $token'},
       ).timeout(const Duration(seconds: 8));
+      // A late answer about an account that has since signed out is dropped.
+      if (ApiService.sessionToken != token) return;
       if (r.statusCode == 200) {
         final m = jsonDecode(r.body)['user'];
         user = AppUser.fromJson(m);
-        _storage.write(key: _userCacheKey, value: jsonEncode(m));
+        _storage.write(key: _userCacheKey, value: jsonEncode(m)).catchError((_) {});
         notifyListeners();
       }
     } catch (_) {}
@@ -455,8 +460,14 @@ class AuthService extends ChangeNotifier {
   Future<void> _clear() async {
     user = null;
     ApiService.sessionToken = null;
-    await _storage.delete(key: _tokenKey);
-    await _storage.delete(key: _userCacheKey);
+    for (final key in const [_tokenKey, _userCacheKey]) {
+      try {
+        await _storage.delete(key: key);
+      } catch (e) {
+        // The clean-up below still has to run.
+        AppLog.add('auth', 'clearing $key failed: $e');
+      }
+    }
     for (final hook in _signOutHooks) {
       try {
         await hook();
@@ -519,7 +530,12 @@ class AuthService extends ChangeNotifier {
   Future<void> _signedIn(Map<String, dynamic> data) async {
     final token = data['token'] as String;
     sessionEnded = false;
-    await _storage.write(key: _tokenKey, value: token);
+    try {
+      await _storage.write(key: _tokenKey, value: token);
+    } catch (e) {
+      // Signed in for this visit; the next launch asks again.
+      AppLog.add('auth', 'token write failed: $e');
+    }
     ApiService.sessionToken = token;
     user = AppUser.fromJson(data['user']);
     lastSignInWasNew = (data['isNew'] as bool?) ?? false;
