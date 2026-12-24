@@ -113,6 +113,9 @@ class AppFeedback {
   /// screen's messenger (tests and nested apps keep working) and is never
   /// held back behind an Undo. [spoken] — the assistant says the same
   /// sentence aloud; skipped while the voice session is on screen.
+  /// When the owner was last told something had failed.
+  static DateTime? lastErrorAt;
+
   static void show(
     String message, {
     BuildContext? context,
@@ -121,12 +124,14 @@ class AppFeedback {
   }) {
     final text = message.trim();
     if (text.isEmpty) return;
+    final how = tone ?? _inferTone(text);
+    if (how == FeedbackTone.error) lastErrorAt = DateTime.now();
     if (spoken && _sessionOnScreen) return;
     final messenger = _messengerFor(context);
     if (messenger == null) return;
     final msg = _Message(
       text,
-      tone ?? _inferTone(text),
+      how,
       messenger,
       fromScreen: context != null,
       coveredByPopup: context != null &&

@@ -9,6 +9,7 @@ import '../core/log.dart';
 import '../models/brief.dart';
 import 'call_history.dart';
 import 'notification_service.dart';
+import 'review_prompt.dart';
 import 'api_service.dart';
 import 'auth_service.dart';
 
@@ -234,6 +235,7 @@ class BriefService extends ChangeNotifier {
     final ok = await ApiService.sendJson('/reminders/$id',
             method: 'PATCH', body: {'done': true}) !=
         null;
+    if (ok) unawaited(ReviewPrompt.instance.completed());
     ok ? unawaited(refresh(force: true)) : back();
     return ok;
   }
@@ -262,6 +264,7 @@ class BriefService extends ChangeNotifier {
     final ok = await ApiService.sendJson('/commitments/$id/done') != null;
     if (ok) {
       unawaited(refresh(force: true));
+      unawaited(ReviewPrompt.instance.completed());
     } else {
       _gone.remove('p$id');
       if (at >= 0) brief.promises.insert(math.min(at, brief.promises.length), p);

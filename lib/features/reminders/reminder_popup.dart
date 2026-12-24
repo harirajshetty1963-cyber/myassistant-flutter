@@ -14,6 +14,7 @@ import '../../services/app_feedback.dart';
 import '../../services/avatar_message_service.dart';
 import '../../services/brief_service.dart';
 import '../../services/notification_service.dart';
+import '../../services/review_prompt.dart';
 
 /// What the pop-up's buttons do. The real ones by default; tests hand in
 /// their own.
@@ -402,6 +403,7 @@ class _ReminderPopupSheetState extends State<ReminderPopupSheet> {
     widget.api.changed();
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (mounted) Navigator.of(context).maybePop();
+    unawaited(ReviewPrompt.instance.completed());
   }
 
   Future<void> _snooze() async {
