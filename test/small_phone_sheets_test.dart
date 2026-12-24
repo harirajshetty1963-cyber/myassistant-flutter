@@ -25,7 +25,9 @@ const _name = 'Venkataraghavan Subramaniam Krishnamoorthy';
 const _long = 'Send the revised quotation for the rooftop solar plant to Siddiqui Brothers '
     'before the auditor arrives, and copy the accounts department on it';
 const _address = 'Flat 14B, Sri Lakshmi Narasimha Towers, 221 Dr Radhakrishnan Salai, Mylapore, Chennai 600004';
-final _soon = DateTime.now().add(const Duration(hours: 3));
+// Always 10:48 pm, a wide time: what fits must not depend on when this runs.
+final _today = DateTime.now();
+final _soon = DateTime(_today.year, _today.month, _today.day + 1, 22, 48);
 final _ms = _soon.millisecondsSinceEpoch;
 
 final _reminders = [

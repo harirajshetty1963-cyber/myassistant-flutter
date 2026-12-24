@@ -255,9 +255,11 @@ class _ReminderPopupSheetState extends State<ReminderPopupSheet> {
         children: [
           Row(
             children: [
-              Text(r.isAlarm ? 'Wake-up reminder' : 'Reminder',
-                  style: TextStyle(color: Neon.textLo, fontSize: NeonType.footnote)),
-              const Spacer(),
+              Expanded(
+                child: Text(r.isAlarm ? 'Wake-up reminder' : 'Reminder',
+                    style: TextStyle(color: Neon.textLo, fontSize: NeonType.footnote)),
+              ),
+              const SizedBox(width: 8),
               if (at != null)
                 Row(
                   children: [
