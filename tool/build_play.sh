@@ -34,7 +34,9 @@ AAB=build/app/outputs/bundle/playRelease/app-play-release.aab
 [ -f "$AAB" ] || AAB=$(ls -1t build/app/outputs/bundle/*/*.aab | head -1)
 MERGED=$(ls -1t build/app/intermediates/merged_manifests/*/process*Manifest*/AndroidManifest.xml \
   build/app/intermediates/merged_manifest/*/*/AndroidManifest.xml 2>/dev/null | head -1 || true)
-if [ -n "$MERGED" ] && grep -qE 'REQUEST_INSTALL_PACKAGES|READ_CALL_LOG|SEND_SMS|REQUEST_IGNORE_BATTERY_OPTIMIZATIONS' "$MERGED"; then
+# Declarations only (android:name="..."): the merged file also carries the
+# overlay's comment, which names these permissions to explain their removal.
+if [ -n "$MERGED" ] && grep -qE 'android:name="android\.permission\.(REQUEST_INSTALL_PACKAGES|READ_CALL_LOG|SEND_SMS|REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)"' "$MERGED"; then
   echo "✗ the merged manifest ($MERGED) still has a permission Play refuses" >&2
   exit 1
 fi
