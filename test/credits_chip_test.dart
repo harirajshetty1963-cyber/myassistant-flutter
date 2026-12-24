@@ -1,5 +1,5 @@
-// YOUR CREDITS ON HOME (owner, 2026-12-21): the number, "Unlimited", hidden
-// with the wallet off, and read again after the assistant is used.
+// YOUR CREDITS ON HOME (owner, 2026-12-21): the number, hidden for
+// an unlimited account and with the wallet off, and read again after the assistant is used.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:myassistant/features/wallet/credits_chip.dart';
@@ -40,7 +40,6 @@ void main() {
     expect(CreditsChip.label(WalletSummary.fromJson(_wallet())), '50 credits');
     expect(CreditsChip.label(WalletSummary.fromJson(_wallet(pack: 1))), '1 credit');
     expect(CreditsChip.label(WalletSummary.fromJson(_wallet(pack: 1250))), '1,250 credits');
-    expect(CreditsChip.label(WalletSummary.fromJson(_wallet(unlimited: true))), 'Unlimited');
   });
 
   testWidgets('shows the balance', (tester) async {
@@ -48,11 +47,12 @@ void main() {
     expect(find.text('50 credits'), findsOneWidget);
   });
 
-  testWidgets('an unlimited account sees Unlimited, never the big number', (tester) async {
+  testWidgets('an unlimited account sees no badge at all', (tester) async {
     answer = _wallet(unlimited: true);
     await pump(tester);
-    expect(find.text('Unlimited'), findsOneWidget);
-    expect(find.textContaining('1,000,000,000'), findsNothing);
+    expect(reads, 1);
+    expect(find.byType(Text), findsNothing);
+    expect(find.byType(InkWell), findsNothing);
   });
 
   testWidgets('hidden while the wallet is off or unreachable', (tester) async {

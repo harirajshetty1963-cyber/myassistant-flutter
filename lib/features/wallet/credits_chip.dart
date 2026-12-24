@@ -9,8 +9,8 @@ import 'wallet_service.dart';
 
 /// YOUR CREDITS, ALWAYS IN SIGHT (owner, 2026-12-21: "the user should be
 /// able to know how much credits he has"). A small pill beside search on
-/// Home: "50 credits", or "Unlimited" for an account the owner set so. A tap
-/// opens the Wallet.
+/// Home: "50 credits". A tap opens the Wallet. An unlimited account has no
+/// number to watch, so it sees nothing here (owner, 2026-12-25).
 ///
 /// Read from GET /wallet on start, whenever the app comes back to the
 /// front, and after the assistant has been used (at most every 20 s), so
@@ -23,9 +23,8 @@ class CreditsChip extends StatefulWidget {
   final WalletService? service;
   final Listenable? listenTo;
 
-  /// "50 credits" · "1 credit" · "1,250 credits" · "Unlimited".
+  /// "50 credits" · "1 credit" · "1,250 credits".
   static String label(WalletSummary s) {
-    if (s.unlimited) return 'Unlimited';
     final n = s.total < 0 ? 0 : s.total;
     return '${WalletService.count(n)} ${n == 1 ? 'credit' : 'credits'}';
   }
@@ -89,14 +88,14 @@ class _CreditsChipState extends State<CreditsChip> with WidgetsBindingObserver {
     return ValueListenableBuilder<WalletSummary?>(
       valueListenable: _service.summary,
       builder: (context, s, _) {
-        if (s == null || !s.enabled) return const SizedBox.shrink();
+        if (s == null || !s.enabled || s.unlimited) return const SizedBox.shrink();
         final text = CreditsChip.label(s);
-        final low = !s.unlimited && s.low;
+        final low = s.low;
         return Padding(
           padding: const EdgeInsets.only(right: 8),
           child: Semantics(
             button: true,
-            label: s.unlimited ? 'Unlimited credits. Opens your wallet' : '$text. Opens your wallet',
+            label: '$text. Opens your wallet',
             child: ExcludeSemantics(
               child: InkWell(
                 onTap: _open,
@@ -114,8 +113,7 @@ class _CreditsChipState extends State<CreditsChip> with WidgetsBindingObserver {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(s.unlimited ? Icons.all_inclusive_rounded : Icons.toll_rounded,
-                              size: 16, color: low ? Neon.warning : Neon.violet),
+                          Icon(Icons.toll_rounded, size: 16, color: low ? Neon.warning : Neon.violet),
                           const SizedBox(width: 6),
                           Text(
                             text,
