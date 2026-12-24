@@ -158,7 +158,7 @@ void main() {
     });
 
     test('on Play, asking for an update points to the Play Store', () {
-      final engine = File('lib/features/assistant/state/assistant_engine.dart').readAsStringSync();
+      final engine = File('lib/features/assistant/state/assistant_engine_events.dart').readAsStringSync();
       expect(engine, contains('This app is updated by the Google Play Store'));
     });
   });

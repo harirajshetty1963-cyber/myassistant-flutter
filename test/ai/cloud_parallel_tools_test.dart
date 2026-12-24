@@ -1,6 +1,5 @@
 // A round of pure reads runs its tool calls at the same time; a round with
 // anything else in it runs in order (lib/ai/cloud.dart, 2026-10-31).
-import 'dart:async';
 
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter_test/flutter_test.dart';
