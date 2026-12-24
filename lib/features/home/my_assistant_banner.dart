@@ -240,9 +240,15 @@ class _Pill extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: Colors.white),
           const SizedBox(width: 6),
-          Text(label,
-              style: NeonType.manrope(13, FontWeight.w800)
-                  .copyWith(color: Colors.white)),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  maxLines: 1,
+                  style: NeonType.manrope(13, FontWeight.w800)
+                      .copyWith(color: Colors.white)),
+            ),
+          ),
         ],
       ),
     );

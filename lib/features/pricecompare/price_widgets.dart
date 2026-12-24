@@ -380,8 +380,12 @@ class _PhotoCard extends StatelessWidget {
                     children: [
                       Icon(Icons.auto_awesome_rounded, size: 11, color: accent),
                       const SizedBox(width: 4),
-                      Text('MOST USED',
-                          style: NeonType.manrope(9.5, FontWeight.w800).copyWith(color: accent, letterSpacing: 1)),
+                      Flexible(
+                        child: Text('MOST USED',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: NeonType.manrope(9.5, FontWeight.w800).copyWith(color: accent, letterSpacing: 1)),
+                      ),
                     ],
                   ),
                 ),
@@ -505,10 +509,14 @@ class _PhotoCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
-                        child: Text('Compare now',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: NeonType.manrope(13, FontWeight.w800).copyWith(color: Neon.onAccent)),
+                        // Whole at any size: "Compare now" beside the two
+                        // round buttons was cut to "Com…" (2026-12-25).
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('Compare',
+                              maxLines: 1,
+                              style: NeonType.manrope(13, FontWeight.w800).copyWith(color: Neon.onAccent)),
+                        ),
                       ),
                       const SizedBox(width: 6),
                       Icon(Icons.arrow_forward_rounded, color: Neon.onAccent, size: 16),

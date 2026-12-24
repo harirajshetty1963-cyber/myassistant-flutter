@@ -126,7 +126,8 @@ class _QuickToolsSectionState extends State<QuickToolsSection> {
         Listener(
           onPointerDown: (_) => _stopAuto(),
           child: SizedBox(
-            height: 176,
+            // Taller when the phone's text is larger, so the words fit.
+            height: 176 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 1.6),
             child: OverflowBox(
               maxWidth: MediaQuery.sizeOf(context).width,
               child: PageView.builder(

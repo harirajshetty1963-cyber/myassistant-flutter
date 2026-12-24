@@ -59,7 +59,9 @@ import 'package:myassistant/screens/memory_screen.dart';
 import 'package:myassistant/screens/news_screen.dart';
 import 'package:myassistant/screens/notification_settings_screen.dart';
 import 'package:myassistant/screens/phone/call_notes_screen.dart';
+import 'package:myassistant/features/assistant/state/assistant_engine.dart';
 import 'package:myassistant/services/call_recording_watcher.dart';
+import 'package:myassistant/shell/home_shell.dart';
 import 'package:myassistant/services/persona.dart';
 import 'package:myassistant/screens/pro/cases_screen.dart';
 import 'package:myassistant/screens/pro/invoices_screen.dart';
@@ -109,6 +111,7 @@ final screens = <String, Widget Function()>{
   'FeaturesScreen': () => const FeaturesScreen(),
   'FlightsScreen': () => const FlightsScreen(),
   'FocusScreen': () => const FocusScreen(),
+  'HomeShell': () => const HomeShell(),
   'HotelSearchScreen': () => const HotelSearchScreen(),
   'HotelsScreen': () => const HotelsScreen(),
   'HubScreen': () => const HubScreen(),
@@ -210,6 +213,7 @@ void sweepScreens(String persona) {
           await t.dragFrom(const Offset(160, 480), const Offset(0, -380));
           await t.pump(const Duration(milliseconds: 300));
         }
+        AssistantEngine.instance.cancelReconnect();
         CallRecordingWatcher.instance.stop(); // runs as long as the app does
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(minutes: 2));

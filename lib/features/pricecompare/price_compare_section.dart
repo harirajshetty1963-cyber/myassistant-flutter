@@ -133,7 +133,7 @@ class _PriceCompareSectionState extends State<PriceCompareSection> {
           )
         : watches.isNotEmpty
             ? ('Price Drop Alerts', '${watches.length} alert${watches.length == 1 ? '' : 's'} active')
-            : ('Price History & Drop Alerts', 'Buy now or wait — the AI recommends');
+            : ('Price Drop Alerts', 'Buy now or wait — the AI recommends');
     final tint = hit.isNotEmpty ? Neon.success : Neon.cyan;
     return Material(
       color: Colors.transparent,
