@@ -330,7 +330,13 @@ class _AssistantCallScreenState extends State<AssistantCallScreen>
                 const SizedBox(width: 12),
               ]),
             ),
-            const Spacer(),
+            // Centred when there is room; scrolls on a small phone or with
+            // large text, so the call buttons below are always on screen.
+            Expanded(child: LayoutBuilder(builder: (context, box) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight, minWidth: box.maxWidth),
+                child: Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            Column(children: [
             _Orb(
               size: (MediaQuery.sizeOf(context).height * 0.21)
                   .clamp(140.0, 200.0),
@@ -383,8 +389,11 @@ class _AssistantCallScreenState extends State<AssistantCallScreen>
                 ),
               ),
             ),
-            const Spacer(),
+            ]),
             _abilities(owner),
+                ]),
+              ),
+            ))),
             const SizedBox(height: 18),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

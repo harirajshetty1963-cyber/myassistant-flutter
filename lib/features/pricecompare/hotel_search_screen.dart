@@ -492,7 +492,8 @@ class _HotelSearchScreenState extends State<HotelSearchScreen> {
       );
 
   Widget _popular() => SizedBox(
-        height: 58,
+        // Two lines of text: taller when the phone's text is larger.
+        height: 58 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 2.0),
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: popularHotelPlaces.length,

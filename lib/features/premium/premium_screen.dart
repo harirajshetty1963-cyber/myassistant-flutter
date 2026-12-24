@@ -369,9 +369,11 @@ class _UnlockCard extends StatelessWidget {
           Row(children: [
             Icon(Icons.star_rounded, color: _P.gold, size: 22),
             const SizedBox(width: 8),
-            Text('Unlock Advanced Features',
-                style: TextStyle(
-                    color: _P.text, fontSize: 17, fontWeight: FontWeight.w700)),
+            Expanded(
+              child: Text('Unlock Advanced Features',
+                  style: TextStyle(
+                      color: _P.text, fontSize: 17, fontWeight: FontWeight.w700)),
+            ),
           ]),
           const SizedBox(height: 14),
           IntrinsicHeight(
@@ -423,7 +425,7 @@ class _PeriodToggle extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
               gradient: on ? _P.brand : null,
             ),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [
               Text(label,
                   style: TextStyle(
                       color: on ? _P.onBrand : _P.textLo,
@@ -444,7 +446,7 @@ class _PeriodToggle extends StatelessWidget {
                           fontWeight: FontWeight.w700)),
                 ),
               ],
-            ]),
+            ])),
           ),
         ),
       );

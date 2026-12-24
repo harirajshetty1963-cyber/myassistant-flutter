@@ -237,7 +237,7 @@ class _TryNowSectionState extends State<TryNowSection> {
         Listener(
           onPointerDown: (_) => _stopAuto(),
           child: SizedBox(
-            height: 176,
+            height: 176 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 1.6),
             child: OverflowBox(
               maxWidth: MediaQuery.sizeOf(context).width,
               child: PageView.builder(
@@ -417,7 +417,9 @@ class _Card extends StatelessWidget {
                               fontSize: 13,
                               height: 1.35)),
                       const Spacer(),
-                      Container(
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
@@ -438,7 +440,7 @@ class _Card extends StatelessWidget {
                                 size: 16, color: Colors.white),
                           ],
                         ),
-                      ),
+                      )),
                     ],
                   ),
                 ),
