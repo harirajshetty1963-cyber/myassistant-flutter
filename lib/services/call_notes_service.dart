@@ -62,8 +62,13 @@ class CallNotesService extends ChangeNotifier {
       if (r != null) {
         analysisEnabled = r['enabled'] == true;
         notifyListeners();
+        // The background scan reads the answer from here.
+        final prefs = await SharedPreferences.getInstance();
+        if (account != _account) return;
+        await prefs.setBool(prefsKey, analysisEnabled);
       }
     } catch (_) {}
+    if (account != _account) return;
     if (analysisEnabled) {
       CallRecordingWatcher.instance.start();
       BackgroundScan.setEnabled(true); // survive reinstalls and reboots

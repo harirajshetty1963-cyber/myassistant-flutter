@@ -643,7 +643,16 @@ class _HomeShellState extends State<HomeShell>
   /// under the previous user's assistant name. Same rule the engine uses
   /// for its session (ensureFreshSession).
   static String? _bootedUid;
+
+  /// Signing out stops the reminders and the brief: signing back in to the
+  /// SAME account needs the launch sequence again, or nothing rings
+  /// (2026-12-25).
+  static bool _hearsSignOut = false;
   void _bootOnce() {
+    if (!_hearsSignOut) {
+      _hearsSignOut = true;
+      AuthService.instance.onSignOut(() async => _bootedUid = null);
+    }
     final uid = AuthService.instance.user?.id.toString();
     if (uid == null || _bootedUid == uid) return;
     _bootedUid = uid;

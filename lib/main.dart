@@ -74,7 +74,7 @@ Future<void> main() async {
   if (kPlayStoreBuild) {
     AuthService.instance.onSignIn(() async {
       final uid = AuthService.instance.user?.id;
-      if (uid != null) await PlayBilling.instance.recover(userId: uid);
+      if (uid != null && uid > 0) await PlayBilling.instance.recover(userId: uid);
     });
   }
   AuthService.instance.onSignOut(() async => AiConfigStore.instance.clear());

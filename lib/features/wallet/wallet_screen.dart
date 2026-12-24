@@ -249,6 +249,12 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
   Future<void> _buyOnPlay(String sku, String label) async {
     final uid = AuthService.instance.user?.id;
     if (uid == null) return;
+    if (uid <= 0) {
+      // Offline since launch: a payment now could not be matched to them.
+      AppFeedback.show('Your account could not be confirmed. Check your internet connection and reopen the app.',
+          context: context, tone: FeedbackTone.error);
+      return;
+    }
     setState(() => _buying = sku);
     final message = await PlayBilling.instance.buy(sku, userId: uid);
     if (!mounted) return;

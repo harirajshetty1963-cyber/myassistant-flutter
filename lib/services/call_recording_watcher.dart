@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -42,6 +43,7 @@ class CallRecordingWatcher {
 
   Timer? _tick;
   bool _scanning = false;
+  int _visit = 0; // a scan begun for an account that has left stops
 
   void start() {
     _tick ??= Timer.periodic(const Duration(minutes: 10), (_) => scan());
@@ -52,6 +54,8 @@ class CallRecordingWatcher {
   void stop() {
     _tick?.cancel();
     _tick = null;
+    _consentAtCache = 0; // the next account's agreement is its own
+    _visit++;
   }
 
   /// The audio-files permission, asked only when the toggle goes on.
@@ -69,6 +73,7 @@ class CallRecordingWatcher {
     // two paid analyses of the same call.
     if (_scanning) return;
     _scanning = true;
+    final visit = _visit;
     try {
       final prefs = await SharedPreferences.getInstance();
       // The prefs flag, not the service singleton: a WorkManager isolate has
@@ -116,6 +121,7 @@ class CallRecordingWatcher {
           if (DateTime.now().difference(stat.modified).inSeconds < 20) {
             continue;
           }
+          if (visit != _visit) return;
           if (await _upload(ent, name, stat)) {
             done.add(name);
             sent++;
@@ -156,10 +162,14 @@ class CallRecordingWatcher {
   }
 
   int _consentAtCache = 0;
+  @visibleForTesting
+  Future<int> consentAt() => _consentAt();
   Future<int> _consentAt() async {
     if (_consentAtCache > 0) return _consentAtCache;
+    final visit = _visit;
     try {
       final r = await ApiService.getJson('/calls/analysis');
+      if (visit != _visit) return 0;
       _consentAtCache = (r?['consentAt'] as num?)?.toInt() ?? 0;
     } catch (_) {}
     return _consentAtCache;

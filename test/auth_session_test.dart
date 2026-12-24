@@ -77,6 +77,17 @@ void main() {
     expect(store['session_token'], 'T1-new', reason: 'and kept');
   });
 
+  test('what runs at sign-in knows who it is, at a launch too', () async {
+    final seen = <int?>[];
+    auth.onSignIn(() async => seen.add(auth.user?.id));
+    remembered(5, 'Asha');
+    await server((_) => ok({'user': person(5, 'Asha')}), () async {
+      await auth.init();
+      await pumpEventQueue();
+    });
+    expect(seen, [5]);
+  });
+
   test('a revoked session signs out, says why and clears the phone', () async {
     remembered(1, 'Asha');
     await server((_) => http.Response('{"error":"expired"}', 401), () async {
@@ -158,5 +169,18 @@ void main() {
           throwsA(isA<AuthException>().having((e) => e.message, 'message', 'Wrong email or password')));
     });
     expect(auth.isSignedIn, isFalse);
+  });
+
+  test('a service that never finishes cleaning up does not stop the sign-out', () async {
+    var stuck = true;
+    auth.onSignOut(() => stuck ? Completer<void>().future : Future.value());
+    var after = false;
+    auth.onSignOut(() async => after = true);
+    ApiService.sessionToken = 'T1';
+    auth.user = AppUser.fromJson(person(1, 'Asha'));
+    await server((_) => ok({'ok': true}), auth.signOut);
+    stuck = false;
+    expect(auth.isSignedIn, isFalse);
+    expect(after, isTrue, reason: 'the rest is still cleaned up');
   });
 }

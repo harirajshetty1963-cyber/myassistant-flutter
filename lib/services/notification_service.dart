@@ -414,7 +414,9 @@ class ReminderNotifications {
   /// uploaded into whichever account signed in next on this phone.
   static String get _offlineKey {
     final uid = AuthService.instance.user?.id;
-    return uid == null ? _offlineBase : '$_offlineBase:$uid';
+    // -1: signed in offline, before the account was read. Whoever it is
+    // finds the list once their id is known.
+    return uid == null || uid <= 0 ? _offlineBase : '$_offlineBase:$uid';
   }
 
   /// The account left this phone: nothing of theirs rings here any more.
@@ -454,9 +456,9 @@ class ReminderNotifications {
     }
   }
 
-  Future<void> _saveOffline(List<(String, DateTime)> list) async {
+  Future<void> _saveOffline(List<(String, DateTime)> list, {String? key}) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_offlineKey, [
+    await prefs.setStringList(key ?? _offlineKey, [
       for (final r in list) jsonEncode({'text': r.$1, 'at': r.$2.millisecondsSinceEpoch}),
     ]);
   }
@@ -510,11 +512,18 @@ class ReminderNotifications {
   /// Sends the phone's reminders to the server; each one that is saved there
   /// leaves the phone's list (the server's copy rings from then on).
   Future<void> _uploadOffline() async {
+    // Whose list this is, decided once: they may sign out while it is sent.
+    final key = _offlineKey;
+    final visit = _visit;
     final list = await offlineReminders();
-    if (list.isEmpty) return;
+    if (list.isEmpty || visit != _visit) return;
     final left = <(String, DateTime)>[];
     for (final r in list) {
       if (!r.$2.isAfter(DateTime.now())) continue; // already rang from the phone
+      if (visit != _visit) {
+        left.add(r); // waits for them to sign in again
+        continue;
+      }
       try {
         await ApiService.createReminder(r.$1, r.$2);
       } catch (_) {
@@ -522,7 +531,7 @@ class ReminderNotifications {
       }
     }
     try {
-      await _saveOffline(left);
+      await _saveOffline(left, key: key);
     } catch (_) {}
   }
 

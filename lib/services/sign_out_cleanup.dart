@@ -13,6 +13,7 @@ import 'contacts_sync_service.dart';
 import 'notification_service.dart';
 import 'phone_verify_service.dart';
 import 'privacy_prefs_service.dart';
+import 'push_service.dart';
 import 'turn_audio_uploader.dart';
 
 /// WHAT SIGNING OUT LEAVES BEHIND (launch readiness, 2026-11-25).
@@ -66,6 +67,7 @@ class SignOutCleanup {
     PrivacyPrefsService.instance.reset();
     TurnAudioUploader.forgetAccount();
     CallNotesService.instance.forgetAccount();
+    PushService.instance.forgetAccount();
     TodayHoroscopeService.instance.reset();
   }
 

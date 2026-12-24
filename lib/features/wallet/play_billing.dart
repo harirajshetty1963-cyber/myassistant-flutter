@@ -38,6 +38,7 @@ class PlayBilling {
   StreamSubscription<List<PurchaseDetails>>? _sub;
   Completer<String?>? _waiting;
   String? _waitingSku;
+  int? _buyer;
   DateTime? _recoveredAt;
 
   /// Asks Play for purchases that were paid but never credited; they arrive
@@ -85,6 +86,7 @@ class PlayBilling {
       listen();
       final waiting = _waiting = Completer<String?>();
       _waitingSku = sku;
+      _buyer = userId;
       final started = await iap.buyConsumable(
         purchaseParam: PurchaseParam(
             productDetails: r.productDetails.first,
@@ -110,6 +112,14 @@ class PlayBilling {
     }
   }
 
+  /// Stops listening (a test starting afresh with another store).
+  @visibleForTesting
+  Future<void> close() async {
+    await _sub?.cancel();
+    _sub = null;
+    _recoveredAt = null;
+  }
+
   void _finish(String? message) {
     final w = _waiting;
     if (w != null && !w.isCompleted) w.complete(message);
@@ -125,7 +135,16 @@ class PlayBilling {
           _finish('The purchase was cancelled.');
         case PurchaseStatus.error:
           AppLog.add('play', '${p.productID} error: ${p.error?.code}');
-          _finish('The purchase could not be completed. Please try again.');
+          if ('${p.error?.message} ${p.error?.details}'.contains('itemAlreadyOwned')) {
+            // Paid for earlier and never credited: fetch that purchase now.
+            final uid = _buyer;
+            _finish('An earlier payment for this pack is being confirmed. Your credits appear in the wallet shortly.');
+            _waiting = null;
+            _recoveredAt = null;
+            if (uid != null) unawaited(recover(userId: uid));
+          } else {
+            _finish('The purchase could not be completed. Please try again.');
+          }
         case PurchaseStatus.purchased:
           final said = await redeem(p);
           // An earlier pending payment can complete during another purchase.

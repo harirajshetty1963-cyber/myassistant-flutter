@@ -66,6 +66,10 @@ class BriefService extends ChangeNotifier {
 
   DateTime? _fetchedAt;
   Timer? _auto;
+
+  /// Kept fresh every few minutes: true between [start] and [reset].
+  @visibleForTesting
+  bool get running => _auto != null;
   bool _fetching = false;
 
   /// Another refresh was asked for while one was running (after a Done):

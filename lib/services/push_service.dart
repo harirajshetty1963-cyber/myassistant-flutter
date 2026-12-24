@@ -461,9 +461,28 @@ class PushService {
     });
   }
 
+  /// The account is leaving this phone: its messages and alerts must not
+  /// keep arriving here. Tells the server, briefly; signing out never waits
+  /// long for it, and the next account takes the phone over in any case.
+  Future<void> release() async {
+    _registeredToken = null;
+    if (ApiService.sessionToken == null) return;
+    try {
+      await ApiService.sendJson('/profile/details', method: 'PUT', body: {'fcm_token': ''})
+          .timeout(const Duration(seconds: 3));
+    } catch (e) {
+      AppLog.add('push', 'release failed: $e');
+    }
+  }
+
+  /// Nobody is signed in: the next account registers this phone itself.
+  void forgetAccount() => _registeredToken = null;
+
   int _sendAttempts = 0;
 
   Future<void> _send(String token) async {
+    final session = ApiService.sessionToken;
+    if (session == null) return;
     // sendJson returns null on ANY failure, including 401. Only remember
     // the token as registered when the server actually accepted it, so a
     // failed attempt is retried instead of being assumed done.

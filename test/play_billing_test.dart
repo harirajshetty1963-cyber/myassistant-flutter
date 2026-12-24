@@ -95,6 +95,21 @@ void main() {
     expect(store.restores, hasLength(2));
   });
 
+  test('a pack Play says is already owned is fetched, not tried again', () async {
+    final store = FakeStore();
+    billing.store = () => store;
+    await billing.close();
+    final buying = billing.buy('pack_1000', userId: 7);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    store.updates.add([
+      purchase('pack_1000', '', PurchaseStatus.error)
+        ..error = IAPError(source: 'google_play', code: 'purchase_error', message: 'BillingResponse.itemAlreadyOwned'),
+    ]);
+    expect(await buying, contains('earlier payment'));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    expect(store.restores, ['7']);
+  });
+
   test('the wallet knows whether this server confirms Play purchases', () {
     expect(WalletSummary.fromJson({'enabled': true, 'playBilling': true}).playBilling, isTrue);
     expect(WalletSummary.fromJson({'enabled': true}).playBilling, isFalse);

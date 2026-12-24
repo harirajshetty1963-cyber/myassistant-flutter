@@ -216,7 +216,6 @@ class AuthService extends ChangeNotifier {
       return;
     }
     ApiService.sessionToken = token;
-    _runSignInHooks(); // a restored session counts as signed in
     String? cached;
     try {
       cached = await _storage.read(key: _userCacheKey);
@@ -225,6 +224,9 @@ class AuthService extends ChangeNotifier {
       try {
         user = AppUser.fromJson(jsonDecode(cached));
         restored = true;
+        // A restored session counts as signed in. After [user] is set: the
+        // hooks ask whose session it is (2026-12-25).
+        _runSignInHooks();
         notifyListeners();
         _validate(token); // background — no launch stall
         return;
@@ -232,6 +234,7 @@ class AuthService extends ChangeNotifier {
     }
     await _validate(token);
     restored = true;
+    if (ApiService.sessionToken != null) _runSignInHooks();
     notifyListeners();
   }
 
@@ -385,7 +388,9 @@ class AuthService extends ChangeNotifier {
 
   // ---------------- SESSION ----------------
 
-  Future<void> signOut() async {
+  Future<void> signOut({bool accountGone = false}) async {
+    // First, while the server still knows who is asking.
+    if (!accountGone) await PushService.instance.release();
     try {
       await _google.signOut();
     } catch (_) {}
@@ -470,9 +475,11 @@ class AuthService extends ChangeNotifier {
     }
     for (final hook in _signOutHooks) {
       try {
-        await hook();
-      } catch (_) {
-        // One service failing to clean up must not keep the user signed in.
+        await hook().timeout(const Duration(seconds: 3));
+      } catch (e) {
+        // One service failing to clean up, or never finishing (a player that
+        // does not answer), must not keep the user signed in.
+        AppLog.add('auth', 'sign-out clean-up: $e');
       }
     }
   }
@@ -481,7 +488,7 @@ class AuthService extends ChangeNotifier {
   /// Throws (and stays signed in) if the server refused.
   Future<void> deleteAccount() async {
     await ApiService.deleteMyAccount();
-    await signOut();
+    await signOut(accountGone: true);
   }
 
   /// Shared tail of every flow: call the backend, store token, set user.
