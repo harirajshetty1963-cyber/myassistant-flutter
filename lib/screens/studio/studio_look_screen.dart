@@ -10,6 +10,7 @@ import '../../design/neon_widgets.dart';
 import '../../features/assistant/widgets/action_cards.dart'
     show DocumentGalleryScreen;
 import '../../services/api_service.dart';
+import '../help_feedback_sheet.dart';
 import '../../services/studio_service.dart';
 import '../../services/app_feedback.dart';
 import '../../design/motion.dart';
@@ -680,6 +681,11 @@ class _StudioLookScreenState extends State<StudioLookScreen> {
                   ),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: 'Report',
+              icon: Icon(Icons.flag_outlined, size: 19, color: Neon.textLo),
+              onPressed: () => HelpFeedbackSheet.reportAi(context, 'studio image ${out.document.id}'),
             ),
             IconButton(
               tooltip: 'View',

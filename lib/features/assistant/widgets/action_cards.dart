@@ -22,6 +22,7 @@ import '../../../services/api_service.dart';
 import '../state/assistant_state.dart';
 import 'package:video_player/video_player.dart';
 import '../../../services/app_feedback.dart';
+import '../../../screens/help_feedback_sheet.dart';
 
 /// THE ASSISTANT'S CARDS ARE LIT (2026-09-30, the client's neon
 /// reference). Each is a [GlowCard] whose rim says what it is — green done,
@@ -558,6 +559,14 @@ class ScriptCard extends StatelessWidget {
                   icon: Icon(Icons.share_rounded,
                       color: NeonTone.tip.ink, size: 19),
                 ),
+                IconButton(
+                  tooltip: 'Report',
+                  constraints:
+                      const BoxConstraints(minWidth: 44, minHeight: 44),
+                  padding: EdgeInsets.zero,
+                  onPressed: () => HelpFeedbackSheet.reportAi(context, 'text: $title'),
+                  icon: Icon(Icons.flag_outlined, color: Neon.textLo, size: 19),
+                ),
                 if (onClose != null)
                   IconButton(
                     tooltip: 'Close',
@@ -627,6 +636,11 @@ class _TextReaderPage extends StatelessWidget {
             icon: const Icon(Icons.share_rounded, size: 20),
             tooltip: 'Share',
             onPressed: () => Share.share(content, subject: title),
+          ),
+          IconButton(
+            icon: const Icon(Icons.flag_outlined, size: 20),
+            tooltip: 'Report',
+            onPressed: () => HelpFeedbackSheet.reportAi(context, 'text: $title'),
           ),
         ],
       ),
@@ -847,6 +861,14 @@ class _GeneratedImageCardState extends State<GeneratedImageCard> {
                       icon: Icon(Icons.share_rounded,
                           color: NeonTone.tip.ink, size: 20),
                     ),
+              IconButton(
+                tooltip: 'Report',
+                constraints:
+                    const BoxConstraints(minWidth: 44, minHeight: 44),
+                padding: EdgeInsets.zero,
+                onPressed: () => HelpFeedbackSheet.reportAi(context, '${_isVideo ? 'video' : 'image'} ${widget.document.id}'),
+                icon: Icon(Icons.flag_outlined, color: Neon.textLo, size: 19),
+              ),
               if (widget.onClose != null)
                 IconButton(
                   tooltip: 'Close',

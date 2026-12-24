@@ -11,15 +11,23 @@ import '../widgets/glow_cta.dart';
 /// problem or say which build they run. What they write goes to the same
 /// Feedback inbox the admin panel shows (POST /feedback), with the build.
 class HelpFeedbackSheet extends StatefulWidget {
-  const HelpFeedbackSheet({super.key});
+  const HelpFeedbackSheet({super.key, this.about});
 
-  static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
+  /// What the assistant made that is being reported, or null for general
+  /// feedback.
+  final String? about;
+
+  /// Reports something the assistant made (2026-12-24). Google Play asks for
+  /// this in the app, next to the content.
+  static Future<void> reportAi(BuildContext context, String about) => show(context, about: about);
+
+  static Future<void> show(BuildContext context, {String? about}) => showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         backgroundColor: Neon.surface,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-        builder: (_) => const HelpFeedbackSheet(),
+        builder: (_) => HelpFeedbackSheet(about: about),
       );
 
   @override
@@ -28,7 +36,8 @@ class HelpFeedbackSheet extends StatefulWidget {
 
 class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
   final _text = TextEditingController();
-  String _kind = 'bug';
+  late String _kind = widget.about == null ? 'bug' : 'ai_content';
+  String? _reason;
   bool _busy = false;
   String _version = '';
   int _build = 0;
@@ -36,7 +45,17 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
   static const _kinds = [
     ('bug', 'Report a Problem', Icons.bug_report_rounded),
     ('feature', 'Suggest an Idea', Icons.lightbulb_rounded),
+    ('ai_content', 'Report AI Content', Icons.flag_rounded),
     ('praise', 'Something Works Well', Icons.favorite_rounded),
+  ];
+
+  static const _reasons = [
+    'Offensive or Hateful',
+    'Sexual Content',
+    'Violent or Dangerous',
+    'False or Misleading',
+    'Shows a Real Person',
+    'Something Else',
   ];
 
   @override
@@ -57,9 +76,16 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
     super.dispose();
   }
 
+  static String _short(String s, int max) => s.length > max ? '${s.substring(0, max - 3)}...' : s;
+
   Future<void> _send() async {
     final words = _text.text.trim();
-    if (words.length < 4) {
+    final reporting = _kind == 'ai_content';
+    if (reporting && _reason == null) {
+      AppFeedback.show('Please choose a reason.', context: context);
+      return;
+    }
+    if (!reporting && words.length < 4) {
       AppFeedback.show('Please describe it in a few words.', context: context);
       return;
     }
@@ -67,7 +93,9 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
     HapticFeedback.lightImpact();
     final r = await ApiService.postJson('/feedback', {
       'kind': _kind,
-      'summary': words.length > 280 ? '${words.substring(0, 277)}...' : words,
+      'summary': reporting
+          ? _short('AI content: $_reason${widget.about == null ? '' : ' (${widget.about})'}', 280)
+          : _short(words, 280),
       'details': words,
       'appBuild': _build,
     });
@@ -78,7 +106,9 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
       return;
     }
     Navigator.of(context).pop();
-    AppFeedback.show('Thank you. Your feedback has been sent to the team.');
+    AppFeedback.show(reporting
+        ? 'Thank you. The team will review this content.'
+        : 'Thank you. Your feedback has been sent to the team.');
   }
 
   @override
@@ -123,7 +153,7 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Help & Feedback',
+                    Text(widget.about == null ? 'Help & Feedback' : 'Report AI Content',
                         style: NeonType.manrope(19, FontWeight.w800).copyWith(color: Neon.textHi)),
                     const SizedBox(height: 2),
                     Text('The team reads every message.',
@@ -132,7 +162,8 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
                 ),
               ]),
               const SizedBox(height: 18),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              if (widget.about == null)
+                Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final k in _kinds)
                   ChoiceChip(
                     selected: _kind == k.$1,
@@ -141,6 +172,20 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
                     label: Text(k.$2),
                   ),
               ]),
+              if (_kind == 'ai_content') ...[
+                const SizedBox(height: 14),
+                Text('What is wrong with it?',
+                    style: NeonType.manrope(14, FontWeight.w700).copyWith(color: Neon.textHi)),
+                const SizedBox(height: 8),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final r in _reasons)
+                    ChoiceChip(
+                      selected: _reason == r,
+                      onSelected: (_) => setState(() => _reason = r),
+                      label: Text(r),
+                    ),
+                ]),
+              ],
               const SizedBox(height: 14),
               TextField(
                 controller: _text,
@@ -149,7 +194,9 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
                 maxLength: 2000,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: _kind == 'bug'
+                  hintText: _kind == 'ai_content'
+                      ? 'Add details (optional).'
+                      : _kind == 'bug'
                       ? 'What happened, and what did you expect?'
                       : 'Tell the team what you have in mind.',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -157,7 +204,7 @@ class _HelpFeedbackSheetState extends State<HelpFeedbackSheet> {
               ),
               const SizedBox(height: 8),
               GlowCta(
-                label: 'Send Feedback',
+                label: _kind == 'ai_content' ? 'Send Report' : 'Send Feedback',
                 icon: Icons.send_rounded,
                 busy: _busy,
                 busyLabel: 'Sending',
