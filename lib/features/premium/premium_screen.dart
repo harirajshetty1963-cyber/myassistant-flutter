@@ -519,9 +519,14 @@ class _PlanCard extends StatelessWidget {
             : null,
       ),
       child: Column(children: [
-        Text(plan.name,
-            style: TextStyle(
-                color: _P.text, fontSize: 18, fontWeight: FontWeight.w700)),
+        // One line on every phone: "Professional" broke mid-word.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(plan.name,
+              maxLines: 1,
+              style: TextStyle(
+                  color: _P.text, fontSize: 18, fontWeight: FontWeight.w700)),
+        ),
         const SizedBox(height: 8),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
@@ -892,8 +897,11 @@ class _Footer extends StatelessWidget {
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         Icon(Icons.favorite_rounded, color: _P.violet, size: 16),
         const SizedBox(width: 8),
-        Text('Thank you for choosing MyAssistant.',
-            style: TextStyle(color: _P.textLo, fontSize: 14)),
+        Flexible(
+          child: Text('Thank you for choosing MyAssistant.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: _P.textLo, fontSize: 14)),
+        ),
         const SizedBox(width: 8),
         Icon(Icons.favorite_rounded, color: _P.violet, size: 16),
       ]),

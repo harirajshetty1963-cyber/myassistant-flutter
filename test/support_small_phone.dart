@@ -1,6 +1,7 @@
 // EVERY SCREEN ON A SMALL PHONE WITH LARGE TEXT (2026-12-25): 320 x 640 with
-// text at 1.4 times. Nothing may overflow while a screen loads or when the
-// server cannot be reached, in the light or the dark theme.
+// text at 1.4 times. Each screen opens four times: without a server, then as
+// a doctor, an advocate and a business owner with a full day of data. Nothing
+// may overflow or fail, from the top of the screen to the bottom.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -58,6 +59,8 @@ import 'package:myassistant/screens/memory_screen.dart';
 import 'package:myassistant/screens/news_screen.dart';
 import 'package:myassistant/screens/notification_settings_screen.dart';
 import 'package:myassistant/screens/phone/call_notes_screen.dart';
+import 'package:myassistant/services/call_recording_watcher.dart';
+import 'package:myassistant/services/persona.dart';
 import 'package:myassistant/screens/pro/cases_screen.dart';
 import 'package:myassistant/screens/pro/invoices_screen.dart';
 import 'package:myassistant/screens/pro/leads_screen.dart';
@@ -72,6 +75,8 @@ import 'package:myassistant/screens/studio/studio_screen.dart';
 import 'package:myassistant/screens/theme_colour_screen.dart';
 import 'package:myassistant/screens/workspace/workspace_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support_screens_server.dart';
 
 final screens = <String, Widget Function()>{
   'AirlinesScreen': () => const AirlinesScreen(),
@@ -147,10 +152,14 @@ final screens = <String, Widget Function()>{
   'WorkspaceScreen': () => const WorkspaceScreen(),
 };
 
-void main() {
+/// Opens every screen for [persona]; empty means without a server. One
+/// file for each, so they run side by side.
+void sweepScreens(String persona) {
   TestWidgetsFlutterBinding.ensureInitialized();
+  final server = ScreensServer('test/fixtures/screens.json');
   // The app's own letters: a test's stand-in font is far wider than any text.
   setUpAll(() async {
+    HttpOverrides.global = server;
     const dir = 'assets/google_fonts/InterTight-';
     Future<ByteData> face(String w) async => ByteData.sublistView(await File('$dir$w.ttf').readAsBytes());
     for (final family in ['Roboto', 'InterTight', 'FlutterTest']) {
@@ -174,26 +183,40 @@ void main() {
         (c) async => c.method == 'requestPermissions' ? {for (final p in c.arguments as List) p: 0} : 0);
   });
 
-  for (final e in screens.entries) {
-    testWidgets(e.key, (t) async {
-      t.view.physicalSize = const Size(640, 1280);
-      t.view.devicePixelRatio = 2;
-      addTearDown(t.view.reset);
-      final said = <String>[];
-      final old = FlutterError.onError;
-      FlutterError.onError = (d) => said.add(d.toString().split('\n').take(14).join('\n'));
-      await t.pumpWidget(MaterialApp(
-        builder: (c, child) => MediaQuery(
-            data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.4)), child: child!),
-        home: Material(child: e.value()), // as the shell hosts its tabs
-      ));
-      for (var i = 0; i < 6; i++) {
-        await t.pump(const Duration(milliseconds: 400));
-      }
-      await t.pumpWidget(const SizedBox());
-      await t.pump(const Duration(minutes: 2));
-      FlutterError.onError = old;
-      expect(said, isEmpty, reason: said.join('\n---\n'));
-    });
-  }
+  group(persona.isEmpty ? 'without a server' : persona, () {
+    for (final e in screens.entries) {
+      testWidgets(e.key, (t) async {
+        server.persona = persona;
+        Persona.notifier.value = persona;
+        t.view.physicalSize = const Size(640, 1280);
+        t.view.devicePixelRatio = 2;
+        addTearDown(t.view.reset);
+        final said = <String>[];
+        final old = FlutterError.onError;
+        FlutterError.onError = (d) {
+          // A picture that is not there is drawn as its stand-in.
+          if (d.library == 'image resource service') return;
+          said.add(d.toString().split('\n').take(14).join('\n'));
+        };
+        await t.pumpWidget(MaterialApp(
+          builder: (c, child) =>
+              MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.4)), child: child!),
+          home: Material(child: e.value()), // as the shell hosts its tabs
+        ));
+        for (var i = 0; i < 6; i++) {
+          await t.pump(const Duration(milliseconds: 400));
+        }
+        for (var i = 0; i < 8; i++) {
+          await t.dragFrom(const Offset(160, 480), const Offset(0, -380));
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        CallRecordingWatcher.instance.stop(); // runs as long as the app does
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(minutes: 2));
+        FlutterError.onError = old;
+        expect(said, isEmpty, reason: said.join('\n---\n'));
+      });
+    }
+  });
+  tearDownAll(() => debugPrint('no answer recorded for: ${server.missing.join(' ')}'));
 }

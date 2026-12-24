@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../design/motion.dart';
@@ -164,7 +165,19 @@ class _MonthCalendarState extends State<MonthCalendar> {
       _days = {for (final e in d.entries) e.key: List.of(e.value)};
       _loading = false;
     });
-    widget.onMonthItems?.call(_year, _month, _days);
+    _tellScreen();
+  }
+
+  /// A month already seen is drawn while the calendar screen is still being
+  /// built, and a screen cannot be changed then: it hears just after.
+  void _tellScreen() {
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onMonthItems?.call(_year, _month, _days);
+      });
+    } else {
+      widget.onMonthItems?.call(_year, _month, _days);
+    }
   }
 
   Future<void> _fetch() async {
@@ -179,7 +192,7 @@ class _MonthCalendarState extends State<MonthCalendar> {
     if (fresh == null) {
       // Network blip: keep whatever is on screen rather than blanking it.
       if (_loading) setState(() => _loading = false);
-      widget.onMonthItems?.call(_year, _month, _days);
+      _tellScreen();
       return;
     }
     _setDays(fresh);

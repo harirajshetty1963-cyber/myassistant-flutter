@@ -226,7 +226,7 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
                         style: TextStyle(color: Neon.textDim, fontSize: 14)),
                   ),
                 for (var i = 0; i < sessions.length; i++)
-                  Row(children: [
+                  Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                     TextButton(
                       onPressed: () async {
                         final t = await _pickTime(sessions[i][0]);

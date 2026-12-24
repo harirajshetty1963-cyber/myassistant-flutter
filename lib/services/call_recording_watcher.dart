@@ -48,6 +48,12 @@ class CallRecordingWatcher {
     scan();
   }
 
+  /// The toggle went off, or the person signed out.
+  void stop() {
+    _tick?.cancel();
+    _tick = null;
+  }
+
   /// The audio-files permission, asked only when the toggle goes on.
   /// Android 13+ = READ_MEDIA_AUDIO; older = storage.
   Future<bool> ensurePermission() async {

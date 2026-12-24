@@ -621,11 +621,13 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
                     Icon(Icons.schedule_rounded,
                         size: 13, color: on ? Neon.violet : Neon.textLo),
                     const SizedBox(width: 5),
-                    Text('${r.when}, ${_twelve(time)}',
-                        style: TextStyle(
-                            color: on ? Neon.violet : Neon.textLo,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600)),
+                    Flexible(
+                      child: Text('${r.when}, ${_twelve(time)}',
+                          style: TextStyle(
+                              color: on ? Neon.violet : Neon.textLo,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600)),
+                    ),
                   ]),
                 ),
               ),
@@ -660,13 +662,16 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
 
   // ── Quick actions ───────────────────────────────────────────────────────
   Widget _actionsGrid(WorkspaceOverview o) {
-    return GridView.count(
-      crossAxisCount: 2,
+    return GridView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 1.55,
+      // The icon, a gap and two lines at the phone's own text size.
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        mainAxisExtent: 76 + 2 * 1.25 * MediaQuery.textScalerOf(context).scale(13),
+      ),
       children: [
         for (final a in o.pack.actions)
           Material(
@@ -960,11 +965,10 @@ class _BlockRow extends StatelessWidget {
                             fontWeight: now ? FontWeight.w700 : FontWeight.w500,
                             height: 1.3)),
                     const SizedBox(height: 3),
-                    Row(children: [
+                    Wrap(spacing: 8, children: [
                       Text('${block.start} – ${block.end}',
                           style:
                               TextStyle(color: Neon.textDim, fontSize: 12)),
-                      const SizedBox(width: 8),
                       Text(
                           now
                               ? 'Now · ${labelFor(block.kind)}'

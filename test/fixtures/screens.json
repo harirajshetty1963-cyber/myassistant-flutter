@@ -1,0 +1,8155 @@
+{
+ "madeAt": 1798138412847,
+ "answers": {
+  "doctor": {
+   "/avatar-profile": {
+    "consented": false,
+    "consented_at": null,
+    "enabled": false,
+    "has_video": false,
+    "video": null,
+    "has_face": false,
+    "has_voice": false,
+    "script_version": 1
+   },
+   "/brief": {
+    "name": "Dr",
+    "address": "Ma'am",
+    "weather_line": null,
+    "weather_note": null,
+    "agenda": [
+     {
+      "kind": "reminder",
+      "id": 4,
+      "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "at": 1798142012847
+     }
+    ],
+    "agenda_loaded": true,
+    "tomorrow": [
+     {
+      "kind": "reminder",
+      "id": 1,
+      "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "at": 1798224812847
+     }
+    ],
+    "dates": [],
+    "practice": {
+     "recalls": [
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "label": "due tomorrow"
+      },
+      {
+       "name": "Priya S",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "label": "due Sun"
+      }
+     ],
+     "dues": [
+      {
+       "name": "Mohammed Abdul Rahman Siddiqui",
+       "balance": 125002
+      },
+      {
+       "name": "Priya S",
+       "balance": 125001
+      },
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "balance": 125000
+      }
+     ],
+     "duesTotal": 375003
+    },
+    "promises": [],
+    "messages": [],
+    "appointments": [],
+    "people": [],
+    "people_count": 0,
+    "headlines": [],
+    "screen_time": null
+   },
+   "/brief/calendar": {
+    "year": 2026,
+    "month": 12,
+    "days": {
+     "24": [
+      {
+       "kind": "reminder",
+       "title": "Renew the clinic insurance",
+       "id": 5,
+       "del": "reminders",
+       "at": 1798052012847
+      }
+     ],
+     "25": [
+      {
+       "kind": "reminder",
+       "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "id": 4,
+       "del": "reminders",
+       "at": 1798142012847
+      }
+     ],
+     "26": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+       "id": 1,
+       "del": "reminders",
+       "at": 1798224812847
+      }
+     ],
+     "27": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Priya S — Fasting sugar and HbA1c",
+       "id": 2,
+       "del": "reminders",
+       "at": 1798311212847
+      }
+     ],
+     "28": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+       "id": 3,
+       "del": "reminders",
+       "at": 1798397612847
+      }
+     ]
+    }
+   },
+   "/calls/analysis": {
+    "enabled": true,
+    "consentAt": 0
+   },
+   "/calls/recent": {
+    "calls": []
+   },
+   "/cashback": {
+    "enabled": false
+   },
+   "/chat/directory": {
+    "onApp": [],
+    "invite": []
+   },
+   "/chat/groups": {
+    "groups": [
+     {
+      "id": 1,
+      "title": "Subramaniam family and friends, Chennai",
+      "members": 1,
+      "last": "",
+      "lastAt": 1798138413401,
+      "unread": 0,
+      "agentReplies": false,
+      "muted": false
+     }
+    ]
+   },
+   "/chat/groups/1": {
+    "group": {
+     "id": 1,
+     "title": "Subramaniam family and friends, Chennai",
+     "agentReplies": false,
+     "muted": false
+    },
+    "members": [
+     {
+      "userId": 1,
+      "name": "Dr Meenakshi Sundareswaran"
+     }
+    ],
+    "messages": []
+   },
+   "/chat/threads": {
+    "threads": []
+   },
+   "/chat/invite": {
+    "text": "Dr is using My Assistant — it takes calls, reminders and messages off your plate. Get it here: https://myassistantapp.tech"
+   },
+   "/clinic/appointments/upcoming": {
+    "from": 1798137000000,
+    "days": 30,
+    "appointments": [
+     {
+      "id": 1,
+      "clientId": 1,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 2,
+      "clientId": 2,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 3,
+      "clientId": 3,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/appointments": {
+    "dayStart": 1798137000000,
+    "appointments": [
+     {
+      "id": 1,
+      "clientId": 1,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 2,
+      "clientId": 2,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 3,
+      "clientId": 3,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/dues": {
+    "dues": [
+     {
+      "clientId": 3,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 2,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 1,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "total": 375003
+   },
+   "/clinic/followups": {
+    "overdue": [],
+    "today": [],
+    "upcoming": [
+     {
+      "id": 1,
+      "clientId": 1,
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 2,
+      "clientId": 2,
+      "clientName": "Priya S",
+      "clientPhone": "+919000000011",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 3,
+      "clientId": 3,
+      "clientName": "Mohammed Abdul Rahman Siddiqui",
+      "clientPhone": "+919000000012",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "notifyPatient": true,
+      "patientCalled": false
+     }
+    ]
+   },
+   "/shortcuts": {
+    "ok": true,
+    "shortcuts": [],
+    "limits": {
+     "max_shortcuts": 50,
+     "max_steps": 10,
+     "max_names": 4
+    }
+   },
+   "/studio": {
+    "recipes": [
+     {
+      "id": "outfit",
+      "title": "Try on an outfit",
+      "blurb": "See yourself in it before you buy it",
+      "icon": "outfit",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "outfit",
+        "label": "What to wear",
+        "type": "text",
+        "hint": "navy suit, red silk saree, denim jacket"
+       },
+       {
+        "key": "fit",
+        "label": "Fit",
+        "type": "choice",
+        "options": [
+         "as it comes",
+         "slim fit",
+         "relaxed fit",
+         "oversized"
+        ]
+       },
+       {
+        "key": "occasion",
+        "label": "Occasion",
+        "type": "text",
+        "hint": "office, wedding, interview"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "navy-suit",
+        "label": "Navy suit"
+       },
+       {
+        "id": "charcoal-suit",
+        "label": "Charcoal suit"
+       },
+       {
+        "id": "formal-shirt",
+        "label": "Formal shirt"
+       },
+       {
+        "id": "kurta",
+        "label": "Kurta"
+       },
+       {
+        "id": "sherwani",
+        "label": "Sherwani"
+       },
+       {
+        "id": "saree",
+        "label": "Silk saree"
+       },
+       {
+        "id": "lehenga",
+        "label": "Lehenga"
+       },
+       {
+        "id": "salwar",
+        "label": "Salwar kameez"
+       },
+       {
+        "id": "casual-tee",
+        "label": "Casual weekend"
+       },
+       {
+        "id": "ethnic-fusion",
+        "label": "Indo-western"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "hair",
+      "title": "Try a hairstyle",
+      "blurb": "A new cut or colour, on your own face",
+      "icon": "hair",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Hairstyle",
+        "type": "text",
+        "hint": "short fade, long layers, low bun"
+       },
+       {
+        "key": "colour",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Keep my colour",
+         "Natural black",
+         "Dark brown",
+         "Chestnut",
+         "Burgundy",
+         "Caramel highlights",
+         "Salt and pepper",
+         "Silver"
+        ]
+       },
+       {
+        "key": "length",
+        "label": "Length",
+        "type": "choice",
+        "options": [
+         "as described",
+         "shorter",
+         "longer"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "fade",
+        "label": "Short fade"
+       },
+       {
+        "id": "side-part",
+        "label": "Side part"
+       },
+       {
+        "id": "crew",
+        "label": "Crew cut"
+       },
+       {
+        "id": "curls",
+        "label": "Natural curls"
+       },
+       {
+        "id": "long-layers",
+        "label": "Long layers"
+       },
+       {
+        "id": "bob",
+        "label": "Bob"
+       },
+       {
+        "id": "bun",
+        "label": "Low bun"
+       },
+       {
+        "id": "braid",
+        "label": "Braid"
+       },
+       {
+        "id": "ponytail",
+        "label": "High ponytail"
+       },
+       {
+        "id": "buzz",
+        "label": "Buzz cut"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "beard",
+      "title": "Try a beard",
+      "blurb": "Shave it off or grow it out, first",
+      "icon": "beard",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Facial hair",
+        "type": "text",
+        "hint": "full beard, goatee, clean shaven"
+       }
+      ],
+      "presets": [
+       {
+        "id": "clean",
+        "label": "Clean shaven"
+       },
+       {
+        "id": "stubble",
+        "label": "Light stubble"
+       },
+       {
+        "id": "full",
+        "label": "Full beard"
+       },
+       {
+        "id": "goatee",
+        "label": "Goatee"
+       },
+       {
+        "id": "moustache",
+        "label": "Moustache"
+       },
+       {
+        "id": "french",
+        "label": "French beard"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "eyewear",
+      "title": "Try spectacles",
+      "blurb": "Frames on your face, not a model's",
+      "icon": "eyewear",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "frame",
+        "label": "Frames",
+        "type": "text",
+        "hint": "thin gold round frames, black rectangular, aviators"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "jewellery",
+      "title": "Try jewellery",
+      "blurb": "Necklaces, earrings, bangles — on you",
+      "icon": "jewellery",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "piece",
+        "label": "The piece",
+        "type": "text",
+        "hint": "temple-gold necklace, jhumkas, diamond studs"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "custom",
+      "title": "Custom look",
+      "blurb": "Your photo, a reference, your words",
+      "icon": "custom",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "notes",
+        "label": "What should I do?",
+        "type": "text",
+        "hint": "Wear the watch from the reference, give me this beach background"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "headshot",
+      "title": "Professional headshot",
+      "blurb": "A LinkedIn-ready portrait from a phone photo",
+      "icon": "headshot",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "attire",
+        "label": "Attire",
+        "type": "choice",
+        "options": [
+         "Business suit",
+         "Formal shirt",
+         "Smart casual",
+         "Kurta",
+         "Saree",
+         "Doctor's coat",
+         "Keep what I'm wearing"
+        ]
+       },
+       {
+        "key": "backdrop",
+        "label": "Background",
+        "type": "choice",
+        "options": [
+         "Studio grey",
+         "Modern office",
+         "Library",
+         "Garden light",
+         "City at night",
+         "Pure white"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "idphoto",
+      "title": "Passport / visa photo",
+      "blurb": "Spec-correct ID photo from a normal photo of you",
+      "icon": "id",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "spec",
+        "label": "Document",
+        "type": "choice",
+        "options": [
+         "India passport",
+         "PAN / Aadhaar",
+         "US visa / DV",
+         "Schengen visa",
+         "UK passport"
+        ],
+        "required": true
+       },
+       {
+        "key": "attire",
+        "label": "Clothing",
+        "type": "choice",
+        "options": [
+         "Keep what I'm wearing",
+         "Plain dark shirt",
+         "Formal shirt and jacket",
+         "Plain dark top"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": [
+       {
+        "id": "india-passport",
+        "label": "India passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         630,
+         810
+        ]
+       },
+       {
+        "id": "pan-aadhaar",
+        "label": "PAN / Aadhaar",
+        "mm": [
+         25,
+         35
+        ],
+        "px": [
+         1000,
+         1400
+        ]
+       },
+       {
+        "id": "us-visa",
+        "label": "US visa / DV",
+        "mm": [
+         51,
+         51
+        ],
+        "px": [
+         1200,
+         1200
+        ]
+       },
+       {
+        "id": "schengen",
+        "label": "Schengen visa",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       },
+       {
+        "id": "uk",
+        "label": "UK passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       }
+      ]
+     },
+     {
+      "id": "restore",
+      "title": "Restore an old photo",
+      "blurb": "Repair, sharpen and colourise family photos",
+      "icon": "restore",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "colourise",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Add natural colour",
+         "Keep it black and white"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Anything to fix",
+        "type": "text",
+        "hint": "the tear across the corner, my father's face is faded"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "backdrop",
+      "title": "Change the background",
+      "blurb": "Same you, better setting",
+      "icon": "backdrop",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "scene",
+        "label": "New background",
+        "type": "text",
+        "hint": "a modern office, a beach at sunset, plain white"
+       }
+      ],
+      "presets": [
+       {
+        "id": "studio-grey",
+        "label": "Studio grey"
+       },
+       {
+        "id": "office",
+        "label": "Modern office"
+       },
+       {
+        "id": "bookshelf",
+        "label": "Library"
+       },
+       {
+        "id": "outdoor-green",
+        "label": "Garden light"
+       },
+       {
+        "id": "city-night",
+        "label": "City at night"
+       },
+       {
+        "id": "white",
+        "label": "Pure white"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "occasion",
+      "title": "Dress me for an occasion",
+      "blurb": "A complete look — outfit, hair, setting",
+      "icon": "occasion",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "occasion",
+        "label": "The occasion",
+        "type": "text",
+        "required": true,
+        "hint": "my cousin's wedding reception, a job interview, Diwali"
+       },
+       {
+        "key": "style",
+        "label": "Style",
+        "type": "choice",
+        "options": [
+         "Traditional",
+         "Western formal",
+         "Indo-western",
+         "Smart casual"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "text",
+        "hint": "it's outdoors, in the evening, the theme is pastel"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     }
+    ],
+    "photos": [],
+    "looks": [],
+    "cap": {
+     "used": 0,
+     "limit": 40
+    },
+    "consentedAt": 0,
+    "providers": [
+     {
+      "name": "openai",
+      "ready": false
+     }
+    ]
+   },
+   "/privacy/prefs": {
+    "helpImprove": null,
+    "effective": false,
+    "ask": true,
+    "decidedAt": null,
+    "noticeVersion": "help-improve-v1",
+    "keeps": {
+     "recordingDays": 14,
+     "privateTurnDays": 7
+    }
+   },
+   "/tools/calendar/extras": {
+    "region": "IN",
+    "from": "2026-12-24",
+    "to": "2027-02-22",
+    "items": [
+     {
+      "date": "2026-12-25",
+      "kind": "holiday",
+      "title": "Christmas",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2026-12-31",
+      "kind": "world_day",
+      "title": "New Year's Eve",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-01",
+      "kind": "world_day",
+      "title": "New Year's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-14",
+      "kind": "festival",
+      "title": "Makar Sankranti",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-15",
+      "kind": "festival",
+      "title": "Pongal",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-26",
+      "kind": "holiday",
+      "title": "Republic Day",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-01",
+      "kind": "event",
+      "title": "Union Budget",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": "Presented in Parliament",
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-04",
+      "kind": "world_day",
+      "title": "World Cancer Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-14",
+      "kind": "world_day",
+      "title": "Valentine's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-21",
+      "kind": "world_day",
+      "title": "International Mother Language Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     }
+    ]
+   },
+   "/clinic/profile": {
+    "profile": {
+     "userId": 1,
+     "clinicName": "Sri Meenakshi Multispeciality Clinic and Diabetes Centre",
+     "address": "24 North Usman Road, T. Nagar, Chennai",
+     "phone": "",
+     "fee": 1500,
+     "regNo": "",
+     "qualification": "",
+     "hours": {
+      "sun": [],
+      "mon": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "tue": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "wed": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "thu": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "fri": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "sat": [
+       [
+        "10:00",
+        "13:00"
+       ]
+      ]
+     },
+     "slotMin": 15,
+     "configured": true
+    }
+   },
+   "/clinic/slots": {
+    "dayStart": 1798137000000,
+    "slots": [
+     1798173000000,
+     1798173900000,
+     1798174800000,
+     1798175700000,
+     1798176600000,
+     1798177500000,
+     1798178400000,
+     1798179300000,
+     1798180200000,
+     1798181100000,
+     1798182000000,
+     1798182900000,
+     1798198200000,
+     1798199100000,
+     1798200000000,
+     1798200900000,
+     1798201800000,
+     1798202700000,
+     1798203600000,
+     1798204500000,
+     1798205400000,
+     1798206300000,
+     1798207200000,
+     1798208100000
+    ]
+   },
+   "/clinic/today": {
+    "dayStart": 1798137000000,
+    "patients": 5,
+    "followUps": {
+     "overdue": [],
+     "today": [],
+     "upcoming": [
+      {
+       "id": 1,
+       "clientId": 1,
+       "clientName": "Venkataraghavan Subramaniam",
+       "clientPhone": "+919000000010",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 2,
+       "clientId": 2,
+       "clientName": "Priya S",
+       "clientPhone": "+919000000011",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 3,
+       "clientId": 3,
+       "clientName": "Mohammed Abdul Rahman Siddiqui",
+       "clientPhone": "+919000000012",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798397612847,
+       "notifyPatient": true,
+       "patientCalled": false
+      }
+     ]
+    },
+    "dues": [
+     {
+      "clientId": 3,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 2,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 1,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "duesCount": 3,
+    "duesTotal": 375003,
+    "appointments": [
+     {
+      "id": 1,
+      "clientId": 1,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 2,
+      "clientId": 2,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 3,
+      "clientId": 3,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clients": {
+    "clients": [
+     {
+      "id": 1,
+      "name": "Venkataraghavan Subramaniam",
+      "kind": "patient",
+      "phone": "+919000000010",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138412907,
+      "updatedAt": 1798138412926
+     },
+     {
+      "id": 5,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "kind": "patient",
+      "phone": "+919000000014",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138412921,
+      "updatedAt": 1798138412921
+     },
+     {
+      "id": 4,
+      "name": "Lakshmi Narayanan",
+      "kind": "patient",
+      "phone": "+919000000013",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138412917,
+      "updatedAt": 1798138412917
+     },
+     {
+      "id": 3,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "kind": "patient",
+      "phone": "+919000000012",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138412914,
+      "updatedAt": 1798138412914
+     },
+     {
+      "id": 2,
+      "name": "Priya S",
+      "kind": "patient",
+      "phone": "+919000000011",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138412911,
+      "updatedAt": 1798138412911
+     }
+    ]
+   },
+   "/clients/1": {
+    "client": {
+     "id": 1,
+     "name": "Venkataraghavan Subramaniam",
+     "kind": "patient",
+     "phone": "+919000000010",
+     "email": "a.long.address.for.testing@example.com",
+     "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+     "tags": "diabetes, follow-up",
+     "createdAt": 1798138412907,
+     "updatedAt": 1798138412926
+    },
+    "notes": [
+     {
+      "id": 1,
+      "clientId": 1,
+      "text": "Blood pressure 150/95. Asked to return with a fasting sugar report next week.",
+      "createdAt": 1798138412923
+     }
+    ],
+    "documents": [],
+    "recall": {
+     "id": 1,
+     "clientId": 1,
+     "note": "Fasting sugar and HbA1c",
+     "dueAt": 1798224812847,
+     "notifyPatient": true,
+     "status": "pending",
+     "createdAt": 1798138413015
+    },
+    "balance": 125000
+   },
+   "/connect/people": {
+    "people": []
+   },
+   "/connect/settings": {
+    "open": "everyone",
+    "modes": [
+     "everyone",
+     "contacts",
+     "off"
+    ]
+   },
+   "/docs": {
+    "documents": [],
+    "scope": "all"
+   },
+   "/email/account": {
+    "connected": false
+   },
+   "/go": {
+    "merchants": [
+     {
+      "id": "pharmeasy",
+      "name": "PharmEasy",
+      "category": "Medicines",
+      "color": "#10847E",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.phonegap.rxpal"
+     },
+     {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "category": "Food & groceries",
+      "color": "#FC8019",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "in.swiggy.android"
+     },
+     {
+      "id": "zomato",
+      "name": "Zomato",
+      "category": "Food & groceries",
+      "color": "#E23744",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.application.zomato"
+     },
+     {
+      "id": "blinkit",
+      "name": "Blinkit",
+      "category": "Food & groceries",
+      "color": "#F8CB46",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.grofers.customerapp"
+     },
+     {
+      "id": "ownly",
+      "name": "Ownly",
+      "category": "Food & groceries",
+      "color": "#E8336F",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.ownly.customer"
+     },
+     {
+      "id": "zepto",
+      "name": "Zepto",
+      "category": "Food & groceries",
+      "color": "#7B2BF9",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.zeptoconsumerapp"
+     },
+     {
+      "id": "bigbasket",
+      "name": "BigBasket",
+      "category": "Food & groceries",
+      "color": "#84C225",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.bigbasket.mobileapp"
+     },
+     {
+      "id": "uber",
+      "name": "Uber",
+      "category": "Rides",
+      "color": "#000000",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.ubercab"
+     },
+     {
+      "id": "ola",
+      "name": "Ola",
+      "category": "Rides",
+      "color": "#1C1C1C",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.olacabs.customer"
+     },
+     {
+      "id": "rapido",
+      "name": "Rapido",
+      "category": "Rides",
+      "color": "#F9C933",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.rapido.passenger"
+     },
+     {
+      "id": "nammayatri",
+      "name": "Namma Yatri",
+      "category": "Rides",
+      "color": "#2E2E2E",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "in.juspay.nammayatri"
+     },
+     {
+      "id": "myntra",
+      "name": "Myntra",
+      "category": "Fashion",
+      "color": "#FF3F6C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.myntra.android"
+     },
+     {
+      "id": "ajio",
+      "name": "AJIO",
+      "category": "Fashion",
+      "color": "#2C4152",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.ril.ajio"
+     },
+     {
+      "id": "nykaafashion",
+      "name": "Nykaa Fashion",
+      "category": "Fashion",
+      "color": "#E80071",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nds"
+     },
+     {
+      "id": "tatacliq",
+      "name": "Tata CLiQ",
+      "category": "Fashion",
+      "color": "#DA1C5C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.tul.tatacliq"
+     },
+     {
+      "id": "amazonfashion",
+      "name": "Amazon Fashion",
+      "category": "Fashion",
+      "color": "#232F3E",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "nykaa",
+      "name": "Nykaa",
+      "category": "Beauty",
+      "color": "#FC2779",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nykaa"
+     },
+     {
+      "id": "purplle",
+      "name": "Purplle",
+      "category": "Beauty",
+      "color": "#7A2E8E",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.manash.purplle"
+     },
+     {
+      "id": "mamaearth",
+      "name": "Mamaearth",
+      "category": "Beauty",
+      "color": "#00AEEF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.mamaearthapp"
+     },
+     {
+      "id": "amazon",
+      "name": "Amazon",
+      "category": "Shopping",
+      "color": "#FF9900",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "category": "Shopping",
+      "color": "#2874F0",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.flipkart.android"
+     },
+     {
+      "id": "croma",
+      "name": "Croma",
+      "category": "Shopping",
+      "color": "#0F8B8D",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null
+     },
+     {
+      "id": "reliancedigital",
+      "name": "Reliance Digital",
+      "category": "Shopping",
+      "color": "#E42529",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.digital.reliance"
+     },
+     {
+      "id": "porter",
+      "name": "Porter",
+      "category": "Moving & delivery",
+      "color": "#1E4FD8",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.theporter.android.customerapp"
+     },
+     {
+      "id": "shiprocket",
+      "name": "Shiprocket",
+      "category": "Moving & delivery",
+      "color": "#7347EF",
+      "earns": false,
+      "program": "partner",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.shiprocket.shiprocket"
+     },
+     {
+      "id": "urbancompany",
+      "name": "Urban Company",
+      "category": "Home services",
+      "color": "#111111",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.urbanclap.urbanclap"
+     },
+     {
+      "id": "zeon",
+      "name": "Zeon",
+      "category": "EV charging",
+      "color": "#E31E24",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.namp.zeon"
+     },
+     {
+      "id": "tata1mg",
+      "name": "Tata 1mg",
+      "category": "Medicines",
+      "color": "#FF6F61",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.aranoah.healthkart.plus"
+     },
+     {
+      "id": "apollo247",
+      "name": "Apollo 24|7",
+      "category": "Medicines",
+      "color": "#02475B",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.apollo.patientapp"
+     },
+     {
+      "id": "netmeds",
+      "name": "Netmeds",
+      "category": "Medicines",
+      "color": "#32AEB1",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.NetmedsMarketplace.Netmeds"
+     },
+     {
+      "id": "makemytrip",
+      "name": "MakeMyTrip",
+      "category": "Travel & stays",
+      "color": "#E73C33",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.makemytrip"
+     },
+     {
+      "id": "goibibo",
+      "name": "Goibibo",
+      "category": "Travel & stays",
+      "color": "#EC5B24",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.goibibo"
+     },
+     {
+      "id": "booking",
+      "name": "Booking.com",
+      "category": "Travel & stays",
+      "color": "#003580",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.booking"
+     },
+     {
+      "id": "agoda",
+      "name": "Agoda",
+      "category": "Travel & stays",
+      "color": "#5392F9",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.agoda.mobile.consumer"
+     },
+     {
+      "id": "bookmyshow",
+      "name": "BookMyShow",
+      "category": "Movies & events",
+      "color": "#F84464",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.bt.bms"
+     },
+     {
+      "id": "policybazaar",
+      "name": "Policybazaar",
+      "category": "Insurance",
+      "color": "#0065FF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.policybazaar"
+     },
+     {
+      "id": "acko",
+      "name": "ACKO",
+      "category": "Insurance",
+      "color": "#582CDB",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.acko.android"
+     },
+     {
+      "id": "fnp",
+      "name": "Ferns N Petals",
+      "category": "Gifts",
+      "color": "#7D8035",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.Clairvoyant.FernsAndPetals"
+     },
+     {
+      "id": "igp",
+      "name": "IGP",
+      "category": "Gifts",
+      "color": "#E23744",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.igp.android"
+     }
+    ]
+   },
+   "/google/status": {
+    "connected": false
+   },
+   "/jyotish/profiles": {
+    "profiles": []
+   },
+   "/listing": {
+    "listing": {
+     "userId": 1,
+     "persona": "doctor",
+     "slug": "dr-meenakshi-sundareswaran-t-nagar",
+     "displayName": "Dr Meenakshi Sundareswaran",
+     "headline": "Diabetologist, 18 years of experience",
+     "placeName": "Sri Meenakshi Multispeciality Clinic",
+     "address": "24 North Usman Road",
+     "area": "T. Nagar",
+     "city": "Chennai",
+     "pincode": "600017",
+     "lat": null,
+     "lng": null,
+     "phone": "+919000000011",
+     "whatsapp": "",
+     "about": "Care for diabetes and thyroid conditions.",
+     "services": [
+      "[object Object]"
+     ],
+     "languages": "",
+     "acceptsRequests": true,
+     "published": false,
+     "publishedAt": null,
+     "hasPhoto": false,
+     "views": 0,
+     "sponsored": false,
+     "updatedAt": 1798138413381
+    },
+    "url": "http://127.0.0.1:52279/p/dr-meenakshi-sundareswaran-t-nagar",
+    "missing": [
+     "location",
+     "reg_no"
+    ],
+    "postKinds": [
+     "update"
+    ],
+    "newRequests": 1,
+    "clinic": {
+     "regNo": "",
+     "qualification": "",
+     "fee": 1500,
+     "hours": "Mon–Fri 10am–1pm, 5pm–8pm; Sat 10am–1pm; Sun closed"
+    }
+   },
+   "/listing/posts": {
+    "posts": [
+     {
+      "id": 1,
+      "kind": "update",
+      "title": "Free sugar testing on Sunday",
+      "body": "From 9 am to noon. Please come without breakfast.",
+      "createdAt": 1798138413393,
+      "expiresAt": 1798743213393
+     }
+    ],
+    "postKinds": [
+     "update"
+    ]
+   },
+   "/listing/requests": {
+    "requests": [
+     {
+      "id": 1,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "phone": "+919000000015",
+      "preferred": "",
+      "message": "May I come at six in the evening on Friday?",
+      "source": "web",
+      "status": "new",
+      "appointmentId": null,
+      "createdAt": 1798138413396
+     }
+    ]
+   },
+   "/mcp/servers": {
+    "servers": []
+   },
+   "/meetings": {
+    "meetings": [
+     {
+      "id": 1,
+      "title": "Quarterly review with the hospital administration",
+      "participants": "Venkataraghavan Subramaniam, Priya S",
+      "summary": "The board agreed to extend evening hours from January.",
+      "decisions": [
+       "Extend evening hours to 9 pm"
+      ],
+      "actions": [
+       {
+        "text": "Send the revised rota",
+        "owner": "Priya S",
+        "when": "Friday",
+        "mine": false
+       }
+      ],
+      "follow_up": "Dear all, thank you for your time today.",
+      "duration_s": 3720,
+      "created_at": 1798052012847,
+      "status": "done"
+     }
+    ]
+   },
+   "/meetings/1": {
+    "id": 1,
+    "user_id": 1,
+    "title": "Quarterly review with the hospital administration",
+    "participants": "Venkataraghavan Subramaniam, Priya S",
+    "client_id": null,
+    "transcript": "Priya: We begin.",
+    "summary": "The board agreed to extend evening hours from January.",
+    "decisions": [
+     "Extend evening hours to 9 pm"
+    ],
+    "actions": [
+     {
+      "text": "Send the revised rota",
+      "owner": "Priya S",
+      "when": "Friday",
+      "mine": false
+     }
+    ],
+    "follow_up": "Dear all, thank you for your time today.",
+    "duration_s": 3720,
+    "created_at": 1798052012847,
+    "status": "done"
+   },
+   "/messages/unread": {
+    "messages": []
+   },
+   "/momentum": {
+    "ok": true,
+    "day": "2026-12-25",
+    "priorities": [],
+    "habits": [
+     {
+      "id": 1,
+      "title": "Walk for thirty minutes before the morning clinic",
+      "emoji": "",
+      "remindAt": null,
+      "doneToday": false,
+      "streak": 0,
+      "best": 0,
+      "last7": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "focus": {
+     "todayMin": 0,
+     "weekMin": 0,
+     "totalMin": 0
+    },
+    "streak": {
+     "current": 0,
+     "best": 0,
+     "activeToday": false,
+     "graceUsedThisWeek": false
+    },
+    "week": {
+     "days": [
+      {
+       "day": "2026-12-19",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-20",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-21",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-22",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-23",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-24",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-25",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      }
+     ],
+     "wins": 0,
+     "focusMin": 0,
+     "habitsKept": 0,
+     "bestDay": null
+    },
+    "milestones": [
+     {
+      "id": "streak_3",
+      "label": "3-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_7",
+      "label": "7-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_14",
+      "label": "14-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_30",
+      "label": "30-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_50",
+      "label": "50-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_100",
+      "label": "100-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_10h",
+      "label": "10 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_50h",
+      "label": "50 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_100h",
+      "label": "100 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "wins_50",
+      "label": "50 wins",
+      "earned": false,
+      "earnedOn": null
+     }
+    ]
+   },
+   "/outcomes": {
+    "outcomes": [
+     {
+      "id": 3,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "requested",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138413225,
+      "updatedAt": 1798138413225,
+      "ok": null
+     },
+     {
+      "id": 2,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "failed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138413222,
+      "updatedAt": 1798138413222,
+      "ok": false
+     },
+     {
+      "id": 1,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "completed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138413219,
+      "updatedAt": 1798138413219,
+      "ok": true
+     }
+    ]
+   },
+   "/phone/methods": {
+    "sim": true,
+    "call": false,
+    "channel": "",
+    "channels": [],
+    "typed": false
+   },
+   "/profile/full": {
+    "user": {
+     "id": 1,
+     "name": "Dr Meenakshi Sundareswaran",
+     "gender": "female",
+     "birthday": null,
+     "profession": "Doctor",
+     "organisation": "",
+     "location": "",
+     "preferred_language": "",
+     "language_asked_at": 0,
+     "timezone": "",
+     "fcm_token": "",
+     "phone_number": "+919838412848",
+     "persona": "doctor",
+     "specialty": ""
+    },
+    "assistant": {
+     "name": "Aira",
+     "gender": "",
+     "voice": "",
+     "style": ""
+    }
+   },
+   "/profile/instructions": {
+    "instructions": [
+     {
+      "id": 1,
+      "instruction": "Always answer in short sentences and mention the patient's age.",
+      "created_at": 1798138413269
+     }
+    ]
+   },
+   "/profile/memories": {
+    "memories": []
+   },
+   "/profile/notifications": {
+    "topics": [
+     {
+      "id": "brief",
+      "title": "Morning Brief",
+      "detail": "Your day at a glance, each morning",
+      "on": true
+     },
+     {
+      "id": "meetings",
+      "title": "Before Meetings",
+      "detail": "A short brief before a meeting starts",
+      "on": true
+     },
+     {
+      "id": "weekly",
+      "title": "Weekly Report",
+      "detail": "What you got done this week",
+      "on": true
+     },
+     {
+      "id": "nudges",
+      "title": "Suggestions",
+      "detail": "Promises to keep and things you may want to do",
+      "on": true
+     },
+     {
+      "id": "dates",
+      "title": "Birthdays and Anniversaries",
+      "detail": "The day before a date you saved",
+      "on": true
+     },
+     {
+      "id": "offers",
+      "title": "Offers and Cashback",
+      "detail": "Cashback earned and offers you may like",
+      "on": true
+     }
+    ],
+    "always": "Reminders, messages, calls, payments and account notices are always delivered."
+   },
+   "/reminders": {
+    "reminders": [
+     {
+      "id": 5,
+      "text": "Renew the clinic insurance",
+      "dueAt": 1798052012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413191
+     },
+     {
+      "id": 4,
+      "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "dueAt": 1798142012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413188
+     },
+     {
+      "id": 1,
+      "text": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413020
+     },
+     {
+      "id": 2,
+      "text": "Follow-up: Priya S — Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413050
+     },
+     {
+      "id": 3,
+      "text": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413076
+     }
+    ]
+   },
+   "/shopping": {
+    "items": [
+     {
+      "id": 2,
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "dairy_eggs",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138413258,
+      "updatedAt": 1798138413258
+     },
+     {
+      "id": 1,
+      "name": "Aashirvaad Superior MP whole wheat atta 10 kg",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "rice_atta_dal",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138413258,
+      "updatedAt": 1798138413258
+     }
+    ],
+    "updatedAt": 1798138413258,
+    "categories": [
+     {
+      "id": "vegetables_fruit",
+      "label": "Vegetables & fruit"
+     },
+     {
+      "id": "dairy_eggs",
+      "label": "Dairy & eggs"
+     },
+     {
+      "id": "meat_fish",
+      "label": "Meat & fish"
+     },
+     {
+      "id": "rice_atta_dal",
+      "label": "Rice, atta & dal"
+     },
+     {
+      "id": "spices_masala",
+      "label": "Spices & masala"
+     },
+     {
+      "id": "oils",
+      "label": "Oils & ghee"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery"
+     },
+     {
+      "id": "snacks_drinks",
+      "label": "Snacks & drinks"
+     },
+     {
+      "id": "household_cleaning",
+      "label": "Household & cleaning"
+     },
+     {
+      "id": "personal_care_beauty",
+      "label": "Personal care & beauty"
+     },
+     {
+      "id": "health_medicines",
+      "label": "Health & medicines"
+     },
+     {
+      "id": "clothing_footwear",
+      "label": "Clothing & footwear"
+     },
+     {
+      "id": "electronics_accessories",
+      "label": "Electronics & accessories"
+     },
+     {
+      "id": "home_kitchen",
+      "label": "Home & kitchen"
+     },
+     {
+      "id": "stationery_books",
+      "label": "Stationery & books"
+     },
+     {
+      "id": "baby_kids",
+      "label": "Baby & kids"
+     },
+     {
+      "id": "pets",
+      "label": "Pets"
+     },
+     {
+      "id": "gifts",
+      "label": "Gifts"
+     },
+     {
+      "id": "other",
+      "label": "Other"
+     }
+    ]
+   },
+   "/wallet": {
+    "enabled": false
+   },
+   "/wallet/orders": {
+    "orders": []
+   },
+   "/workspace": {
+    "day": "2026-12-25",
+    "profession": "Doctor",
+    "persona": "doctor",
+    "pack": {
+     "id": "general",
+     "title": "Professional Workspace",
+     "tagline": "Your day planned, priorities clear and routine work automated.",
+     "focus": 60,
+     "day": [
+      {
+       "start": "09:00",
+       "end": "09:30",
+       "title": "Messages and today's plan",
+       "kind": "admin"
+      },
+      {
+       "start": "09:30",
+       "end": "12:30",
+       "title": "Focused work on the top priority",
+       "kind": "focus"
+      },
+      {
+       "start": "12:30",
+       "end": "13:30",
+       "title": "Lunch break",
+       "kind": "break"
+      },
+      {
+       "start": "14:00",
+       "end": "16:00",
+       "title": "Meetings and collaboration",
+       "kind": "meeting"
+      },
+      {
+       "start": "16:00",
+       "end": "17:30",
+       "title": "Second focus block",
+       "kind": "focus"
+      },
+      {
+       "start": "17:30",
+       "end": "18:00",
+       "title": "Wrap up and plan tomorrow",
+       "kind": "admin"
+      }
+     ],
+     "routines": [
+      {
+       "id": "plan",
+       "title": "Morning Plan",
+       "detail": "Choose today's top three every morning.",
+       "time": "09:00",
+       "repeat": "daily",
+       "text": "Plan your day: choose today's top three priorities."
+      },
+      {
+       "id": "focus",
+       "title": "Focus Block",
+       "detail": "Protect time for your most important work.",
+       "time": "10:00",
+       "repeat": "daily",
+       "text": "Focus time: start your most important task."
+      },
+      {
+       "id": "wrapup",
+       "title": "End-of-Day Wrap-Up",
+       "detail": "Close the day with tomorrow planned.",
+       "time": "17:30",
+       "repeat": "daily",
+       "text": "Wrap up: note what you finished and plan tomorrow."
+      },
+      {
+       "id": "weekly",
+       "title": "Weekly Review",
+       "detail": "Every Friday, review the week.",
+       "time": "16:30",
+       "repeat": "weekly",
+       "text": "Weekly review: what went well, what is pending and next week's priorities.",
+       "weekday": 5
+      }
+     ],
+     "actions": [
+      {
+       "label": "Plan My Day",
+       "icon": "event_note",
+       "ask": "Plan my day around my meetings and top priorities."
+      },
+      {
+       "label": "Draft an Email",
+       "icon": "mail",
+       "ask": "Help me draft a professional email."
+      },
+      {
+       "label": "Summarise a Document",
+       "icon": "summarize",
+       "ask": "Summarise the latest document I saved."
+      },
+      {
+       "label": "Prepare My Next Meeting",
+       "icon": "groups",
+       "ask": "Prepare me for my next meeting."
+      },
+      {
+       "label": "Weekly Review",
+       "icon": "insights",
+       "ask": "Help me review my week and plan the next one."
+      },
+      {
+       "label": "Set a Reminder",
+       "icon": "alarm",
+       "ask": "Set a reminder for me."
+      }
+     ]
+    },
+    "routines": [
+     {
+      "id": "plan",
+      "on": false,
+      "time": "09:00",
+      "nextAt": null
+     },
+     {
+      "id": "focus",
+      "on": false,
+      "time": "10:00",
+      "nextAt": null
+     },
+     {
+      "id": "wrapup",
+      "on": false,
+      "time": "17:30",
+      "nextAt": null
+     },
+     {
+      "id": "weekly",
+      "on": false,
+      "time": "16:30",
+      "nextAt": null
+     }
+    ],
+    "today": {
+     "reminders": [
+      {
+       "id": 4,
+       "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "at": 1798142012847
+      }
+     ],
+     "promises": []
+    },
+    "momentum": {
+     "ok": true,
+     "day": "2026-12-25",
+     "priorities": [],
+     "habits": [
+      {
+       "id": 1,
+       "title": "Walk for thirty minutes before the morning clinic",
+       "emoji": "",
+       "remindAt": null,
+       "doneToday": false,
+       "streak": 0,
+       "best": 0,
+       "last7": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "focus": {
+      "todayMin": 0,
+      "weekMin": 0,
+      "totalMin": 0
+     },
+     "streak": {
+      "current": 0,
+      "best": 0,
+      "activeToday": false,
+      "graceUsedThisWeek": false
+     },
+     "week": {
+      "days": [
+       {
+        "day": "2026-12-19",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-20",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-21",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-22",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-23",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-24",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-25",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       }
+      ],
+      "wins": 0,
+      "focusMin": 0,
+      "habitsKept": 0,
+      "bestDay": null
+     },
+     "milestones": [
+      {
+       "id": "streak_3",
+       "label": "3-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_7",
+       "label": "7-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_14",
+       "label": "14-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_30",
+       "label": "30-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_50",
+       "label": "50-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_100",
+       "label": "100-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_10h",
+       "label": "10 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_50h",
+       "label": "50 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_100h",
+       "label": "100 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "wins_50",
+       "label": "50 wins",
+       "earned": false,
+       "earnedOn": null
+      }
+     ]
+    },
+    "plan": null
+   }
+  },
+  "advocate": {
+   "/avatar-profile": {
+    "consented": false,
+    "consented_at": null,
+    "enabled": false,
+    "has_video": false,
+    "video": null,
+    "has_face": false,
+    "has_voice": false,
+    "script_version": 1
+   },
+   "/brief": {
+    "name": "Dr",
+    "address": "Ma'am",
+    "weather_line": null,
+    "weather_note": null,
+    "agenda": [
+     {
+      "kind": "reminder",
+      "id": 9,
+      "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "at": 1798142012847
+     }
+    ],
+    "agenda_loaded": true,
+    "tomorrow": [
+     {
+      "kind": "reminder",
+      "id": 6,
+      "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "at": 1798224812847
+     }
+    ],
+    "dates": [],
+    "practice": {
+     "recalls": [
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "label": "due tomorrow"
+      },
+      {
+       "name": "Priya S",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "label": "due Sun"
+      }
+     ],
+     "dues": [
+      {
+       "name": "Mohammed Abdul Rahman Siddiqui",
+       "balance": 125002
+      },
+      {
+       "name": "Priya S",
+       "balance": 125001
+      },
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "balance": 125000
+      }
+     ],
+     "duesTotal": 375003
+    },
+    "promises": [],
+    "messages": [],
+    "appointments": [],
+    "people": [],
+    "people_count": 0,
+    "headlines": [],
+    "screen_time": null
+   },
+   "/brief/calendar": {
+    "year": 2026,
+    "month": 12,
+    "days": {
+     "24": [
+      {
+       "kind": "reminder",
+       "title": "Renew the clinic insurance",
+       "id": 10,
+       "del": "reminders",
+       "at": 1798052012847
+      }
+     ],
+     "25": [
+      {
+       "kind": "reminder",
+       "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "id": 9,
+       "del": "reminders",
+       "at": 1798142012847
+      }
+     ],
+     "26": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+       "id": 6,
+       "del": "reminders",
+       "at": 1798224812847
+      }
+     ],
+     "27": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Priya S — Fasting sugar and HbA1c",
+       "id": 7,
+       "del": "reminders",
+       "at": 1798311212847
+      }
+     ],
+     "28": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+       "id": 8,
+       "del": "reminders",
+       "at": 1798397612847
+      }
+     ]
+    }
+   },
+   "/calls/analysis": {
+    "enabled": true,
+    "consentAt": 0
+   },
+   "/calls/recent": {
+    "calls": []
+   },
+   "/cashback": {
+    "enabled": false
+   },
+   "/chat/directory": {
+    "onApp": [],
+    "invite": []
+   },
+   "/chat/groups": {
+    "groups": [
+     {
+      "id": 2,
+      "title": "Subramaniam family and friends, Chennai",
+      "members": 1,
+      "last": "",
+      "lastAt": 1798138414121,
+      "unread": 0,
+      "agentReplies": false,
+      "muted": false
+     }
+    ]
+   },
+   "/chat/groups/1": {
+    "group": {
+     "id": 2,
+     "title": "Subramaniam family and friends, Chennai",
+     "agentReplies": false,
+     "muted": false
+    },
+    "members": [
+     {
+      "userId": 2,
+      "name": "Dr Meenakshi Sundareswaran"
+     }
+    ],
+    "messages": []
+   },
+   "/chat/threads": {
+    "threads": []
+   },
+   "/chat/invite": {
+    "text": "Dr is using My Assistant — it takes calls, reminders and messages off your plate. Get it here: https://myassistantapp.tech"
+   },
+   "/clinic/appointments/upcoming": {
+    "from": 1798137000000,
+    "days": 30,
+    "appointments": [
+     {
+      "id": 4,
+      "clientId": 6,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 5,
+      "clientId": 7,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 6,
+      "clientId": 8,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/appointments": {
+    "dayStart": 1798137000000,
+    "appointments": [
+     {
+      "id": 4,
+      "clientId": 6,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 5,
+      "clientId": 7,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 6,
+      "clientId": 8,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/dues": {
+    "dues": [
+     {
+      "clientId": 8,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 7,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 6,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "total": 375003
+   },
+   "/clinic/followups": {
+    "overdue": [],
+    "today": [],
+    "upcoming": [
+     {
+      "id": 4,
+      "clientId": 6,
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 5,
+      "clientId": 7,
+      "clientName": "Priya S",
+      "clientPhone": "+919000000011",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 6,
+      "clientId": 8,
+      "clientName": "Mohammed Abdul Rahman Siddiqui",
+      "clientPhone": "+919000000012",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "notifyPatient": true,
+      "patientCalled": false
+     }
+    ]
+   },
+   "/clinic/cases": {
+    "cases": [
+     {
+      "id": 2,
+      "clientId": 6,
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "title": "Subramaniam v. Greater Chennai Corporation and others",
+      "caseNumber": "W.P. No. 12345 of 2026",
+      "court": "High Court of Judicature at Madras, Court Hall 24",
+      "oppositeParty": "Greater Chennai Corporation",
+      "stage": "Arguments",
+      "status": "open",
+      "notes": "",
+      "nextHearingAt": 1798311212847,
+      "nextHearingPurpose": "Final arguments on the interim application",
+      "updatedAt": 1798138414039
+     }
+    ]
+   },
+   "/clinic/cases/1": {
+    "case": {
+     "id": 2,
+     "clientId": 6,
+     "clientName": "Venkataraghavan Subramaniam",
+     "clientPhone": "+919000000010",
+     "title": "Subramaniam v. Greater Chennai Corporation and others",
+     "caseNumber": "W.P. No. 12345 of 2026",
+     "court": "High Court of Judicature at Madras, Court Hall 24",
+     "oppositeParty": "Greater Chennai Corporation",
+     "stage": "Arguments",
+     "status": "open",
+     "notes": "",
+     "nextHearingAt": 1798311212847,
+     "nextHearingPurpose": "Final arguments on the interim application",
+     "updatedAt": 1798138414039
+    },
+    "hearings": [
+     {
+      "id": 2,
+      "caseId": 2,
+      "caseTitle": "Subramaniam v. Greater Chennai Corporation and others",
+      "caseNumber": "W.P. No. 12345 of 2026",
+      "court": "High Court of Judicature at Madras, Court Hall 24",
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "at": 1798311212847,
+      "purpose": "Final arguments on the interim application",
+      "outcome": "",
+      "status": "upcoming",
+      "remindClient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/invoices": {
+    "invoices": [
+     {
+      "id": 3,
+      "clientId": 6,
+      "clientName": "Venkataraghavan Subramaniam",
+      "kind": "invoice",
+      "number": "INV-0001",
+      "items": [
+       {
+        "description": "Annual maintenance of the rooftop solar plant",
+        "qty": 12,
+        "rate": 85000.5,
+        "amount": 1020006
+       }
+      ],
+      "subtotal": 1020006,
+      "gstRate": 18,
+      "gst": 183601.08,
+      "total": 1203607.08,
+      "notes": "Payable within 15 days",
+      "status": "issued",
+      "dueAt": 1798052012847,
+      "paymentUrl": "",
+      "documentId": null,
+      "createdAt": 1798138414042
+     }
+    ]
+   },
+   "/shortcuts": {
+    "ok": true,
+    "shortcuts": [],
+    "limits": {
+     "max_shortcuts": 50,
+     "max_steps": 10,
+     "max_names": 4
+    }
+   },
+   "/studio": {
+    "recipes": [
+     {
+      "id": "outfit",
+      "title": "Try on an outfit",
+      "blurb": "See yourself in it before you buy it",
+      "icon": "outfit",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "outfit",
+        "label": "What to wear",
+        "type": "text",
+        "hint": "navy suit, red silk saree, denim jacket"
+       },
+       {
+        "key": "fit",
+        "label": "Fit",
+        "type": "choice",
+        "options": [
+         "as it comes",
+         "slim fit",
+         "relaxed fit",
+         "oversized"
+        ]
+       },
+       {
+        "key": "occasion",
+        "label": "Occasion",
+        "type": "text",
+        "hint": "office, wedding, interview"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "navy-suit",
+        "label": "Navy suit"
+       },
+       {
+        "id": "charcoal-suit",
+        "label": "Charcoal suit"
+       },
+       {
+        "id": "formal-shirt",
+        "label": "Formal shirt"
+       },
+       {
+        "id": "kurta",
+        "label": "Kurta"
+       },
+       {
+        "id": "sherwani",
+        "label": "Sherwani"
+       },
+       {
+        "id": "saree",
+        "label": "Silk saree"
+       },
+       {
+        "id": "lehenga",
+        "label": "Lehenga"
+       },
+       {
+        "id": "salwar",
+        "label": "Salwar kameez"
+       },
+       {
+        "id": "casual-tee",
+        "label": "Casual weekend"
+       },
+       {
+        "id": "ethnic-fusion",
+        "label": "Indo-western"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "hair",
+      "title": "Try a hairstyle",
+      "blurb": "A new cut or colour, on your own face",
+      "icon": "hair",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Hairstyle",
+        "type": "text",
+        "hint": "short fade, long layers, low bun"
+       },
+       {
+        "key": "colour",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Keep my colour",
+         "Natural black",
+         "Dark brown",
+         "Chestnut",
+         "Burgundy",
+         "Caramel highlights",
+         "Salt and pepper",
+         "Silver"
+        ]
+       },
+       {
+        "key": "length",
+        "label": "Length",
+        "type": "choice",
+        "options": [
+         "as described",
+         "shorter",
+         "longer"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "fade",
+        "label": "Short fade"
+       },
+       {
+        "id": "side-part",
+        "label": "Side part"
+       },
+       {
+        "id": "crew",
+        "label": "Crew cut"
+       },
+       {
+        "id": "curls",
+        "label": "Natural curls"
+       },
+       {
+        "id": "long-layers",
+        "label": "Long layers"
+       },
+       {
+        "id": "bob",
+        "label": "Bob"
+       },
+       {
+        "id": "bun",
+        "label": "Low bun"
+       },
+       {
+        "id": "braid",
+        "label": "Braid"
+       },
+       {
+        "id": "ponytail",
+        "label": "High ponytail"
+       },
+       {
+        "id": "buzz",
+        "label": "Buzz cut"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "beard",
+      "title": "Try a beard",
+      "blurb": "Shave it off or grow it out, first",
+      "icon": "beard",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Facial hair",
+        "type": "text",
+        "hint": "full beard, goatee, clean shaven"
+       }
+      ],
+      "presets": [
+       {
+        "id": "clean",
+        "label": "Clean shaven"
+       },
+       {
+        "id": "stubble",
+        "label": "Light stubble"
+       },
+       {
+        "id": "full",
+        "label": "Full beard"
+       },
+       {
+        "id": "goatee",
+        "label": "Goatee"
+       },
+       {
+        "id": "moustache",
+        "label": "Moustache"
+       },
+       {
+        "id": "french",
+        "label": "French beard"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "eyewear",
+      "title": "Try spectacles",
+      "blurb": "Frames on your face, not a model's",
+      "icon": "eyewear",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "frame",
+        "label": "Frames",
+        "type": "text",
+        "hint": "thin gold round frames, black rectangular, aviators"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "jewellery",
+      "title": "Try jewellery",
+      "blurb": "Necklaces, earrings, bangles — on you",
+      "icon": "jewellery",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "piece",
+        "label": "The piece",
+        "type": "text",
+        "hint": "temple-gold necklace, jhumkas, diamond studs"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "custom",
+      "title": "Custom look",
+      "blurb": "Your photo, a reference, your words",
+      "icon": "custom",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "notes",
+        "label": "What should I do?",
+        "type": "text",
+        "hint": "Wear the watch from the reference, give me this beach background"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "headshot",
+      "title": "Professional headshot",
+      "blurb": "A LinkedIn-ready portrait from a phone photo",
+      "icon": "headshot",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "attire",
+        "label": "Attire",
+        "type": "choice",
+        "options": [
+         "Business suit",
+         "Formal shirt",
+         "Smart casual",
+         "Kurta",
+         "Saree",
+         "Doctor's coat",
+         "Keep what I'm wearing"
+        ]
+       },
+       {
+        "key": "backdrop",
+        "label": "Background",
+        "type": "choice",
+        "options": [
+         "Studio grey",
+         "Modern office",
+         "Library",
+         "Garden light",
+         "City at night",
+         "Pure white"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "idphoto",
+      "title": "Passport / visa photo",
+      "blurb": "Spec-correct ID photo from a normal photo of you",
+      "icon": "id",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "spec",
+        "label": "Document",
+        "type": "choice",
+        "options": [
+         "India passport",
+         "PAN / Aadhaar",
+         "US visa / DV",
+         "Schengen visa",
+         "UK passport"
+        ],
+        "required": true
+       },
+       {
+        "key": "attire",
+        "label": "Clothing",
+        "type": "choice",
+        "options": [
+         "Keep what I'm wearing",
+         "Plain dark shirt",
+         "Formal shirt and jacket",
+         "Plain dark top"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": [
+       {
+        "id": "india-passport",
+        "label": "India passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         630,
+         810
+        ]
+       },
+       {
+        "id": "pan-aadhaar",
+        "label": "PAN / Aadhaar",
+        "mm": [
+         25,
+         35
+        ],
+        "px": [
+         1000,
+         1400
+        ]
+       },
+       {
+        "id": "us-visa",
+        "label": "US visa / DV",
+        "mm": [
+         51,
+         51
+        ],
+        "px": [
+         1200,
+         1200
+        ]
+       },
+       {
+        "id": "schengen",
+        "label": "Schengen visa",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       },
+       {
+        "id": "uk",
+        "label": "UK passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       }
+      ]
+     },
+     {
+      "id": "restore",
+      "title": "Restore an old photo",
+      "blurb": "Repair, sharpen and colourise family photos",
+      "icon": "restore",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "colourise",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Add natural colour",
+         "Keep it black and white"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Anything to fix",
+        "type": "text",
+        "hint": "the tear across the corner, my father's face is faded"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "backdrop",
+      "title": "Change the background",
+      "blurb": "Same you, better setting",
+      "icon": "backdrop",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "scene",
+        "label": "New background",
+        "type": "text",
+        "hint": "a modern office, a beach at sunset, plain white"
+       }
+      ],
+      "presets": [
+       {
+        "id": "studio-grey",
+        "label": "Studio grey"
+       },
+       {
+        "id": "office",
+        "label": "Modern office"
+       },
+       {
+        "id": "bookshelf",
+        "label": "Library"
+       },
+       {
+        "id": "outdoor-green",
+        "label": "Garden light"
+       },
+       {
+        "id": "city-night",
+        "label": "City at night"
+       },
+       {
+        "id": "white",
+        "label": "Pure white"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "occasion",
+      "title": "Dress me for an occasion",
+      "blurb": "A complete look — outfit, hair, setting",
+      "icon": "occasion",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "occasion",
+        "label": "The occasion",
+        "type": "text",
+        "required": true,
+        "hint": "my cousin's wedding reception, a job interview, Diwali"
+       },
+       {
+        "key": "style",
+        "label": "Style",
+        "type": "choice",
+        "options": [
+         "Traditional",
+         "Western formal",
+         "Indo-western",
+         "Smart casual"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "text",
+        "hint": "it's outdoors, in the evening, the theme is pastel"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     }
+    ],
+    "photos": [],
+    "looks": [],
+    "cap": {
+     "used": 0,
+     "limit": 40
+    },
+    "consentedAt": 0,
+    "providers": [
+     {
+      "name": "openai",
+      "ready": false
+     }
+    ]
+   },
+   "/privacy/prefs": {
+    "helpImprove": null,
+    "effective": false,
+    "ask": true,
+    "decidedAt": null,
+    "noticeVersion": "help-improve-v1",
+    "keeps": {
+     "recordingDays": 14,
+     "privateTurnDays": 7
+    }
+   },
+   "/tools/calendar/extras": {
+    "region": "IN",
+    "from": "2026-12-24",
+    "to": "2027-02-22",
+    "items": [
+     {
+      "date": "2026-12-25",
+      "kind": "holiday",
+      "title": "Christmas",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2026-12-31",
+      "kind": "world_day",
+      "title": "New Year's Eve",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-01",
+      "kind": "world_day",
+      "title": "New Year's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-14",
+      "kind": "festival",
+      "title": "Makar Sankranti",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-15",
+      "kind": "festival",
+      "title": "Pongal",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-26",
+      "kind": "holiday",
+      "title": "Republic Day",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-01",
+      "kind": "event",
+      "title": "Union Budget",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": "Presented in Parliament",
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-04",
+      "kind": "world_day",
+      "title": "World Cancer Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-14",
+      "kind": "world_day",
+      "title": "Valentine's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-21",
+      "kind": "world_day",
+      "title": "International Mother Language Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     }
+    ]
+   },
+   "/clinic/profile": {
+    "profile": {
+     "userId": 2,
+     "clinicName": "Sri Meenakshi Multispeciality Clinic and Diabetes Centre",
+     "address": "24 North Usman Road, T. Nagar, Chennai",
+     "phone": "",
+     "fee": 1500,
+     "regNo": "",
+     "qualification": "",
+     "hours": {
+      "sun": [],
+      "mon": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "tue": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "wed": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "thu": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "fri": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "sat": [
+       [
+        "10:00",
+        "13:00"
+       ]
+      ]
+     },
+     "slotMin": 15,
+     "configured": true
+    }
+   },
+   "/clinic/slots": {
+    "dayStart": 1798137000000,
+    "slots": [
+     1798173000000,
+     1798173900000,
+     1798174800000,
+     1798175700000,
+     1798176600000,
+     1798177500000,
+     1798178400000,
+     1798179300000,
+     1798180200000,
+     1798181100000,
+     1798182000000,
+     1798182900000,
+     1798198200000,
+     1798199100000,
+     1798200000000,
+     1798200900000,
+     1798201800000,
+     1798202700000,
+     1798203600000,
+     1798204500000,
+     1798205400000,
+     1798206300000,
+     1798207200000,
+     1798208100000
+    ]
+   },
+   "/clinic/today": {
+    "dayStart": 1798137000000,
+    "patients": 5,
+    "followUps": {
+     "overdue": [],
+     "today": [],
+     "upcoming": [
+      {
+       "id": 4,
+       "clientId": 6,
+       "clientName": "Venkataraghavan Subramaniam",
+       "clientPhone": "+919000000010",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 5,
+       "clientId": 7,
+       "clientName": "Priya S",
+       "clientPhone": "+919000000011",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 6,
+       "clientId": 8,
+       "clientName": "Mohammed Abdul Rahman Siddiqui",
+       "clientPhone": "+919000000012",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798397612847,
+       "notifyPatient": true,
+       "patientCalled": false
+      }
+     ]
+    },
+    "dues": [
+     {
+      "clientId": 8,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 7,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 6,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "duesCount": 3,
+    "duesTotal": 375003,
+    "appointments": [
+     {
+      "id": 4,
+      "clientId": 6,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 5,
+      "clientId": 7,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 6,
+      "clientId": 8,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ],
+    "hearingsToday": [],
+    "hearingsWeek": [
+     {
+      "id": 2,
+      "caseId": 2,
+      "caseTitle": "Subramaniam v. Greater Chennai Corporation and others",
+      "caseNumber": "W.P. No. 12345 of 2026",
+      "court": "High Court of Judicature at Madras, Court Hall 24",
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "at": 1798311212847,
+      "purpose": "Final arguments on the interim application",
+      "outcome": "",
+      "status": "upcoming",
+      "remindClient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clients": {
+    "clients": [
+     {
+      "id": 6,
+      "name": "Venkataraghavan Subramaniam",
+      "kind": "client",
+      "phone": "+919000000010",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138413929,
+      "updatedAt": 1798138413948
+     },
+     {
+      "id": 10,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "kind": "client",
+      "phone": "+919000000014",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138413942,
+      "updatedAt": 1798138413942
+     },
+     {
+      "id": 9,
+      "name": "Lakshmi Narayanan",
+      "kind": "client",
+      "phone": "+919000000013",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138413939,
+      "updatedAt": 1798138413939
+     },
+     {
+      "id": 8,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "kind": "client",
+      "phone": "+919000000012",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138413936,
+      "updatedAt": 1798138413936
+     },
+     {
+      "id": 7,
+      "name": "Priya S",
+      "kind": "client",
+      "phone": "+919000000011",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138413933,
+      "updatedAt": 1798138413933
+     }
+    ]
+   },
+   "/clients/1": {
+    "client": {
+     "id": 6,
+     "name": "Venkataraghavan Subramaniam",
+     "kind": "client",
+     "phone": "+919000000010",
+     "email": "a.long.address.for.testing@example.com",
+     "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+     "tags": "diabetes, follow-up",
+     "createdAt": 1798138413929,
+     "updatedAt": 1798138413948
+    },
+    "notes": [
+     {
+      "id": 2,
+      "clientId": 6,
+      "text": "Blood pressure 150/95. Asked to return with a fasting sugar report next week.",
+      "createdAt": 1798138413945
+     }
+    ],
+    "documents": [],
+    "recall": {
+     "id": 4,
+     "clientId": 6,
+     "note": "Fasting sugar and HbA1c",
+     "dueAt": 1798224812847,
+     "notifyPatient": true,
+     "status": "pending",
+     "createdAt": 1798138413962
+    },
+    "balance": 125000
+   },
+   "/connect/people": {
+    "people": []
+   },
+   "/connect/settings": {
+    "open": "everyone",
+    "modes": [
+     "everyone",
+     "contacts",
+     "off"
+    ]
+   },
+   "/docs": {
+    "documents": [],
+    "scope": "all"
+   },
+   "/email/account": {
+    "connected": false
+   },
+   "/go": {
+    "merchants": [
+     {
+      "id": "pharmeasy",
+      "name": "PharmEasy",
+      "category": "Medicines",
+      "color": "#10847E",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.phonegap.rxpal"
+     },
+     {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "category": "Food & groceries",
+      "color": "#FC8019",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "in.swiggy.android"
+     },
+     {
+      "id": "zomato",
+      "name": "Zomato",
+      "category": "Food & groceries",
+      "color": "#E23744",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.application.zomato"
+     },
+     {
+      "id": "blinkit",
+      "name": "Blinkit",
+      "category": "Food & groceries",
+      "color": "#F8CB46",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.grofers.customerapp"
+     },
+     {
+      "id": "ownly",
+      "name": "Ownly",
+      "category": "Food & groceries",
+      "color": "#E8336F",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.ownly.customer"
+     },
+     {
+      "id": "zepto",
+      "name": "Zepto",
+      "category": "Food & groceries",
+      "color": "#7B2BF9",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.zeptoconsumerapp"
+     },
+     {
+      "id": "bigbasket",
+      "name": "BigBasket",
+      "category": "Food & groceries",
+      "color": "#84C225",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.bigbasket.mobileapp"
+     },
+     {
+      "id": "uber",
+      "name": "Uber",
+      "category": "Rides",
+      "color": "#000000",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.ubercab"
+     },
+     {
+      "id": "ola",
+      "name": "Ola",
+      "category": "Rides",
+      "color": "#1C1C1C",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.olacabs.customer"
+     },
+     {
+      "id": "rapido",
+      "name": "Rapido",
+      "category": "Rides",
+      "color": "#F9C933",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.rapido.passenger"
+     },
+     {
+      "id": "nammayatri",
+      "name": "Namma Yatri",
+      "category": "Rides",
+      "color": "#2E2E2E",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "in.juspay.nammayatri"
+     },
+     {
+      "id": "myntra",
+      "name": "Myntra",
+      "category": "Fashion",
+      "color": "#FF3F6C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.myntra.android"
+     },
+     {
+      "id": "ajio",
+      "name": "AJIO",
+      "category": "Fashion",
+      "color": "#2C4152",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.ril.ajio"
+     },
+     {
+      "id": "nykaafashion",
+      "name": "Nykaa Fashion",
+      "category": "Fashion",
+      "color": "#E80071",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nds"
+     },
+     {
+      "id": "tatacliq",
+      "name": "Tata CLiQ",
+      "category": "Fashion",
+      "color": "#DA1C5C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.tul.tatacliq"
+     },
+     {
+      "id": "amazonfashion",
+      "name": "Amazon Fashion",
+      "category": "Fashion",
+      "color": "#232F3E",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "nykaa",
+      "name": "Nykaa",
+      "category": "Beauty",
+      "color": "#FC2779",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nykaa"
+     },
+     {
+      "id": "purplle",
+      "name": "Purplle",
+      "category": "Beauty",
+      "color": "#7A2E8E",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.manash.purplle"
+     },
+     {
+      "id": "mamaearth",
+      "name": "Mamaearth",
+      "category": "Beauty",
+      "color": "#00AEEF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.mamaearthapp"
+     },
+     {
+      "id": "amazon",
+      "name": "Amazon",
+      "category": "Shopping",
+      "color": "#FF9900",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "category": "Shopping",
+      "color": "#2874F0",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.flipkart.android"
+     },
+     {
+      "id": "croma",
+      "name": "Croma",
+      "category": "Shopping",
+      "color": "#0F8B8D",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null
+     },
+     {
+      "id": "reliancedigital",
+      "name": "Reliance Digital",
+      "category": "Shopping",
+      "color": "#E42529",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.digital.reliance"
+     },
+     {
+      "id": "porter",
+      "name": "Porter",
+      "category": "Moving & delivery",
+      "color": "#1E4FD8",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.theporter.android.customerapp"
+     },
+     {
+      "id": "shiprocket",
+      "name": "Shiprocket",
+      "category": "Moving & delivery",
+      "color": "#7347EF",
+      "earns": false,
+      "program": "partner",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.shiprocket.shiprocket"
+     },
+     {
+      "id": "urbancompany",
+      "name": "Urban Company",
+      "category": "Home services",
+      "color": "#111111",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.urbanclap.urbanclap"
+     },
+     {
+      "id": "zeon",
+      "name": "Zeon",
+      "category": "EV charging",
+      "color": "#E31E24",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.namp.zeon"
+     },
+     {
+      "id": "tata1mg",
+      "name": "Tata 1mg",
+      "category": "Medicines",
+      "color": "#FF6F61",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.aranoah.healthkart.plus"
+     },
+     {
+      "id": "apollo247",
+      "name": "Apollo 24|7",
+      "category": "Medicines",
+      "color": "#02475B",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.apollo.patientapp"
+     },
+     {
+      "id": "netmeds",
+      "name": "Netmeds",
+      "category": "Medicines",
+      "color": "#32AEB1",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.NetmedsMarketplace.Netmeds"
+     },
+     {
+      "id": "makemytrip",
+      "name": "MakeMyTrip",
+      "category": "Travel & stays",
+      "color": "#E73C33",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.makemytrip"
+     },
+     {
+      "id": "goibibo",
+      "name": "Goibibo",
+      "category": "Travel & stays",
+      "color": "#EC5B24",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.goibibo"
+     },
+     {
+      "id": "booking",
+      "name": "Booking.com",
+      "category": "Travel & stays",
+      "color": "#003580",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.booking"
+     },
+     {
+      "id": "agoda",
+      "name": "Agoda",
+      "category": "Travel & stays",
+      "color": "#5392F9",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.agoda.mobile.consumer"
+     },
+     {
+      "id": "bookmyshow",
+      "name": "BookMyShow",
+      "category": "Movies & events",
+      "color": "#F84464",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.bt.bms"
+     },
+     {
+      "id": "policybazaar",
+      "name": "Policybazaar",
+      "category": "Insurance",
+      "color": "#0065FF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.policybazaar"
+     },
+     {
+      "id": "acko",
+      "name": "ACKO",
+      "category": "Insurance",
+      "color": "#582CDB",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.acko.android"
+     },
+     {
+      "id": "fnp",
+      "name": "Ferns N Petals",
+      "category": "Gifts",
+      "color": "#7D8035",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.Clairvoyant.FernsAndPetals"
+     },
+     {
+      "id": "igp",
+      "name": "IGP",
+      "category": "Gifts",
+      "color": "#E23744",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.igp.android"
+     }
+    ]
+   },
+   "/google/status": {
+    "connected": false
+   },
+   "/jyotish/profiles": {
+    "profiles": []
+   },
+   "/listing": {
+    "listing": {
+     "userId": 2,
+     "persona": "advocate",
+     "slug": "dr-meenakshi-sundareswaran-t-nagar-2",
+     "displayName": "Dr Meenakshi Sundareswaran",
+     "headline": "Diabetologist, 18 years of experience",
+     "placeName": "Sri Meenakshi Multispeciality Clinic",
+     "address": "24 North Usman Road",
+     "area": "T. Nagar",
+     "city": "Chennai",
+     "pincode": "600017",
+     "lat": null,
+     "lng": null,
+     "phone": "+919000000011",
+     "whatsapp": "",
+     "about": "Care for diabetes and thyroid conditions.",
+     "services": [
+      "[object Object]"
+     ],
+     "languages": "",
+     "acceptsRequests": true,
+     "published": false,
+     "publishedAt": null,
+     "hasPhoto": false,
+     "views": 0,
+     "sponsored": false,
+     "updatedAt": 1798138414106
+    },
+    "url": "http://127.0.0.1:52279/p/dr-meenakshi-sundareswaran-t-nagar-2",
+    "missing": [
+     "location",
+     "enrolment_no"
+    ],
+    "postKinds": [],
+    "newRequests": 1,
+    "clinic": {
+     "regNo": "",
+     "qualification": "",
+     "fee": 1500,
+     "hours": "Mon–Fri 10am–1pm, 5pm–8pm; Sat 10am–1pm; Sun closed"
+    }
+   },
+   "/listing/posts": {
+    "posts": [
+     {
+      "id": 2,
+      "kind": "update",
+      "title": "Free sugar testing on Sunday",
+      "body": "From 9 am to noon. Please come without breakfast.",
+      "createdAt": 1798138414114,
+      "expiresAt": 1798743214114
+     }
+    ],
+    "postKinds": []
+   },
+   "/listing/requests": {
+    "requests": [
+     {
+      "id": 2,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "phone": "+919000000015",
+      "preferred": "",
+      "message": "May I come at six in the evening on Friday?",
+      "source": "web",
+      "status": "new",
+      "appointmentId": null,
+      "createdAt": 1798138414117
+     }
+    ]
+   },
+   "/mcp/servers": {
+    "servers": []
+   },
+   "/meetings": {
+    "meetings": [
+     {
+      "id": 2,
+      "title": "Quarterly review with the hospital administration",
+      "participants": "Venkataraghavan Subramaniam, Priya S",
+      "summary": "The board agreed to extend evening hours from January.",
+      "decisions": [
+       "Extend evening hours to 9 pm"
+      ],
+      "actions": [
+       {
+        "text": "Send the revised rota",
+        "owner": "Priya S",
+        "when": "Friday",
+        "mine": false
+       }
+      ],
+      "follow_up": "Dear all, thank you for your time today.",
+      "duration_s": 3720,
+      "created_at": 1798052012847,
+      "status": "done"
+     }
+    ]
+   },
+   "/meetings/1": {
+    "id": 2,
+    "user_id": 2,
+    "title": "Quarterly review with the hospital administration",
+    "participants": "Venkataraghavan Subramaniam, Priya S",
+    "client_id": null,
+    "transcript": "Priya: We begin.",
+    "summary": "The board agreed to extend evening hours from January.",
+    "decisions": [
+     "Extend evening hours to 9 pm"
+    ],
+    "actions": [
+     {
+      "text": "Send the revised rota",
+      "owner": "Priya S",
+      "when": "Friday",
+      "mine": false
+     }
+    ],
+    "follow_up": "Dear all, thank you for your time today.",
+    "duration_s": 3720,
+    "created_at": 1798052012847,
+    "status": "done"
+   },
+   "/messages/unread": {
+    "messages": []
+   },
+   "/momentum": {
+    "ok": true,
+    "day": "2026-12-25",
+    "priorities": [],
+    "habits": [
+     {
+      "id": 2,
+      "title": "Walk for thirty minutes before the morning clinic",
+      "emoji": "",
+      "remindAt": null,
+      "doneToday": false,
+      "streak": 0,
+      "best": 0,
+      "last7": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "focus": {
+     "todayMin": 0,
+     "weekMin": 0,
+     "totalMin": 0
+    },
+    "streak": {
+     "current": 0,
+     "best": 0,
+     "activeToday": false,
+     "graceUsedThisWeek": false
+    },
+    "week": {
+     "days": [
+      {
+       "day": "2026-12-19",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-20",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-21",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-22",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-23",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-24",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-25",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      }
+     ],
+     "wins": 0,
+     "focusMin": 0,
+     "habitsKept": 0,
+     "bestDay": null
+    },
+    "milestones": [
+     {
+      "id": "streak_3",
+      "label": "3-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_7",
+      "label": "7-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_14",
+      "label": "14-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_30",
+      "label": "30-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_50",
+      "label": "50-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_100",
+      "label": "100-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_10h",
+      "label": "10 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_50h",
+      "label": "50 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_100h",
+      "label": "100 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "wins_50",
+      "label": "50 wins",
+      "earned": false,
+      "earnedOn": null
+     }
+    ]
+   },
+   "/outcomes": {
+    "outcomes": [
+     {
+      "id": 6,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "requested",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414067,
+      "updatedAt": 1798138414067,
+      "ok": null
+     },
+     {
+      "id": 5,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "failed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414064,
+      "updatedAt": 1798138414064,
+      "ok": false
+     },
+     {
+      "id": 4,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "completed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414061,
+      "updatedAt": 1798138414061,
+      "ok": true
+     }
+    ]
+   },
+   "/phone/methods": {
+    "sim": true,
+    "call": false,
+    "channel": "",
+    "channels": [],
+    "typed": false
+   },
+   "/profile/full": {
+    "user": {
+     "id": 2,
+     "name": "Dr Meenakshi Sundareswaran",
+     "gender": "female",
+     "birthday": null,
+     "profession": "Advocate",
+     "organisation": "",
+     "location": "",
+     "preferred_language": "",
+     "language_asked_at": 0,
+     "timezone": "",
+     "fcm_token": "",
+     "phone_number": "+919838412849",
+     "persona": "advocate",
+     "specialty": ""
+    },
+    "assistant": {
+     "name": "Aira",
+     "gender": "",
+     "voice": "",
+     "style": ""
+    }
+   },
+   "/profile/instructions": {
+    "instructions": [
+     {
+      "id": 2,
+      "instruction": "Always answer in short sentences and mention the patient's age.",
+      "created_at": 1798138414081
+     }
+    ]
+   },
+   "/profile/memories": {
+    "memories": []
+   },
+   "/profile/notifications": {
+    "topics": [
+     {
+      "id": "brief",
+      "title": "Morning Brief",
+      "detail": "Your day at a glance, each morning",
+      "on": true
+     },
+     {
+      "id": "meetings",
+      "title": "Before Meetings",
+      "detail": "A short brief before a meeting starts",
+      "on": true
+     },
+     {
+      "id": "weekly",
+      "title": "Weekly Report",
+      "detail": "What you got done this week",
+      "on": true
+     },
+     {
+      "id": "nudges",
+      "title": "Suggestions",
+      "detail": "Promises to keep and things you may want to do",
+      "on": true
+     },
+     {
+      "id": "dates",
+      "title": "Birthdays and Anniversaries",
+      "detail": "The day before a date you saved",
+      "on": true
+     },
+     {
+      "id": "offers",
+      "title": "Offers and Cashback",
+      "detail": "Cashback earned and offers you may like",
+      "on": true
+     }
+    ],
+    "always": "Reminders, messages, calls, payments and account notices are always delivered."
+   },
+   "/reminders": {
+    "reminders": [
+     {
+      "id": 10,
+      "text": "Renew the clinic insurance",
+      "dueAt": 1798052012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414059
+     },
+     {
+      "id": 9,
+      "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "dueAt": 1798142012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414056
+     },
+     {
+      "id": 6,
+      "text": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413965
+     },
+     {
+      "id": 7,
+      "text": "Follow-up: Priya S — Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138413992
+     },
+     {
+      "id": 8,
+      "text": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414019
+     }
+    ]
+   },
+   "/shopping": {
+    "items": [
+     {
+      "id": 4,
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "dairy_eggs",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138414075,
+      "updatedAt": 1798138414075
+     },
+     {
+      "id": 3,
+      "name": "Aashirvaad Superior MP whole wheat atta 10 kg",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "rice_atta_dal",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138414075,
+      "updatedAt": 1798138414075
+     }
+    ],
+    "updatedAt": 1798138414075,
+    "categories": [
+     {
+      "id": "vegetables_fruit",
+      "label": "Vegetables & fruit"
+     },
+     {
+      "id": "dairy_eggs",
+      "label": "Dairy & eggs"
+     },
+     {
+      "id": "meat_fish",
+      "label": "Meat & fish"
+     },
+     {
+      "id": "rice_atta_dal",
+      "label": "Rice, atta & dal"
+     },
+     {
+      "id": "spices_masala",
+      "label": "Spices & masala"
+     },
+     {
+      "id": "oils",
+      "label": "Oils & ghee"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery"
+     },
+     {
+      "id": "snacks_drinks",
+      "label": "Snacks & drinks"
+     },
+     {
+      "id": "household_cleaning",
+      "label": "Household & cleaning"
+     },
+     {
+      "id": "personal_care_beauty",
+      "label": "Personal care & beauty"
+     },
+     {
+      "id": "health_medicines",
+      "label": "Health & medicines"
+     },
+     {
+      "id": "clothing_footwear",
+      "label": "Clothing & footwear"
+     },
+     {
+      "id": "electronics_accessories",
+      "label": "Electronics & accessories"
+     },
+     {
+      "id": "home_kitchen",
+      "label": "Home & kitchen"
+     },
+     {
+      "id": "stationery_books",
+      "label": "Stationery & books"
+     },
+     {
+      "id": "baby_kids",
+      "label": "Baby & kids"
+     },
+     {
+      "id": "pets",
+      "label": "Pets"
+     },
+     {
+      "id": "gifts",
+      "label": "Gifts"
+     },
+     {
+      "id": "other",
+      "label": "Other"
+     }
+    ]
+   },
+   "/wallet": {
+    "enabled": false
+   },
+   "/wallet/orders": {
+    "orders": []
+   },
+   "/workspace": {
+    "day": "2026-12-25",
+    "profession": "Advocate",
+    "persona": "advocate",
+    "pack": {
+     "id": "general",
+     "title": "Professional Workspace",
+     "tagline": "Your day planned, priorities clear and routine work automated.",
+     "focus": 60,
+     "day": [
+      {
+       "start": "09:00",
+       "end": "09:30",
+       "title": "Messages and today's plan",
+       "kind": "admin"
+      },
+      {
+       "start": "09:30",
+       "end": "12:30",
+       "title": "Focused work on the top priority",
+       "kind": "focus"
+      },
+      {
+       "start": "12:30",
+       "end": "13:30",
+       "title": "Lunch break",
+       "kind": "break"
+      },
+      {
+       "start": "14:00",
+       "end": "16:00",
+       "title": "Meetings and collaboration",
+       "kind": "meeting"
+      },
+      {
+       "start": "16:00",
+       "end": "17:30",
+       "title": "Second focus block",
+       "kind": "focus"
+      },
+      {
+       "start": "17:30",
+       "end": "18:00",
+       "title": "Wrap up and plan tomorrow",
+       "kind": "admin"
+      }
+     ],
+     "routines": [
+      {
+       "id": "plan",
+       "title": "Morning Plan",
+       "detail": "Choose today's top three every morning.",
+       "time": "09:00",
+       "repeat": "daily",
+       "text": "Plan your day: choose today's top three priorities."
+      },
+      {
+       "id": "focus",
+       "title": "Focus Block",
+       "detail": "Protect time for your most important work.",
+       "time": "10:00",
+       "repeat": "daily",
+       "text": "Focus time: start your most important task."
+      },
+      {
+       "id": "wrapup",
+       "title": "End-of-Day Wrap-Up",
+       "detail": "Close the day with tomorrow planned.",
+       "time": "17:30",
+       "repeat": "daily",
+       "text": "Wrap up: note what you finished and plan tomorrow."
+      },
+      {
+       "id": "weekly",
+       "title": "Weekly Review",
+       "detail": "Every Friday, review the week.",
+       "time": "16:30",
+       "repeat": "weekly",
+       "text": "Weekly review: what went well, what is pending and next week's priorities.",
+       "weekday": 5
+      }
+     ],
+     "actions": [
+      {
+       "label": "Plan My Day",
+       "icon": "event_note",
+       "ask": "Plan my day around my meetings and top priorities."
+      },
+      {
+       "label": "Draft an Email",
+       "icon": "mail",
+       "ask": "Help me draft a professional email."
+      },
+      {
+       "label": "Summarise a Document",
+       "icon": "summarize",
+       "ask": "Summarise the latest document I saved."
+      },
+      {
+       "label": "Prepare My Next Meeting",
+       "icon": "groups",
+       "ask": "Prepare me for my next meeting."
+      },
+      {
+       "label": "Weekly Review",
+       "icon": "insights",
+       "ask": "Help me review my week and plan the next one."
+      },
+      {
+       "label": "Set a Reminder",
+       "icon": "alarm",
+       "ask": "Set a reminder for me."
+      }
+     ]
+    },
+    "routines": [
+     {
+      "id": "plan",
+      "on": false,
+      "time": "09:00",
+      "nextAt": null
+     },
+     {
+      "id": "focus",
+      "on": false,
+      "time": "10:00",
+      "nextAt": null
+     },
+     {
+      "id": "wrapup",
+      "on": false,
+      "time": "17:30",
+      "nextAt": null
+     },
+     {
+      "id": "weekly",
+      "on": false,
+      "time": "16:30",
+      "nextAt": null
+     }
+    ],
+    "today": {
+     "reminders": [
+      {
+       "id": 9,
+       "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "at": 1798142012847
+      }
+     ],
+     "promises": []
+    },
+    "momentum": {
+     "ok": true,
+     "day": "2026-12-25",
+     "priorities": [],
+     "habits": [
+      {
+       "id": 2,
+       "title": "Walk for thirty minutes before the morning clinic",
+       "emoji": "",
+       "remindAt": null,
+       "doneToday": false,
+       "streak": 0,
+       "best": 0,
+       "last7": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "focus": {
+      "todayMin": 0,
+      "weekMin": 0,
+      "totalMin": 0
+     },
+     "streak": {
+      "current": 0,
+      "best": 0,
+      "activeToday": false,
+      "graceUsedThisWeek": false
+     },
+     "week": {
+      "days": [
+       {
+        "day": "2026-12-19",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-20",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-21",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-22",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-23",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-24",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-25",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       }
+      ],
+      "wins": 0,
+      "focusMin": 0,
+      "habitsKept": 0,
+      "bestDay": null
+     },
+     "milestones": [
+      {
+       "id": "streak_3",
+       "label": "3-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_7",
+       "label": "7-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_14",
+       "label": "14-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_30",
+       "label": "30-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_50",
+       "label": "50-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_100",
+       "label": "100-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_10h",
+       "label": "10 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_50h",
+       "label": "50 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_100h",
+       "label": "100 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "wins_50",
+       "label": "50 wins",
+       "earned": false,
+       "earnedOn": null
+      }
+     ]
+    },
+    "plan": null
+   }
+  },
+  "business": {
+   "/avatar-profile": {
+    "consented": false,
+    "consented_at": null,
+    "enabled": false,
+    "has_video": false,
+    "video": null,
+    "has_face": false,
+    "has_voice": false,
+    "script_version": 1
+   },
+   "/brief": {
+    "name": "Dr",
+    "address": "Ma'am",
+    "weather_line": null,
+    "weather_note": null,
+    "agenda": [
+     {
+      "kind": "reminder",
+      "id": 14,
+      "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "at": 1798142012847
+     }
+    ],
+    "agenda_loaded": true,
+    "tomorrow": [
+     {
+      "kind": "reminder",
+      "id": 11,
+      "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "at": 1798224812847
+     }
+    ],
+    "dates": [],
+    "practice": {
+     "recalls": [
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "label": "due tomorrow"
+      },
+      {
+       "name": "Priya S",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "label": "due Sun"
+      }
+     ],
+     "dues": [
+      {
+       "name": "Mohammed Abdul Rahman Siddiqui",
+       "balance": 125002
+      },
+      {
+       "name": "Priya S",
+       "balance": 125001
+      },
+      {
+       "name": "Venkataraghavan Subramaniam",
+       "balance": 125000
+      }
+     ],
+     "duesTotal": 375003
+    },
+    "promises": [],
+    "messages": [],
+    "appointments": [],
+    "people": [],
+    "people_count": 0,
+    "headlines": [],
+    "screen_time": null
+   },
+   "/brief/calendar": {
+    "year": 2026,
+    "month": 12,
+    "days": {
+     "24": [
+      {
+       "kind": "reminder",
+       "title": "Renew the clinic insurance",
+       "id": 15,
+       "del": "reminders",
+       "at": 1798052012847
+      }
+     ],
+     "25": [
+      {
+       "kind": "reminder",
+       "title": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "id": 14,
+       "del": "reminders",
+       "at": 1798142012847
+      }
+     ],
+     "26": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+       "id": 11,
+       "del": "reminders",
+       "at": 1798224812847
+      }
+     ],
+     "27": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Priya S — Fasting sugar and HbA1c",
+       "id": 12,
+       "del": "reminders",
+       "at": 1798311212847
+      }
+     ],
+     "28": [
+      {
+       "kind": "reminder",
+       "title": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+       "id": 13,
+       "del": "reminders",
+       "at": 1798397612847
+      }
+     ]
+    }
+   },
+   "/calls/analysis": {
+    "enabled": true,
+    "consentAt": 0
+   },
+   "/calls/recent": {
+    "calls": []
+   },
+   "/cashback": {
+    "enabled": false
+   },
+   "/chat/directory": {
+    "onApp": [],
+    "invite": []
+   },
+   "/chat/groups": {
+    "groups": [
+     {
+      "id": 3,
+      "title": "Subramaniam family and friends, Chennai",
+      "members": 1,
+      "last": "",
+      "lastAt": 1798138414489,
+      "unread": 0,
+      "agentReplies": false,
+      "muted": false
+     }
+    ]
+   },
+   "/chat/groups/1": {
+    "group": {
+     "id": 3,
+     "title": "Subramaniam family and friends, Chennai",
+     "agentReplies": false,
+     "muted": false
+    },
+    "members": [
+     {
+      "userId": 3,
+      "name": "Dr Meenakshi Sundareswaran"
+     }
+    ],
+    "messages": []
+   },
+   "/chat/threads": {
+    "threads": []
+   },
+   "/chat/invite": {
+    "text": "Dr is using My Assistant — it takes calls, reminders and messages off your plate. Get it here: https://myassistantapp.tech"
+   },
+   "/clinic/appointments/upcoming": {
+    "from": 1798137000000,
+    "days": 30,
+    "appointments": [
+     {
+      "id": 7,
+      "clientId": 11,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 8,
+      "clientId": 12,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 9,
+      "clientId": 13,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/appointments": {
+    "dayStart": 1798137000000,
+    "appointments": [
+     {
+      "id": 7,
+      "clientId": 11,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 8,
+      "clientId": 12,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 9,
+      "clientId": 13,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ]
+   },
+   "/clinic/dues": {
+    "dues": [
+     {
+      "clientId": 13,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 12,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 11,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "total": 375003
+   },
+   "/clinic/followups": {
+    "overdue": [],
+    "today": [],
+    "upcoming": [
+     {
+      "id": 7,
+      "clientId": 11,
+      "clientName": "Venkataraghavan Subramaniam",
+      "clientPhone": "+919000000010",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 8,
+      "clientId": 12,
+      "clientName": "Priya S",
+      "clientPhone": "+919000000011",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "notifyPatient": true,
+      "patientCalled": false
+     },
+     {
+      "id": 9,
+      "clientId": 13,
+      "clientName": "Mohammed Abdul Rahman Siddiqui",
+      "clientPhone": "+919000000012",
+      "note": "Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "notifyPatient": true,
+      "patientCalled": false
+     }
+    ]
+   },
+   "/clinic/invoices": {
+    "invoices": [
+     {
+      "id": 5,
+      "clientId": 11,
+      "clientName": "Venkataraghavan Subramaniam",
+      "kind": "invoice",
+      "number": "INV-0001",
+      "items": [
+       {
+        "description": "Annual maintenance of the rooftop solar plant",
+        "qty": 12,
+        "rate": 85000.5,
+        "amount": 1020006
+       }
+      ],
+      "subtotal": 1020006,
+      "gstRate": 18,
+      "gst": 183601.08,
+      "total": 1203607.08,
+      "notes": "Payable within 15 days",
+      "status": "issued",
+      "dueAt": 1798052012847,
+      "paymentUrl": "",
+      "documentId": null,
+      "createdAt": 1798138414412
+     }
+    ]
+   },
+   "/shortcuts": {
+    "ok": true,
+    "shortcuts": [],
+    "limits": {
+     "max_shortcuts": 50,
+     "max_steps": 10,
+     "max_names": 4
+    }
+   },
+   "/studio": {
+    "recipes": [
+     {
+      "id": "outfit",
+      "title": "Try on an outfit",
+      "blurb": "See yourself in it before you buy it",
+      "icon": "outfit",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "outfit",
+        "label": "What to wear",
+        "type": "text",
+        "hint": "navy suit, red silk saree, denim jacket"
+       },
+       {
+        "key": "fit",
+        "label": "Fit",
+        "type": "choice",
+        "options": [
+         "as it comes",
+         "slim fit",
+         "relaxed fit",
+         "oversized"
+        ]
+       },
+       {
+        "key": "occasion",
+        "label": "Occasion",
+        "type": "text",
+        "hint": "office, wedding, interview"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "navy-suit",
+        "label": "Navy suit"
+       },
+       {
+        "id": "charcoal-suit",
+        "label": "Charcoal suit"
+       },
+       {
+        "id": "formal-shirt",
+        "label": "Formal shirt"
+       },
+       {
+        "id": "kurta",
+        "label": "Kurta"
+       },
+       {
+        "id": "sherwani",
+        "label": "Sherwani"
+       },
+       {
+        "id": "saree",
+        "label": "Silk saree"
+       },
+       {
+        "id": "lehenga",
+        "label": "Lehenga"
+       },
+       {
+        "id": "salwar",
+        "label": "Salwar kameez"
+       },
+       {
+        "id": "casual-tee",
+        "label": "Casual weekend"
+       },
+       {
+        "id": "ethnic-fusion",
+        "label": "Indo-western"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "hair",
+      "title": "Try a hairstyle",
+      "blurb": "A new cut or colour, on your own face",
+      "icon": "hair",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Hairstyle",
+        "type": "text",
+        "hint": "short fade, long layers, low bun"
+       },
+       {
+        "key": "colour",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Keep my colour",
+         "Natural black",
+         "Dark brown",
+         "Chestnut",
+         "Burgundy",
+         "Caramel highlights",
+         "Salt and pepper",
+         "Silver"
+        ]
+       },
+       {
+        "key": "length",
+        "label": "Length",
+        "type": "choice",
+        "options": [
+         "as described",
+         "shorter",
+         "longer"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [
+       {
+        "id": "fade",
+        "label": "Short fade"
+       },
+       {
+        "id": "side-part",
+        "label": "Side part"
+       },
+       {
+        "id": "crew",
+        "label": "Crew cut"
+       },
+       {
+        "id": "curls",
+        "label": "Natural curls"
+       },
+       {
+        "id": "long-layers",
+        "label": "Long layers"
+       },
+       {
+        "id": "bob",
+        "label": "Bob"
+       },
+       {
+        "id": "bun",
+        "label": "Low bun"
+       },
+       {
+        "id": "braid",
+        "label": "Braid"
+       },
+       {
+        "id": "ponytail",
+        "label": "High ponytail"
+       },
+       {
+        "id": "buzz",
+        "label": "Buzz cut"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "beard",
+      "title": "Try a beard",
+      "blurb": "Shave it off or grow it out, first",
+      "icon": "beard",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "style",
+        "label": "Facial hair",
+        "type": "text",
+        "hint": "full beard, goatee, clean shaven"
+       }
+      ],
+      "presets": [
+       {
+        "id": "clean",
+        "label": "Clean shaven"
+       },
+       {
+        "id": "stubble",
+        "label": "Light stubble"
+       },
+       {
+        "id": "full",
+        "label": "Full beard"
+       },
+       {
+        "id": "goatee",
+        "label": "Goatee"
+       },
+       {
+        "id": "moustache",
+        "label": "Moustache"
+       },
+       {
+        "id": "french",
+        "label": "French beard"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "eyewear",
+      "title": "Try spectacles",
+      "blurb": "Frames on your face, not a model's",
+      "icon": "eyewear",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "frame",
+        "label": "Frames",
+        "type": "text",
+        "hint": "thin gold round frames, black rectangular, aviators"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "jewellery",
+      "title": "Try jewellery",
+      "blurb": "Necklaces, earrings, bangles — on you",
+      "icon": "jewellery",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "piece",
+        "label": "The piece",
+        "type": "text",
+        "hint": "temple-gold necklace, jhumkas, diamond studs"
+       },
+       {
+        "key": "notes",
+        "label": "Make it yours",
+        "type": "text",
+        "hint": "Optional: colour, length, fit, anything to change"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "custom",
+      "title": "Custom look",
+      "blurb": "Your photo, a reference, your words",
+      "icon": "custom",
+      "group": "Try it on",
+      "needsModel": true,
+      "garment": "optional",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "notes",
+        "label": "What should I do?",
+        "type": "text",
+        "hint": "Wear the watch from the reference, give me this beach background"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "headshot",
+      "title": "Professional headshot",
+      "blurb": "A LinkedIn-ready portrait from a phone photo",
+      "icon": "headshot",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "attire",
+        "label": "Attire",
+        "type": "choice",
+        "options": [
+         "Business suit",
+         "Formal shirt",
+         "Smart casual",
+         "Kurta",
+         "Saree",
+         "Doctor's coat",
+         "Keep what I'm wearing"
+        ]
+       },
+       {
+        "key": "backdrop",
+        "label": "Background",
+        "type": "choice",
+        "options": [
+         "Studio grey",
+         "Modern office",
+         "Library",
+         "Garden light",
+         "City at night",
+         "Pure white"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "idphoto",
+      "title": "Passport / visa photo",
+      "blurb": "Spec-correct ID photo from a normal photo of you",
+      "icon": "id",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "spec",
+        "label": "Document",
+        "type": "choice",
+        "options": [
+         "India passport",
+         "PAN / Aadhaar",
+         "US visa / DV",
+         "Schengen visa",
+         "UK passport"
+        ],
+        "required": true
+       },
+       {
+        "key": "attire",
+        "label": "Clothing",
+        "type": "choice",
+        "options": [
+         "Keep what I'm wearing",
+         "Plain dark shirt",
+         "Formal shirt and jacket",
+         "Plain dark top"
+        ]
+       }
+      ],
+      "presets": [],
+      "specs": [
+       {
+        "id": "india-passport",
+        "label": "India passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         630,
+         810
+        ]
+       },
+       {
+        "id": "pan-aadhaar",
+        "label": "PAN / Aadhaar",
+        "mm": [
+         25,
+         35
+        ],
+        "px": [
+         1000,
+         1400
+        ]
+       },
+       {
+        "id": "us-visa",
+        "label": "US visa / DV",
+        "mm": [
+         51,
+         51
+        ],
+        "px": [
+         1200,
+         1200
+        ]
+       },
+       {
+        "id": "schengen",
+        "label": "Schengen visa",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       },
+       {
+        "id": "uk",
+        "label": "UK passport",
+        "mm": [
+         35,
+         45
+        ],
+        "px": [
+         1050,
+         1350
+        ]
+       }
+      ]
+     },
+     {
+      "id": "restore",
+      "title": "Restore an old photo",
+      "blurb": "Repair, sharpen and colourise family photos",
+      "icon": "restore",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "colourise",
+        "label": "Colour",
+        "type": "choice",
+        "options": [
+         "Add natural colour",
+         "Keep it black and white"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Anything to fix",
+        "type": "text",
+        "hint": "the tear across the corner, my father's face is faded"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     },
+     {
+      "id": "backdrop",
+      "title": "Change the background",
+      "blurb": "Same you, better setting",
+      "icon": "backdrop",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "auto",
+      "params": [
+       {
+        "key": "scene",
+        "label": "New background",
+        "type": "text",
+        "hint": "a modern office, a beach at sunset, plain white"
+       }
+      ],
+      "presets": [
+       {
+        "id": "studio-grey",
+        "label": "Studio grey"
+       },
+       {
+        "id": "office",
+        "label": "Modern office"
+       },
+       {
+        "id": "bookshelf",
+        "label": "Library"
+       },
+       {
+        "id": "outdoor-green",
+        "label": "Garden light"
+       },
+       {
+        "id": "city-night",
+        "label": "City at night"
+       },
+       {
+        "id": "white",
+        "label": "Pure white"
+       }
+      ],
+      "specs": []
+     },
+     {
+      "id": "occasion",
+      "title": "Dress me for an occasion",
+      "blurb": "A complete look — outfit, hair, setting",
+      "icon": "occasion",
+      "group": "Look your best",
+      "needsModel": true,
+      "garment": "no",
+      "aspect": "portrait",
+      "params": [
+       {
+        "key": "occasion",
+        "label": "The occasion",
+        "type": "text",
+        "required": true,
+        "hint": "my cousin's wedding reception, a job interview, Diwali"
+       },
+       {
+        "key": "style",
+        "label": "Style",
+        "type": "choice",
+        "options": [
+         "Traditional",
+         "Western formal",
+         "Indo-western",
+         "Smart casual"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "text",
+        "hint": "it's outdoors, in the evening, the theme is pastel"
+       }
+      ],
+      "presets": [],
+      "specs": []
+     }
+    ],
+    "photos": [],
+    "looks": [],
+    "cap": {
+     "used": 0,
+     "limit": 40
+    },
+    "consentedAt": 0,
+    "providers": [
+     {
+      "name": "openai",
+      "ready": false
+     }
+    ]
+   },
+   "/privacy/prefs": {
+    "helpImprove": null,
+    "effective": false,
+    "ask": true,
+    "decidedAt": null,
+    "noticeVersion": "help-improve-v1",
+    "keeps": {
+     "recordingDays": 14,
+     "privateTurnDays": 7
+    }
+   },
+   "/tools/calendar/extras": {
+    "region": "IN",
+    "from": "2026-12-24",
+    "to": "2027-02-22",
+    "items": [
+     {
+      "date": "2026-12-25",
+      "kind": "holiday",
+      "title": "Christmas",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2026-12-31",
+      "kind": "world_day",
+      "title": "New Year's Eve",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-01",
+      "kind": "world_day",
+      "title": "New Year's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-14",
+      "kind": "festival",
+      "title": "Makar Sankranti",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-15",
+      "kind": "festival",
+      "title": "Pongal",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-01-26",
+      "kind": "holiday",
+      "title": "Republic Day",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-01",
+      "kind": "event",
+      "title": "Union Budget",
+      "scope": "national",
+      "tentative": false,
+      "bank": false,
+      "note": "Presented in Parliament",
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-04",
+      "kind": "world_day",
+      "title": "World Cancer Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-14",
+      "kind": "world_day",
+      "title": "Valentine's Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     },
+     {
+      "date": "2027-02-21",
+      "kind": "world_day",
+      "title": "International Mother Language Day",
+      "scope": "world",
+      "tentative": false,
+      "bank": false,
+      "note": null,
+      "source": "curated"
+     }
+    ]
+   },
+   "/clinic/leads": {
+    "leads": [
+     {
+      "id": 5,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "company": "Siddiqui Brothers Wholesale Textiles Private Limited",
+      "phone": "+919000000012",
+      "value": 12500000,
+      "stage": "new",
+      "nextFollowUp": 1798224812847,
+      "note": "Wants a quotation for 400 units",
+      "clientId": null,
+      "updatedAt": 1798138414419
+     }
+    ]
+   },
+   "/clinic/profile": {
+    "profile": {
+     "userId": 3,
+     "clinicName": "Sri Meenakshi Multispeciality Clinic and Diabetes Centre",
+     "address": "24 North Usman Road, T. Nagar, Chennai",
+     "phone": "",
+     "fee": 1500,
+     "regNo": "",
+     "qualification": "",
+     "hours": {
+      "sun": [],
+      "mon": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "tue": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "wed": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "thu": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "fri": [
+       [
+        "10:00",
+        "13:00"
+       ],
+       [
+        "17:00",
+        "20:00"
+       ]
+      ],
+      "sat": [
+       [
+        "10:00",
+        "13:00"
+       ]
+      ]
+     },
+     "slotMin": 15,
+     "configured": true
+    }
+   },
+   "/clinic/slots": {
+    "dayStart": 1798137000000,
+    "slots": [
+     1798173000000,
+     1798173900000,
+     1798174800000,
+     1798175700000,
+     1798176600000,
+     1798177500000,
+     1798178400000,
+     1798179300000,
+     1798180200000,
+     1798181100000,
+     1798182000000,
+     1798182900000,
+     1798198200000,
+     1798199100000,
+     1798200000000,
+     1798200900000,
+     1798201800000,
+     1798202700000,
+     1798203600000,
+     1798204500000,
+     1798205400000,
+     1798206300000,
+     1798207200000,
+     1798208100000
+    ]
+   },
+   "/clinic/today": {
+    "dayStart": 1798137000000,
+    "patients": 5,
+    "followUps": {
+     "overdue": [],
+     "today": [],
+     "upcoming": [
+      {
+       "id": 7,
+       "clientId": 11,
+       "clientName": "Venkataraghavan Subramaniam",
+       "clientPhone": "+919000000010",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798224812847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 8,
+       "clientId": 12,
+       "clientName": "Priya S",
+       "clientPhone": "+919000000011",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798311212847,
+       "notifyPatient": true,
+       "patientCalled": false
+      },
+      {
+       "id": 9,
+       "clientId": 13,
+       "clientName": "Mohammed Abdul Rahman Siddiqui",
+       "clientPhone": "+919000000012",
+       "note": "Fasting sugar and HbA1c",
+       "dueAt": 1798397612847,
+       "notifyPatient": true,
+       "patientCalled": false
+      }
+     ]
+    },
+    "dues": [
+     {
+      "clientId": 13,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "balance": 125002
+     },
+     {
+      "clientId": 12,
+      "name": "Priya S",
+      "balance": 125001
+     },
+     {
+      "clientId": 11,
+      "name": "Venkataraghavan Subramaniam",
+      "balance": 125000
+     }
+    ],
+    "duesCount": 3,
+    "duesTotal": 375003,
+    "appointments": [
+     {
+      "id": 7,
+      "clientId": 11,
+      "patientName": "Venkataraghavan Subramaniam",
+      "patientPhone": "+919000000010",
+      "startsAt": 1798142012847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 8,
+      "clientId": 12,
+      "patientName": "Priya S",
+      "patientPhone": "+919000000011",
+      "startsAt": 1798145612847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     },
+     {
+      "id": 9,
+      "clientId": 13,
+      "patientName": "Mohammed Abdul Rahman Siddiqui",
+      "patientPhone": "+919000000012",
+      "startsAt": 1798149212847,
+      "durationMin": 15,
+      "reason": "Review of blood sugar reports and medicines",
+      "status": "booked",
+      "source": "app",
+      "remindPatient": true,
+      "reminded": false
+     }
+    ],
+    "leadsDue": [],
+    "openLeads": 1,
+    "pipelineValue": 12500000,
+    "unpaidInvoices": 1,
+    "unpaidTotal": 1203607.08
+   },
+   "/clients": {
+    "clients": [
+     {
+      "id": 11,
+      "name": "Venkataraghavan Subramaniam",
+      "kind": "client",
+      "phone": "+919000000010",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138414304,
+      "updatedAt": 1798138414321
+     },
+     {
+      "id": 15,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "kind": "client",
+      "phone": "+919000000014",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138414316,
+      "updatedAt": 1798138414316
+     },
+     {
+      "id": 14,
+      "name": "Lakshmi Narayanan",
+      "kind": "client",
+      "phone": "+919000000013",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138414313,
+      "updatedAt": 1798138414313
+     },
+     {
+      "id": 13,
+      "name": "Mohammed Abdul Rahman Siddiqui",
+      "kind": "client",
+      "phone": "+919000000012",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138414310,
+      "updatedAt": 1798138414310
+     },
+     {
+      "id": 12,
+      "name": "Priya S",
+      "kind": "client",
+      "phone": "+919000000011",
+      "email": "a.long.address.for.testing@example.com",
+      "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+      "tags": "diabetes, follow-up",
+      "createdAt": 1798138414307,
+      "updatedAt": 1798138414307
+     }
+    ]
+   },
+   "/clients/1": {
+    "client": {
+     "id": 11,
+     "name": "Venkataraghavan Subramaniam",
+     "kind": "client",
+     "phone": "+919000000010",
+     "email": "a.long.address.for.testing@example.com",
+     "summary": "Diabetic, on Metformin 500 mg twice daily; allergic to penicillin.",
+     "tags": "diabetes, follow-up",
+     "createdAt": 1798138414304,
+     "updatedAt": 1798138414321
+    },
+    "notes": [
+     {
+      "id": 3,
+      "clientId": 11,
+      "text": "Blood pressure 150/95. Asked to return with a fasting sugar report next week.",
+      "createdAt": 1798138414318
+     }
+    ],
+    "documents": [],
+    "recall": {
+     "id": 7,
+     "clientId": 11,
+     "note": "Fasting sugar and HbA1c",
+     "dueAt": 1798224812847,
+     "notifyPatient": true,
+     "status": "pending",
+     "createdAt": 1798138414334
+    },
+    "balance": 125000
+   },
+   "/connect/people": {
+    "people": []
+   },
+   "/connect/settings": {
+    "open": "everyone",
+    "modes": [
+     "everyone",
+     "contacts",
+     "off"
+    ]
+   },
+   "/docs": {
+    "documents": [],
+    "scope": "all"
+   },
+   "/email/account": {
+    "connected": false
+   },
+   "/go": {
+    "merchants": [
+     {
+      "id": "pharmeasy",
+      "name": "PharmEasy",
+      "category": "Medicines",
+      "color": "#10847E",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.phonegap.rxpal"
+     },
+     {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "category": "Food & groceries",
+      "color": "#FC8019",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "in.swiggy.android"
+     },
+     {
+      "id": "zomato",
+      "name": "Zomato",
+      "category": "Food & groceries",
+      "color": "#E23744",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.application.zomato"
+     },
+     {
+      "id": "blinkit",
+      "name": "Blinkit",
+      "category": "Food & groceries",
+      "color": "#F8CB46",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.grofers.customerapp"
+     },
+     {
+      "id": "ownly",
+      "name": "Ownly",
+      "category": "Food & groceries",
+      "color": "#E8336F",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.ownly.customer"
+     },
+     {
+      "id": "zepto",
+      "name": "Zepto",
+      "category": "Food & groceries",
+      "color": "#7B2BF9",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.zeptoconsumerapp"
+     },
+     {
+      "id": "bigbasket",
+      "name": "BigBasket",
+      "category": "Food & groceries",
+      "color": "#84C225",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Food & groceries",
+      "pkg": "com.bigbasket.mobileapp"
+     },
+     {
+      "id": "uber",
+      "name": "Uber",
+      "category": "Rides",
+      "color": "#000000",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.ubercab"
+     },
+     {
+      "id": "ola",
+      "name": "Ola",
+      "category": "Rides",
+      "color": "#1C1C1C",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.olacabs.customer"
+     },
+     {
+      "id": "rapido",
+      "name": "Rapido",
+      "category": "Rides",
+      "color": "#F9C933",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "com.rapido.passenger"
+     },
+     {
+      "id": "nammayatri",
+      "name": "Namma Yatri",
+      "category": "Rides",
+      "color": "#2E2E2E",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Rides",
+      "pkg": "in.juspay.nammayatri"
+     },
+     {
+      "id": "myntra",
+      "name": "Myntra",
+      "category": "Fashion",
+      "color": "#FF3F6C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.myntra.android"
+     },
+     {
+      "id": "ajio",
+      "name": "AJIO",
+      "category": "Fashion",
+      "color": "#2C4152",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.ril.ajio"
+     },
+     {
+      "id": "nykaafashion",
+      "name": "Nykaa Fashion",
+      "category": "Fashion",
+      "color": "#E80071",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nds"
+     },
+     {
+      "id": "tatacliq",
+      "name": "Tata CLiQ",
+      "category": "Fashion",
+      "color": "#DA1C5C",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.tul.tatacliq"
+     },
+     {
+      "id": "amazonfashion",
+      "name": "Amazon Fashion",
+      "category": "Fashion",
+      "color": "#232F3E",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "nykaa",
+      "name": "Nykaa",
+      "category": "Beauty",
+      "color": "#FC2779",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.fsn.nykaa"
+     },
+     {
+      "id": "purplle",
+      "name": "Purplle",
+      "category": "Beauty",
+      "color": "#7A2E8E",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.manash.purplle"
+     },
+     {
+      "id": "mamaearth",
+      "name": "Mamaearth",
+      "category": "Beauty",
+      "color": "#00AEEF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.mamaearthapp"
+     },
+     {
+      "id": "amazon",
+      "name": "Amazon",
+      "category": "Shopping",
+      "color": "#FF9900",
+      "earns": false,
+      "program": "amazon",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.amazon.mShop.android.shopping"
+     },
+     {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "category": "Shopping",
+      "color": "#2874F0",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.flipkart.android"
+     },
+     {
+      "id": "croma",
+      "name": "Croma",
+      "category": "Shopping",
+      "color": "#0F8B8D",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null
+     },
+     {
+      "id": "reliancedigital",
+      "name": "Reliance Digital",
+      "category": "Shopping",
+      "color": "#E42529",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "in.digital.reliance"
+     },
+     {
+      "id": "porter",
+      "name": "Porter",
+      "category": "Moving & delivery",
+      "color": "#1E4FD8",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.theporter.android.customerapp"
+     },
+     {
+      "id": "shiprocket",
+      "name": "Shiprocket",
+      "category": "Moving & delivery",
+      "color": "#7347EF",
+      "earns": false,
+      "program": "partner",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.shiprocket.shiprocket"
+     },
+     {
+      "id": "urbancompany",
+      "name": "Urban Company",
+      "category": "Home services",
+      "color": "#111111",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.urbanclap.urbanclap"
+     },
+     {
+      "id": "zeon",
+      "name": "Zeon",
+      "category": "EV charging",
+      "color": "#E31E24",
+      "earns": false,
+      "program": "partner",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.namp.zeon"
+     },
+     {
+      "id": "tata1mg",
+      "name": "Tata 1mg",
+      "category": "Medicines",
+      "color": "#FF6F61",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.aranoah.healthkart.plus"
+     },
+     {
+      "id": "apollo247",
+      "name": "Apollo 24|7",
+      "category": "Medicines",
+      "color": "#02475B",
+      "earns": false,
+      "program": "network",
+      "home": true,
+      "homeGroup": "Daily needs",
+      "pkg": "com.apollo.patientapp"
+     },
+     {
+      "id": "netmeds",
+      "name": "Netmeds",
+      "category": "Medicines",
+      "color": "#32AEB1",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.NetmedsMarketplace.Netmeds"
+     },
+     {
+      "id": "makemytrip",
+      "name": "MakeMyTrip",
+      "category": "Travel & stays",
+      "color": "#E73C33",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.makemytrip"
+     },
+     {
+      "id": "goibibo",
+      "name": "Goibibo",
+      "category": "Travel & stays",
+      "color": "#EC5B24",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.goibibo"
+     },
+     {
+      "id": "booking",
+      "name": "Booking.com",
+      "category": "Travel & stays",
+      "color": "#003580",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.booking"
+     },
+     {
+      "id": "agoda",
+      "name": "Agoda",
+      "category": "Travel & stays",
+      "color": "#5392F9",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.agoda.mobile.consumer"
+     },
+     {
+      "id": "bookmyshow",
+      "name": "BookMyShow",
+      "category": "Movies & events",
+      "color": "#F84464",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.bt.bms"
+     },
+     {
+      "id": "policybazaar",
+      "name": "Policybazaar",
+      "category": "Insurance",
+      "color": "#0065FF",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.policybazaar"
+     },
+     {
+      "id": "acko",
+      "name": "ACKO",
+      "category": "Insurance",
+      "color": "#582CDB",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.acko.android"
+     },
+     {
+      "id": "fnp",
+      "name": "Ferns N Petals",
+      "category": "Gifts",
+      "color": "#7D8035",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.Clairvoyant.FernsAndPetals"
+     },
+     {
+      "id": "igp",
+      "name": "IGP",
+      "category": "Gifts",
+      "color": "#E23744",
+      "earns": false,
+      "program": "network",
+      "home": false,
+      "homeGroup": null,
+      "pkg": "com.igp.android"
+     }
+    ]
+   },
+   "/google/status": {
+    "connected": false
+   },
+   "/jyotish/profiles": {
+    "profiles": []
+   },
+   "/listing": {
+    "listing": {
+     "userId": 3,
+     "persona": "business",
+     "slug": "dr-meenakshi-sundareswaran-t-nagar-3",
+     "displayName": "Dr Meenakshi Sundareswaran",
+     "headline": "Diabetologist, 18 years of experience",
+     "placeName": "Sri Meenakshi Multispeciality Clinic",
+     "address": "24 North Usman Road",
+     "area": "T. Nagar",
+     "city": "Chennai",
+     "pincode": "600017",
+     "lat": null,
+     "lng": null,
+     "phone": "+919000000011",
+     "whatsapp": "",
+     "about": "Care for diabetes and thyroid conditions.",
+     "services": [
+      "[object Object]"
+     ],
+     "languages": "",
+     "acceptsRequests": true,
+     "published": false,
+     "publishedAt": null,
+     "hasPhoto": false,
+     "views": 0,
+     "sponsored": false,
+     "updatedAt": 1798138414474
+    },
+    "url": "http://127.0.0.1:52279/p/dr-meenakshi-sundareswaran-t-nagar-3",
+    "missing": [
+     "location"
+    ],
+    "postKinds": [
+     "update",
+     "offer"
+    ],
+    "newRequests": 1,
+    "clinic": {
+     "regNo": "",
+     "qualification": "",
+     "fee": 1500,
+     "hours": "Mon–Fri 10am–1pm, 5pm–8pm; Sat 10am–1pm; Sun closed"
+    }
+   },
+   "/listing/posts": {
+    "posts": [
+     {
+      "id": 3,
+      "kind": "update",
+      "title": "Free sugar testing on Sunday",
+      "body": "From 9 am to noon. Please come without breakfast.",
+      "createdAt": 1798138414483,
+      "expiresAt": 1798743214483
+     }
+    ],
+    "postKinds": [
+     "update",
+     "offer"
+    ]
+   },
+   "/listing/requests": {
+    "requests": [
+     {
+      "id": 3,
+      "name": "Ananya Krishnamurthy-Iyer",
+      "phone": "+919000000015",
+      "preferred": "",
+      "message": "May I come at six in the evening on Friday?",
+      "source": "web",
+      "status": "new",
+      "appointmentId": null,
+      "createdAt": 1798138414485
+     }
+    ]
+   },
+   "/mcp/servers": {
+    "servers": []
+   },
+   "/meetings": {
+    "meetings": [
+     {
+      "id": 3,
+      "title": "Quarterly review with the hospital administration",
+      "participants": "Venkataraghavan Subramaniam, Priya S",
+      "summary": "The board agreed to extend evening hours from January.",
+      "decisions": [
+       "Extend evening hours to 9 pm"
+      ],
+      "actions": [
+       {
+        "text": "Send the revised rota",
+        "owner": "Priya S",
+        "when": "Friday",
+        "mine": false
+       }
+      ],
+      "follow_up": "Dear all, thank you for your time today.",
+      "duration_s": 3720,
+      "created_at": 1798052012847,
+      "status": "done"
+     }
+    ]
+   },
+   "/meetings/1": {
+    "id": 3,
+    "user_id": 3,
+    "title": "Quarterly review with the hospital administration",
+    "participants": "Venkataraghavan Subramaniam, Priya S",
+    "client_id": null,
+    "transcript": "Priya: We begin.",
+    "summary": "The board agreed to extend evening hours from January.",
+    "decisions": [
+     "Extend evening hours to 9 pm"
+    ],
+    "actions": [
+     {
+      "text": "Send the revised rota",
+      "owner": "Priya S",
+      "when": "Friday",
+      "mine": false
+     }
+    ],
+    "follow_up": "Dear all, thank you for your time today.",
+    "duration_s": 3720,
+    "created_at": 1798052012847,
+    "status": "done"
+   },
+   "/messages/unread": {
+    "messages": []
+   },
+   "/momentum": {
+    "ok": true,
+    "day": "2026-12-25",
+    "priorities": [],
+    "habits": [
+     {
+      "id": 3,
+      "title": "Walk for thirty minutes before the morning clinic",
+      "emoji": "",
+      "remindAt": null,
+      "doneToday": false,
+      "streak": 0,
+      "best": 0,
+      "last7": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "focus": {
+     "todayMin": 0,
+     "weekMin": 0,
+     "totalMin": 0
+    },
+    "streak": {
+     "current": 0,
+     "best": 0,
+     "activeToday": false,
+     "graceUsedThisWeek": false
+    },
+    "week": {
+     "days": [
+      {
+       "day": "2026-12-19",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-20",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-21",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-22",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-23",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-24",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      },
+      {
+       "day": "2026-12-25",
+       "active": false,
+       "wins": 0,
+       "focusMin": 0,
+       "habits": 0,
+       "forgiven": false
+      }
+     ],
+     "wins": 0,
+     "focusMin": 0,
+     "habitsKept": 0,
+     "bestDay": null
+    },
+    "milestones": [
+     {
+      "id": "streak_3",
+      "label": "3-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_7",
+      "label": "7-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_14",
+      "label": "14-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_30",
+      "label": "30-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_50",
+      "label": "50-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "streak_100",
+      "label": "100-day streak",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_10h",
+      "label": "10 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_50h",
+      "label": "50 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "focus_100h",
+      "label": "100 hours of focus",
+      "earned": false,
+      "earnedOn": null
+     },
+     {
+      "id": "wins_50",
+      "label": "50 wins",
+      "earned": false,
+      "earnedOn": null
+     }
+    ]
+   },
+   "/outcomes": {
+    "outcomes": [
+     {
+      "id": 9,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "requested",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414435,
+      "updatedAt": 1798138414435,
+      "ok": null
+     },
+     {
+      "id": 8,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "failed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414433,
+      "updatedAt": 1798138414433,
+      "ok": false
+     },
+     {
+      "id": 7,
+      "kind": "call",
+      "target": "Venkataraghavan Subramaniam",
+      "detail": "Confirmed the table for eight at 7:30 pm; they will hold it for fifteen minutes.",
+      "status": "completed",
+      "reason": "",
+      "path": "agent",
+      "transcript": "",
+      "recordingUrl": "",
+      "notes": [],
+      "voice": "",
+      "createdAt": 1798138414430,
+      "updatedAt": 1798138414430,
+      "ok": true
+     }
+    ]
+   },
+   "/phone/methods": {
+    "sim": true,
+    "call": false,
+    "channel": "",
+    "channels": [],
+    "typed": false
+   },
+   "/profile/full": {
+    "user": {
+     "id": 3,
+     "name": "Dr Meenakshi Sundareswaran",
+     "gender": "female",
+     "birthday": null,
+     "profession": "Business owner",
+     "organisation": "",
+     "location": "",
+     "preferred_language": "",
+     "language_asked_at": 0,
+     "timezone": "",
+     "fcm_token": "",
+     "phone_number": "+919838412850",
+     "persona": "business",
+     "specialty": ""
+    },
+    "assistant": {
+     "name": "Aira",
+     "gender": "",
+     "voice": "",
+     "style": ""
+    }
+   },
+   "/profile/instructions": {
+    "instructions": [
+     {
+      "id": 3,
+      "instruction": "Always answer in short sentences and mention the patient's age.",
+      "created_at": 1798138414449
+     }
+    ]
+   },
+   "/profile/memories": {
+    "memories": []
+   },
+   "/profile/notifications": {
+    "topics": [
+     {
+      "id": "brief",
+      "title": "Morning Brief",
+      "detail": "Your day at a glance, each morning",
+      "on": true
+     },
+     {
+      "id": "meetings",
+      "title": "Before Meetings",
+      "detail": "A short brief before a meeting starts",
+      "on": true
+     },
+     {
+      "id": "weekly",
+      "title": "Weekly Report",
+      "detail": "What you got done this week",
+      "on": true
+     },
+     {
+      "id": "nudges",
+      "title": "Suggestions",
+      "detail": "Promises to keep and things you may want to do",
+      "on": true
+     },
+     {
+      "id": "dates",
+      "title": "Birthdays and Anniversaries",
+      "detail": "The day before a date you saved",
+      "on": true
+     },
+     {
+      "id": "offers",
+      "title": "Offers and Cashback",
+      "detail": "Cashback earned and offers you may like",
+      "on": true
+     }
+    ],
+    "always": "Reminders, messages, calls, payments and account notices are always delivered."
+   },
+   "/reminders": {
+    "reminders": [
+     {
+      "id": 15,
+      "text": "Renew the clinic insurance",
+      "dueAt": 1798052012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414428
+     },
+     {
+      "id": 14,
+      "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+      "dueAt": 1798142012847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414425
+     },
+     {
+      "id": 11,
+      "text": "Follow-up: Venkataraghavan Subramaniam — Fasting sugar and HbA1c",
+      "dueAt": 1798224812847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414339
+     },
+     {
+      "id": 12,
+      "text": "Follow-up: Priya S — Fasting sugar and HbA1c",
+      "dueAt": 1798311212847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414366
+     },
+     {
+      "id": 13,
+      "text": "Follow-up: Mohammed Abdul Rahman Siddiqui — Fasting sugar and HbA1c",
+      "dueAt": 1798397612847,
+      "ring": "gentle",
+      "deliver": "notify",
+      "done": false,
+      "createdAt": 1798138414389
+     }
+    ]
+   },
+   "/shopping": {
+    "items": [
+     {
+      "id": 6,
+      "name": "Milk",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "dairy_eggs",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138414443,
+      "updatedAt": 1798138414443
+     },
+     {
+      "id": 5,
+      "name": "Aashirvaad Superior MP whole wheat atta 10 kg",
+      "quantity": null,
+      "unit": null,
+      "amounts": [],
+      "amountText": "",
+      "details": "",
+      "link": null,
+      "store": null,
+      "note": "",
+      "category": "rice_atta_dal",
+      "recipe": null,
+      "source": "manual",
+      "checked": false,
+      "createdAt": 1798138414443,
+      "updatedAt": 1798138414443
+     }
+    ],
+    "updatedAt": 1798138414443,
+    "categories": [
+     {
+      "id": "vegetables_fruit",
+      "label": "Vegetables & fruit"
+     },
+     {
+      "id": "dairy_eggs",
+      "label": "Dairy & eggs"
+     },
+     {
+      "id": "meat_fish",
+      "label": "Meat & fish"
+     },
+     {
+      "id": "rice_atta_dal",
+      "label": "Rice, atta & dal"
+     },
+     {
+      "id": "spices_masala",
+      "label": "Spices & masala"
+     },
+     {
+      "id": "oils",
+      "label": "Oils & ghee"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery"
+     },
+     {
+      "id": "snacks_drinks",
+      "label": "Snacks & drinks"
+     },
+     {
+      "id": "household_cleaning",
+      "label": "Household & cleaning"
+     },
+     {
+      "id": "personal_care_beauty",
+      "label": "Personal care & beauty"
+     },
+     {
+      "id": "health_medicines",
+      "label": "Health & medicines"
+     },
+     {
+      "id": "clothing_footwear",
+      "label": "Clothing & footwear"
+     },
+     {
+      "id": "electronics_accessories",
+      "label": "Electronics & accessories"
+     },
+     {
+      "id": "home_kitchen",
+      "label": "Home & kitchen"
+     },
+     {
+      "id": "stationery_books",
+      "label": "Stationery & books"
+     },
+     {
+      "id": "baby_kids",
+      "label": "Baby & kids"
+     },
+     {
+      "id": "pets",
+      "label": "Pets"
+     },
+     {
+      "id": "gifts",
+      "label": "Gifts"
+     },
+     {
+      "id": "other",
+      "label": "Other"
+     }
+    ]
+   },
+   "/wallet": {
+    "enabled": false
+   },
+   "/wallet/orders": {
+    "orders": []
+   },
+   "/workspace": {
+    "day": "2026-12-25",
+    "profession": "Business owner",
+    "persona": "business",
+    "pack": {
+     "id": "general",
+     "title": "Professional Workspace",
+     "tagline": "Your day planned, priorities clear and routine work automated.",
+     "focus": 60,
+     "day": [
+      {
+       "start": "09:00",
+       "end": "09:30",
+       "title": "Messages and today's plan",
+       "kind": "admin"
+      },
+      {
+       "start": "09:30",
+       "end": "12:30",
+       "title": "Focused work on the top priority",
+       "kind": "focus"
+      },
+      {
+       "start": "12:30",
+       "end": "13:30",
+       "title": "Lunch break",
+       "kind": "break"
+      },
+      {
+       "start": "14:00",
+       "end": "16:00",
+       "title": "Meetings and collaboration",
+       "kind": "meeting"
+      },
+      {
+       "start": "16:00",
+       "end": "17:30",
+       "title": "Second focus block",
+       "kind": "focus"
+      },
+      {
+       "start": "17:30",
+       "end": "18:00",
+       "title": "Wrap up and plan tomorrow",
+       "kind": "admin"
+      }
+     ],
+     "routines": [
+      {
+       "id": "plan",
+       "title": "Morning Plan",
+       "detail": "Choose today's top three every morning.",
+       "time": "09:00",
+       "repeat": "daily",
+       "text": "Plan your day: choose today's top three priorities."
+      },
+      {
+       "id": "focus",
+       "title": "Focus Block",
+       "detail": "Protect time for your most important work.",
+       "time": "10:00",
+       "repeat": "daily",
+       "text": "Focus time: start your most important task."
+      },
+      {
+       "id": "wrapup",
+       "title": "End-of-Day Wrap-Up",
+       "detail": "Close the day with tomorrow planned.",
+       "time": "17:30",
+       "repeat": "daily",
+       "text": "Wrap up: note what you finished and plan tomorrow."
+      },
+      {
+       "id": "weekly",
+       "title": "Weekly Review",
+       "detail": "Every Friday, review the week.",
+       "time": "16:30",
+       "repeat": "weekly",
+       "text": "Weekly review: what went well, what is pending and next week's priorities.",
+       "weekday": 5
+      }
+     ],
+     "actions": [
+      {
+       "label": "Plan My Day",
+       "icon": "event_note",
+       "ask": "Plan my day around my meetings and top priorities."
+      },
+      {
+       "label": "Draft an Email",
+       "icon": "mail",
+       "ask": "Help me draft a professional email."
+      },
+      {
+       "label": "Summarise a Document",
+       "icon": "summarize",
+       "ask": "Summarise the latest document I saved."
+      },
+      {
+       "label": "Prepare My Next Meeting",
+       "icon": "groups",
+       "ask": "Prepare me for my next meeting."
+      },
+      {
+       "label": "Weekly Review",
+       "icon": "insights",
+       "ask": "Help me review my week and plan the next one."
+      },
+      {
+       "label": "Set a Reminder",
+       "icon": "alarm",
+       "ask": "Set a reminder for me."
+      }
+     ]
+    },
+    "routines": [
+     {
+      "id": "plan",
+      "on": false,
+      "time": "09:00",
+      "nextAt": null
+     },
+     {
+      "id": "focus",
+      "on": false,
+      "time": "10:00",
+      "nextAt": null
+     },
+     {
+      "id": "wrapup",
+      "on": false,
+      "time": "17:30",
+      "nextAt": null
+     },
+     {
+      "id": "weekly",
+      "on": false,
+      "time": "16:30",
+      "nextAt": null
+     }
+    ],
+    "today": {
+     "reminders": [
+      {
+       "id": 14,
+       "text": "Call the laboratory about the pending culture report for Venkataraghavan",
+       "at": 1798142012847
+      }
+     ],
+     "promises": []
+    },
+    "momentum": {
+     "ok": true,
+     "day": "2026-12-25",
+     "priorities": [],
+     "habits": [
+      {
+       "id": 3,
+       "title": "Walk for thirty minutes before the morning clinic",
+       "emoji": "",
+       "remindAt": null,
+       "doneToday": false,
+       "streak": 0,
+       "best": 0,
+       "last7": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "focus": {
+      "todayMin": 0,
+      "weekMin": 0,
+      "totalMin": 0
+     },
+     "streak": {
+      "current": 0,
+      "best": 0,
+      "activeToday": false,
+      "graceUsedThisWeek": false
+     },
+     "week": {
+      "days": [
+       {
+        "day": "2026-12-19",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-20",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-21",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-22",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-23",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-24",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       },
+       {
+        "day": "2026-12-25",
+        "active": false,
+        "wins": 0,
+        "focusMin": 0,
+        "habits": 0,
+        "forgiven": false
+       }
+      ],
+      "wins": 0,
+      "focusMin": 0,
+      "habitsKept": 0,
+      "bestDay": null
+     },
+     "milestones": [
+      {
+       "id": "streak_3",
+       "label": "3-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_7",
+       "label": "7-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_14",
+       "label": "14-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_30",
+       "label": "30-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_50",
+       "label": "50-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "streak_100",
+       "label": "100-day streak",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_10h",
+       "label": "10 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_50h",
+       "label": "50 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "focus_100h",
+       "label": "100 hours of focus",
+       "earned": false,
+       "earnedOn": null
+      },
+      {
+       "id": "wins_50",
+       "label": "50 wins",
+       "earned": false,
+       "earnedOn": null
+      }
+     ]
+    },
+    "plan": null
+   }
+  }
+ }
+}

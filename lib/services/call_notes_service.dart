@@ -31,6 +31,7 @@ class CallNotesService extends ChangeNotifier {
   /// The account left: its consent to call analysis is not the next one's.
   /// The next [start] reads the new account's own answer.
   void forgetAccount() {
+    CallRecordingWatcher.instance.stop();
     _account++;
     _started = false;
     analysisEnabled = false;
@@ -81,7 +82,11 @@ class CallNotesService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(prefsKey, analysisEnabled);
     } catch (_) {}
-    if (analysisEnabled) CallRecordingWatcher.instance.start();
+    if (analysisEnabled) {
+      CallRecordingWatcher.instance.start();
+    } else {
+      CallRecordingWatcher.instance.stop();
+    }
     await BackgroundScan.setEnabled(analysisEnabled);
     notifyListeners();
     return true;

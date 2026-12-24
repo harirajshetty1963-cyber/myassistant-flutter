@@ -198,13 +198,17 @@ class _ServicesScreenState extends State<ServicesScreen> {
             ]),
           ),
           Reveal(
-            child: GridView.count(
-              crossAxisCount: 4,
+            child: GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.9,
+              // Room for the icon and two lines of the name at the phone's
+              // own text size, whatever the width of the screen.
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 10,
+                mainAxisExtent: 70 + 2 * 1.2 * MediaQuery.textScalerOf(context).scale(12),
+              ),
               children: [
                 for (final p in shown.where((p) => p.category == c))
                   _tile(p),

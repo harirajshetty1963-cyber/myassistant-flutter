@@ -182,13 +182,13 @@ class _TodayTab extends StatelessWidget {
                   const SizedBox(height: 20),
                 ],
                 if (f.today.isNotEmpty) ...[
-                  GroupLabel('Due Today ·${f.today.length}'),
+                  GroupLabel('Due Today · ${f.today.length}'),
                   _FollowUpGroup(f.today),
                   const SizedBox(height: 20),
                 ],
               ],
               if (t.dues.isNotEmpty) ...[
-                GroupLabel('Payments Pending ·${t.duesCount}'),
+                GroupLabel('Payments Pending · ${t.duesCount}'),
                 _DuesGroup(t.dues),
                 const SizedBox(height: 20),
               ],
@@ -257,7 +257,7 @@ List<Widget> _hearingsSection(BuildContext context, ClinicToday t) {
 List<Widget> _leadsSection(BuildContext context, ClinicToday t) {
   if (t.leadsDue.isEmpty) return const [];
   return [
-    GroupLabel('Follow Up Today ·${t.leadsDue.length}'),
+    GroupLabel('Follow Up Today · ${t.leadsDue.length}'),
     GroupedCard(dividerInset: 52, children: [
       for (final l in t.leadsDue)
         AppleRow(

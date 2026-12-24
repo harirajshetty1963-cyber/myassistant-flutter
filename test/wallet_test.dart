@@ -240,6 +240,9 @@ void main() {
   testWidgets('no sale on a Google Play build without Play billing, nor when the server cannot sell', (tester) async {
     await _pump(tester, WalletScreen(service: _service(_summary), playBuild: true));
     expect(find.textContaining('through Google Play'), findsOneWidget);
+    // Play does not allow its app to lead to prices paid outside Play.
+    expect(find.text('Pricing'), findsNothing);
+    expect(find.textContaining('Razorpay'), findsNothing);
     await _pump(tester, WalletScreen(key: UniqueKey(), service: _service(() => _summary(canBuy: false)), playBuild: false));
     expect(find.textContaining('Recharge is coming soon'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Recharge'));

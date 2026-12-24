@@ -159,11 +159,13 @@ class _CasesScreenState extends State<CasesScreen> {
                 Row(children: [
                   Icon(Icons.event_rounded, size: 14, color: soon ? Neon.warning : Neon.violet),
                   const SizedBox(width: 4),
-                  Text('Next hearing: ${followUpWhen(next)}',
-                      style: TextStyle(
-                          color: soon ? Neon.warning : Neon.violet,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600)),
+                  Flexible(
+                    child: Text('Next hearing: ${followUpWhen(next)}',
+                        style: TextStyle(
+                            color: soon ? Neon.warning : Neon.violet,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600)),
+                  ),
                 ]),
               ],
             ]),

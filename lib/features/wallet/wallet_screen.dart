@@ -304,7 +304,7 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
                 style: TextStyle(color: Neon.textLo, fontSize: 13, height: 1.4)),
           ),
         const SizedBox(height: 22),
-        GroupedCard(children: [
+        if (_priceRows(s.prices).isNotEmpty) GroupedCard(children: [
           AppleRow(
             title: 'What Things Cost',
             subtitle: _prices ? null : 'Credits for a reply, a minute of voice, a picture',
@@ -362,12 +362,18 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
               ),
           ]),
           const SizedBox(height: 6),
-          Text('Razorpay emails a receipt for every payment to the address of your account.',
+          Text(
+              widget.playBuild
+                  ? 'Google Play emails a receipt for every payment made in this app.'
+                  : 'Razorpay emails a receipt for every payment to the address of your account.',
               style: TextStyle(color: Neon.textLo, fontSize: 12, height: 1.4)),
         ],
         const SizedBox(height: 14),
         Wrap(spacing: 4, children: [
-          TextButton(onPressed: () => _openPage('/legal/pricing'), child: const Text('Pricing')),
+          // The website's price list is for payments made outside Google
+          // Play; Play does not allow its app to lead there.
+          if (!widget.playBuild)
+            TextButton(onPressed: () => _openPage('/legal/pricing'), child: const Text('Pricing')),
           TextButton(onPressed: () => _openPage('/legal/refunds'), child: const Text('Refunds and Cancellations')),
         ]),
         const SizedBox(height: 4),
