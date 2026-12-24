@@ -1,93 +1,24 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/daily_quotes.dart';
+import '../../design/neon_tokens.dart';
 import '../../services/api_service.dart';
 
-/// One picture for the day's line, made once on the server for everyone
-/// (backend src/quotecards). The words are set on the phone over it.
-class QuoteCard {
-  const QuoteCard({
-    required this.style,
-    required this.label,
-    required this.url,
-    required this.ink,
-    required this.serif,
-    required this.lightScrim,
-    required this.lower,
-  });
-
-  final String style;
-  final String label;
-
-  /// Absolute URL; the pictures are public, so Image.network needs no header.
-  final String url;
-  final Color ink;
-  final bool serif;
-
-  /// A light picture (watercolour) gets a pale wash under the words, not a
-  /// dark one.
-  final bool lightScrim;
-
-  /// The picture's subject fills the top (the divine style), so the words
-  /// sit in the lower half instead of the middle.
-  final bool lower;
-
-  static QuoteCard? fromJson(Map<String, dynamic> j) {
-    final url = j['url'] as String?;
-    if (url == null || url.isEmpty) return null;
-    return QuoteCard(
-      style: j['style'] as String? ?? '',
-      label: j['label'] as String? ?? '',
-      url: url.startsWith('http') ? url : '${ApiService.baseUrl}$url',
-      ink: _hex(j['ink'] as String?) ?? const Color(0xFFFFFFFF),
-      serif: j['font'] == 'serif',
-      lightScrim: j['scrim'] == 'light',
-      lower: j['place'] == 'lower',
-    );
-  }
-
-  static Color? _hex(String? s) {
-    if (s == null || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(s)) return null;
-    return Color(0xFF000000 | int.parse(s.substring(1), radix: 16));
-  }
-}
-
+/// One day's line from the server (backend src/quotecards).
 class QuoteDay {
-  const QuoteDay({
-    required this.date,
-    required this.text,
-    required this.generating,
-    required this.total,
-    required this.cards,
-  });
+  const QuoteDay({required this.date, required this.text});
 
   final String date;
   final String text;
-  final bool generating;
-  final int total;
-  final List<QuoteCard> cards;
 
   static QuoteDay? fromJson(Map<String, dynamic>? j) {
     final text = (j?['text'] as String?)?.trim() ?? '';
     final date = j?['date'] as String? ?? '';
-    if (j == null || text.isEmpty || date.isEmpty) return null;
-    final cards = <QuoteCard>[];
-    for (final c in (j['cards'] as List? ?? const [])) {
-      if (c is Map<String, dynamic>) {
-        final q = QuoteCard.fromJson(c);
-        if (q != null) cards.add(q);
-      }
-    }
-    return QuoteDay(
-      date: date,
-      text: text,
-      generating: j['status'] == 'generating',
-      total: (j['total'] as num?)?.toInt() ?? cards.length,
-      cards: cards,
-    );
+    if (text.isEmpty || date.isEmpty) return null;
+    return QuoteDay(date: date, text: text);
   }
 }
 
@@ -138,7 +69,7 @@ class QuoteOfDay {
       } catch (_) {}
     }
     final d = current.value;
-    if (d != null && d.date == indiaToday() && !d.generating) return;
+    if (d != null && d.date == indiaToday()) return;
     final last = _lastTry;
     if (last != null && DateTime.now().difference(last) < const Duration(minutes: 2)) return;
     await refresh();
@@ -161,5 +92,43 @@ class QuoteOfDay {
       } catch (_) {}
     }
     return d;
+  }
+}
+
+/// The day's line on Home: an accent rule down the left and the words. Only
+/// to be read; its shareable pictures were removed (owner, 2026-12-25).
+class DayLine extends StatelessWidget {
+  const DayLine({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<QuoteDay?>(
+      valueListenable: QuoteOfDay.current,
+      builder: (context, _, __) {
+        QuoteOfDay.ensureFresh();
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 3,
+                decoration: BoxDecoration(
+                  gradient: Neon.gBrand,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  QuoteOfDay.line(),
+                  style: NeonType.manrope(NeonType.rowTitle, FontWeight.w500)
+                      .copyWith(color: Neon.textHi, height: 1.4, letterSpacing: 0.1),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
