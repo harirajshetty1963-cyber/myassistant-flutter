@@ -8,7 +8,7 @@
 # ci.yml reads GOOGLE_SERVICES_JSON from the repository secrets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REPO=harirajshetty1963-cyber/myassistant-flutter
+REPO=myassistant658-max/myassistant-flutter
 ENVIRONMENT=production
 KS="$HOME/.android/debug.keystore"
 GS=android/app/google-services.json

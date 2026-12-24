@@ -5,8 +5,8 @@ description: Get this branch ready for a pull request into production (rebase, c
 Prepare the current branch for a pull request into `production`. Do every
 step; stop and report if one fails and cannot be fixed safely.
 
-1. Confirm the branch is the teammate's own branch (see the table in
-   CLAUDE.md), never `production`. Commit any finished work.
+1. Confirm this is a short-lived work branch, never `production` or
+   `development`. Commit any finished work.
 2. `git fetch origin && git rebase origin/production`. Resolve conflicts by
    keeping production's behaviour and re-applying this branch's change on
    top. If code here uses something production removed, switch to what
