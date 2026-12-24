@@ -213,9 +213,10 @@ class OpenAiLiveSession
         final item = e['item_id'];
         if (item is String && item.isNotEmpty) _audioItemId = item;
         final b64 = (e['delta'] ?? '').toString();
-        if (b64.isNotEmpty)
+        if (b64.isNotEmpty) {
           _emit(LiveInContent(
               audio: [(Uint8List.fromList(base64Decode(b64)), 24000)]));
+        }
       case 'response.output_audio_transcript.delta':
       case 'response.audio_transcript.delta':
         if (_ofCancelled(e)) break;
@@ -258,8 +259,9 @@ class OpenAiLiveSession
         // "no answer" (2026-10-02, the client's search).
         final calls = List.of(_calls);
         _calls.clear();
-        if (calls.isNotEmpty && status != 'cancelled' && status != 'failed')
+        if (calls.isNotEmpty && status != 'cancelled' && status != 'failed') {
           _emit(LiveInToolCall(calls));
+        }
         if (calledTools && status == 'completed') break;
         // The reply they talked over: its turn already ended at the
         // interruption. Told "complete" again, the engine closed the NEW
@@ -290,8 +292,9 @@ class OpenAiLiveSession
   void _finish() {
     if (_closed) return;
     _closed = true;
-    if (!_ready.isCompleted)
+    if (!_ready.isCompleted) {
       _ready.completeError(StateError('the realtime socket closed'));
+    }
     if (!_out.isClosed) _out.close();
   }
 

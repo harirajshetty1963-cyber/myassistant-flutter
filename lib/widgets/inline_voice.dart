@@ -1212,7 +1212,9 @@ class _WakePopState extends State<_WakePop>
     // Built by the very tap that woke it: play this wake too.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (DateTime.now().difference(AssistantEngine.instance.wokeAt) <
-          const Duration(milliseconds: 700)) _go();
+          const Duration(milliseconds: 700)) {
+        _go();
+      }
     });
   }
 
@@ -1255,7 +1257,9 @@ class _WakeBurstState extends State<_WakeBurst>
     // Built by the very tap that woke it: play this wake too.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (DateTime.now().difference(AssistantEngine.instance.wokeAt) <
-          const Duration(milliseconds: 700)) _go();
+          const Duration(milliseconds: 700)) {
+        _go();
+      }
     });
   }
 

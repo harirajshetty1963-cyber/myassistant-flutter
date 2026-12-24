@@ -1678,7 +1678,9 @@ class LiveVoice {
           t.answered ||
           !identical(_turn, t) ||
           _stopped ||
-          _reviving) return;
+          _reviving) {
+        return;
+      }
       if (t.speechMs < _deafSpeechMs || _lastInUs > (t.onsetUs ?? 0)) return;
       if (t.revived) {
         // A fresh session got his words and made no sound either: it was
@@ -1824,8 +1826,9 @@ class LiveVoice {
     final heard = c.heard;
     if (heard != null && heard.isNotEmpty) {
       final t = _current();
-      if (t.heard.isEmpty)
+      if (t.heard.isEmpty) {
         AppLog.add('live', 'turn ${t.index}: Live hears him');
+      }
       t.heard += heard;
       _heardBack();
       _emit(LiveHeard(t.heard,
@@ -2303,7 +2306,9 @@ class LiveVoice {
         _reconnecting ||
         _reviving ||
         _connecting != null ||
-        _stopped) return;
+        _stopped) {
+      return;
+    }
     _goingAway = false;
     _reconnecting = true;
     _droppedWhileOpening = false;
@@ -2401,8 +2406,9 @@ class LiveVoice {
     final t = _turn;
     String? words;
     if (t != null && !t.finished) {
-      if (!t.answered && !t.ranTools && _meaningful(t.heard))
+      if (!t.answered && !t.ranTools && _meaningful(t.heard)) {
         words = t.heard.trim();
+      }
       // He spoke, nothing was transcribed and now the session is gone:
       // the words are lost, so he is told rather than left in silence.
       if (words == null &&

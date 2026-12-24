@@ -1134,8 +1134,9 @@ class AssistantEngine extends ChangeNotifier {
   /// answers in, as soon as the prewarmed session is ready and before the
   /// microphone opens.
   Future<bool> _greetOnLive(int epoch) async {
-    if (epoch != _voiceEpoch || !_foreground || PhoneStateGuard.instance.inCall)
+    if (epoch != _voiceEpoch || !_foreground || PhoneStateGuard.instance.inCall) {
       return false;
+    }
     // Keep the realtime opener short and deterministic. The realtime voice
     // says this itself after the mic is live; no separately recorded clip.
     final line = _openingLine;
@@ -1221,8 +1222,9 @@ class AssistantEngine extends ChangeNotifier {
     _sayEpoch++;
     await _brainMade?.cancel();
     await _player.stop();
-    if (phase != AssistantPhase.idle)
+    if (phase != AssistantPhase.idle) {
       _setPhase(AssistantPhase.idle, silent: true);
+    }
     notifyListeners();
   }
 
@@ -1737,8 +1739,9 @@ class AssistantEngine extends ChangeNotifier {
         _maybeListen();
         return;
       }
-      if (_turnRunning || _player.playing || (_liveMade?.turnOpen ?? false))
+      if (_turnRunning || _player.playing || (_liveMade?.turnOpen ?? false)) {
         return;
+      }
       if (_sessionWaiting || _notes.isNotEmpty) return;
       if (DateTime.now().difference(_lastLifeAt) >= quietClose) {
         AppLog.add('voice', 'a minute of quiet — closing the conversation');
@@ -1892,8 +1895,9 @@ class AssistantEngine extends ChangeNotifier {
         _finishTools();
         // The realtime voice plays on the call, not our player: her words
         // are what turn the orb to speaking.
-        if (phase != AssistantPhase.speaking)
+        if (phase != AssistantPhase.speaking) {
           _setPhase(AssistantPhase.speaking, silent: true);
+        }
       case LiveSaid(
           :final text,
           :final delta,
@@ -2547,7 +2551,7 @@ class AssistantEngine extends ChangeNotifier {
             'Started on the phone; its result comes as the next message.'));
       } catch (e) {
         AppLog.add('device', 'device action failed: $e');
-        reply.answer(DeviceOutcome.failed('The phone could not do it just now. Say so kindly in one short sentence and offer to try again — do not read out any technical details.'));
+        reply.answer(const DeviceOutcome.failed('The phone could not do it just now. Say so kindly in one short sentence and offer to try again — do not read out any technical details.'));
       }
       reply.answer(const DeviceOutcome.ok());
     }, zoneValues: {_deviceReplyKey: reply});
@@ -2634,13 +2638,15 @@ class AssistantEngine extends ChangeNotifier {
     // a bad link, for many seconds — while the overlay still said
     // Listening and a second tap read as "stop" again.
     micLevel = 0;
-    if (phase != AssistantPhase.idle)
+    if (phase != AssistantPhase.idle) {
       _setPhase(AssistantPhase.idle, silent: true);
+    }
     notifyListeners();
     await _stopVoice();
     micLevel = 0;
-    if (phase != AssistantPhase.idle)
+    if (phase != AssistantPhase.idle) {
       _setPhase(AssistantPhase.idle, silent: true);
+    }
     notifyListeners();
   }
 
