@@ -390,10 +390,10 @@ class _MapsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Deepened a fifth toward the night so the white words read (AA), as
+    // Deepened a fifth toward the night so the white words read (AA) in both themes, as
     // the reminder pop-up's Done.
     final fill = [
-      for (final c in [Neon.violet, Neon.pink]) Color.lerp(c, Neon.bg, 0.22)!,
+      for (final c in [Neon.violet, Neon.pink]) Color.lerp(c, Colors.black, 0.22)!,
     ];
     return Tappable(
       onTap: onTap,
@@ -410,12 +410,12 @@ class _MapsButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.map_rounded, color: Neon.textHi, size: 22),
+              const Icon(Icons.map_rounded, color: Colors.white, size: 22),
               const SizedBox(width: 8),
               Text('Open in Maps',
                   style: NeonType.manrope(NeonType.rowTitle, FontWeight.w800).copyWith(
-                    color: Neon.textHi,
-                    shadows: [Shadow(color: Neon.bg.withValues(alpha: 0.45), blurRadius: 6)],
+                    color: Colors.white,
+                    shadows: [Shadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 6)],
                   )),
             ],
           ),

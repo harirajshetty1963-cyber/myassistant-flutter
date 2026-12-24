@@ -446,10 +446,10 @@ class _DoneButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Deepened a fifth toward the night so the white words read (AA).
+    // Deepened a fifth toward the night so the white words read (AA) in both themes.
     final fill = [
       for (final c in done ? NeonTone.success.rim : [Neon.violet, Neon.pink])
-        Color.lerp(c, Neon.bg, 0.22)!,
+        Color.lerp(c, Colors.black, 0.22)!,
     ];
     return Tappable(
       onTap: onTap,
@@ -471,16 +471,16 @@ class _DoneButton extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Neon.bg.withValues(alpha: 0.35),
-                border: Border.all(color: Neon.textHi.withValues(alpha: 0.7), width: 1.5),
+                color: Colors.black.withValues(alpha: 0.35),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.7), width: 1.5),
               ),
-              child: Icon(Icons.check_rounded, color: Neon.textHi, size: 22),
+              child: const Icon(Icons.check_rounded, color: Colors.white, size: 22),
             ),
             const SizedBox(width: 10),
             Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(done ? 'Completed' : 'Mark as Completed',
                 style: NeonType.manrope(NeonType.body + 2, FontWeight.w800).copyWith(
-                  color: Neon.textHi,
-                  shadows: [Shadow(color: Neon.bg.withValues(alpha: 0.45), blurRadius: 6)],
+                  color: Colors.white,
+                  shadows: [Shadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 6)],
                 )))),
           ],
         ),
