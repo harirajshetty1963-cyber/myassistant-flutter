@@ -177,7 +177,7 @@ class _RewardDialogState extends State<RewardDialog> with SingleTickerProviderSt
             border: Border.all(color: Neon.line),
             boxShadow: Neon.halo(Neon.violet, strength: 0.6),
           ),
-          child: AnimatedBuilder(
+          child: SingleChildScrollView(child: AnimatedBuilder(
             animation: _c,
             builder: (context, _) {
               final t = _c.value;
@@ -253,7 +253,7 @@ class _RewardDialogState extends State<RewardDialog> with SingleTickerProviderSt
                 ),
               ]);
             },
-          ),
+          )),
         ),
       ),
     );

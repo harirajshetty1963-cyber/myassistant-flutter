@@ -132,6 +132,7 @@ class AddressSheet {
         isScrollControlled: true,
         useRootNavigator: true,
         backgroundColor: Colors.transparent,
+        showDragHandle: false, // it draws its own, inside its card
         builder: (sheet) {
           _sheet = sheet;
           return ValueListenableBuilder<AddressCard?>(

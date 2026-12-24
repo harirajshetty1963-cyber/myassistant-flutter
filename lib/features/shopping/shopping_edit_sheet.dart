@@ -147,7 +147,10 @@ class _ShoppingEditSheetState extends State<ShoppingEditSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final text = TextStyle(color: Neon.textHi, fontSize: NeonType.body);
+    // On the app's own lettering: the category menu does not add it.
+    final text = DefaultTextStyle.of(context)
+        .style
+        .merge(TextStyle(color: Neon.textHi, fontSize: NeonType.body));
     final hasLink = (cleanShoppingLink(_link.text) ?? '').isNotEmpty;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),

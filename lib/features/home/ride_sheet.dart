@@ -73,20 +73,10 @@ class _RideSheetState extends State<RideSheet> {
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
-          child: Column(
+          child: SingleChildScrollView(child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 38,
-                  height: 4,
-                  decoration: BoxDecoration(
-                      color: Neon.textLo.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(4)),
-                ),
-              ),
-              const SizedBox(height: 16),
               Row(children: [
                 Container(
                   width: 44,
@@ -145,7 +135,7 @@ class _RideSheetState extends State<RideSheet> {
                 child: Text('Just Open ${widget.label}', style: TextStyle(color: Neon.textLo)),
               ),
             ],
-          ),
+          )),
         ),
       ),
     );

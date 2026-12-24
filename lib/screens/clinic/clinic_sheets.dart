@@ -28,23 +28,14 @@ Future<T?> _sheet<T>(BuildContext context, Widget child) {
     backgroundColor: Neon.surface,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+    // The sheet's own context: the page behind does not hear of the keyboard,
+    // which then covered the fields (2026-12-25).
+    builder: (sheet) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheet).bottom),
       child: child,
     ),
   );
 }
-
-Widget _handle() => Center(
-      child: Container(
-        width: 38,
-        height: 4,
-        margin: const EdgeInsets.only(bottom: 14),
-        decoration: BoxDecoration(
-            color: Neon.line, borderRadius: BorderRadius.circular(2)),
-      ),
-    );
 
 Widget _title(String t) => Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -135,7 +126,6 @@ class _PatientPickerState extends State<_PatientPicker> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _handle(),
             _title('Select ${ProWords.current.person}'),
             TextField(
               autofocus: true,
@@ -327,7 +317,6 @@ class _FollowUpSheetState extends State<_FollowUpSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _handle(),
           _title('Schedule Follow-up'),
           GroupedCard(children: [
             AppleRow(
@@ -479,7 +468,6 @@ class _PaymentSheetState extends State<_PaymentSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _handle(),
           _title(_owes ? 'Add Pending Dues' : 'Record Payment'),
           GroupedCard(children: [
             AppleRow(
@@ -636,7 +624,6 @@ class _BookSheetState extends State<_BookSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _handle(),
           _title(ProWords.current.book),
           GroupedCard(children: [
             AppleRow(
@@ -795,11 +782,10 @@ class _LateSheetState extends State<_LateSheet> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
-      child: Column(
+      child: SingleChildScrollView(child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _handle(),
           _title('Running Late'),
           Text(
             widget.patientsLeft == 0
@@ -820,7 +806,7 @@ class _LateSheetState extends State<_LateSheet> {
             onPressed: widget.patientsLeft == 0 || _busy ? null : _go,
           ),
         ],
-      ),
+      )),
     );
   }
 }

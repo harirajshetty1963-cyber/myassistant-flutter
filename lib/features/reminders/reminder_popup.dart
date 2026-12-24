@@ -81,6 +81,7 @@ class ReminderPopup {
         isScrollControlled: true,
         useRootNavigator: true,
         backgroundColor: Colors.transparent,
+        showDragHandle: false, // it draws its own, inside its card
         builder: (_) => ReminderPopupSheet(
           focus: focus,
           all: all ?? ReminderNotifications.instance.synced.value,
@@ -178,7 +179,7 @@ class _ReminderPopupSheetState extends State<ReminderPopupSheet> {
         boxShadow: Neon.halo(Neon.violet, strength: 0.6),
       ),
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      child: Column(
+      child: SingleChildScrollView(child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -201,7 +202,7 @@ class _ReminderPopupSheetState extends State<ReminderPopupSheet> {
           const SizedBox(height: 18),
           _week(),
         ],
-      ),
+      )),
     );
   }
 
@@ -472,11 +473,11 @@ class _DoneButton extends StatelessWidget {
               child: Icon(Icons.check_rounded, color: Neon.textHi, size: 22),
             ),
             const SizedBox(width: 10),
-            Text(done ? 'Completed' : 'Mark as Completed',
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(done ? 'Completed' : 'Mark as Completed',
                 style: NeonType.manrope(NeonType.body + 2, FontWeight.w800).copyWith(
                   color: Neon.textHi,
                   shadows: [Shadow(color: Neon.bg.withValues(alpha: 0.45), blurRadius: 6)],
-                )),
+                )))),
           ],
         ),
       ),

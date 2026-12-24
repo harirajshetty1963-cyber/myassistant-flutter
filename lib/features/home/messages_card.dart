@@ -257,16 +257,6 @@ class MessageDetailSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 38,
-                  height: 4,
-                  decoration: BoxDecoration(
-                      color: Neon.textLo.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(4)),
-                ),
-              ),
-              const SizedBox(height: 14),
               Row(children: [
                 _avatar(g.from, tint, size: 42),
                 const SizedBox(width: 12),
@@ -305,8 +295,9 @@ class MessageDetailSheet extends StatelessWidget {
                             .withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: (m.urgent ? Neon.error : Neon.hairline)
-                                .withValues(alpha: m.urgent ? 0.5 : 1)),
+                            color: m.urgent
+                                ? Neon.error.withValues(alpha: 0.5)
+                                : Neon.line),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

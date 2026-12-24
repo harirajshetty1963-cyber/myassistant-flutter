@@ -404,14 +404,6 @@ class _ProAssistantScreenState extends State<ProAssistantScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Container(
-              width: 38,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                  color: Neon.textDim.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(2)),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text('Your Photo on This Page',

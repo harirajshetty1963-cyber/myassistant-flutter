@@ -208,7 +208,7 @@ class _CardResultSheetState extends State<CardResultSheet> {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -284,7 +284,7 @@ class _CardResultSheetState extends State<CardResultSheet> {
                 ]),
               ),
           ],
-        ),
+        )),
       ),
     );
   }

@@ -116,13 +116,13 @@ class TaskRow extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AnimatedDefaultTextStyle(
                   duration: dur,
-                  style: TextStyle(
+                  style: DefaultTextStyle.of(context).style.merge(TextStyle(
                     color: item.done ? Neon.textLo : Neon.textHi,
                     fontSize: 14,
                     height: 1.3,
                     decoration: item.done ? TextDecoration.lineThrough : TextDecoration.none,
                     decorationColor: Neon.textLo,
-                  ),
+                  )),
                   child: Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(item.text),

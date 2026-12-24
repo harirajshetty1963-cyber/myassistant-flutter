@@ -159,7 +159,10 @@ final screens = <String, Widget Function()>{
 
 /// Opens every screen for [persona]; empty means without a server. One
 /// file for each, so they run side by side.
-void sweepScreens(String persona) {
+///
+/// [sheets] are opened instead, each as a bottom sheet over a page, then once
+/// more with the keyboard up.
+void sweepScreens(String persona, {Map<String, Widget Function()>? sheets}) {
   TestWidgetsFlutterBinding.ensureInitialized();
   final server = ScreensServer('test/fixtures/screens.json');
   // The app's own letters: a test's stand-in font is far wider than any text.
@@ -189,8 +192,16 @@ void sweepScreens(String persona) {
   });
 
   group(persona.isEmpty ? 'without a server' : persona, () {
-    for (final e in screens.entries) {
-      testWidgets(e.key, (t) async {
+    final all = sheets == null
+        ? [for (final e in screens.entries) (e.key, e.value, 0.0)]
+        : [
+            for (final e in sheets.entries) ...[
+              (e.key, e.value, 0.0),
+              ('${e.key} with the keyboard', e.value, 260.0),
+            ],
+          ];
+    for (final (name, build, keyboard) in all) {
+      testWidgets(name, (t) async {
         server.persona = persona;
         Persona.notifier.value = persona;
         t.view.physicalSize = const Size(640, 1280);
@@ -204,12 +215,18 @@ void sweepScreens(String persona) {
           said.add(d.toString().split('\n').take(14).join('\n'));
         };
         await t.pumpWidget(MaterialApp(
-          builder: (c, child) =>
-              MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.4)), child: child!),
-          home: Material(child: e.value()), // as the shell hosts its tabs
+          builder: (c, child) => MediaQuery(
+              data: MediaQuery.of(c).copyWith(
+                  textScaler: const TextScaler.linear(1.4), viewInsets: EdgeInsets.only(bottom: keyboard)),
+              child: child!),
+          home: Material(child: sheets == null ? build() : const SizedBox()), // as the shell hosts its tabs
         ));
+        if (sheets != null) {
+          unawaited(showModalBottomSheet<void>(
+              context: t.element(find.byType(SizedBox).first), isScrollControlled: true, builder: (_) => build()));
+        }
         unawaited(BriefService.instance.reset().then((_) => BriefService.instance.refresh(force: true)));
-      for (var i = 0; i < 6; i++) {
+        for (var i = 0; i < 6; i++) {
           await t.pump(const Duration(milliseconds: 400));
         }
         for (var i = 0; i < 8; i++) {
