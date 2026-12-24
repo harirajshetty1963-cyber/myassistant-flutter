@@ -284,12 +284,15 @@ class ReminderNotifications {
   /// answer, and whenever the Today screen edits a reminder.
   Future<List<Reminder>> sync() async {
     List<Reminder> reminders = const [];
+    final visit = _visit;
     await _uploadOffline();
     try {
       reminders = await ApiService.fetchReminders();
     } catch (_) {
       return reminders;
     }
+    // Signed out while this was on its way: these are the last person's.
+    if (visit != _visit) return const [];
     synced.value = reminders;
     if (!_ready) await init();
     if (!_ready) return reminders;
@@ -299,7 +302,7 @@ class ReminderNotifications {
       // rest below and is put back — unless the owner swiped it away.
       final shopTrip = await ShopHandoffRunner.instance.hasTrip();
       final shopShown = shopTrip && await shoppingShown();
-      await _plugin.cancelAll();
+      await _clearForSync(reminders);
       // Android 14+ never auto-grants exact alarms; scheduling in exact
       // mode without the grant THROWS. Detect once and fall back to
       // inexact (fires within a minute or so — late beats never).
@@ -315,6 +318,7 @@ class ReminderNotifications {
       final now = DateTime.now();
       var scheduled = 0, failedCount = 0;
       for (final r in reminders) {
+        if (visit != _visit) break;
         if (r.done || r.dueAt == null || r.dueAt!.isBefore(now)) continue;
         // PER-REMINDER isolation: one bad row must not abort the loop —
         // the old whole-loop try ran after cancelAll(), so a single throw
@@ -341,17 +345,65 @@ class ReminderNotifications {
       }
       AppLog.add('remind',
           'scheduled $scheduled reminder alarm(s)${failedCount > 0 ? ", $failedCount failed" : ""} (${mode == AndroidScheduleMode.exactAllowWhileIdle ? "exact" : "inexact"})');
+      if (visit != _visit) {
+        await _plugin.cancelAll();
+        return const [];
+      }
       // Reminders made offline and not yet on the server ring too.
       for (final o in await offlineReminders()) {
         await _scheduleOffline(o.$1, o.$2, mode);
       }
-      // cancelAll() above also took a running focus countdown: put it back.
+      // The clearing above also took a running focus countdown: put it back.
       await FocusService.instance.rearm();
       if (shopTrip) await ShopHandoffRunner.instance.rearm(stillShown: shopShown);
     } catch (e) {
       AppLog.add('remind', 'sync failed: $e');
     }
     return reminders;
+  }
+
+  /// One count for each time an account leaves this phone: an answer that
+  /// was asked for before then is not used after it.
+  int _visit = 0;
+
+  /// Clears what [sync] is about to set again. What still needs the owner
+  /// stays in the shade: this used to clear all of it, so a reminder that
+  /// rang, or an urgent alert, was gone as soon as the app opened for
+  /// something else (2026-12-25).
+  Future<void> _clearForSync(List<Reminder> reminders) async {
+    await _plugin.cancelAllPendingNotifications();
+    final List<ActiveNotification> shown;
+    try {
+      shown = await _plugin.getActiveNotifications();
+    } catch (_) {
+      return; // the phone cannot say what is there: leave it
+    }
+    final open = {for (final r in reminders) if (!r.done) r.id};
+    for (final n in shown) {
+      if (n.id != null && !staysShown(n.channelId, n.id!, open)) await _plugin.cancel(n.id!, tag: n.tag);
+    }
+  }
+
+  /// Whether a notification stays through a [sync]; [open] are the ids of
+  /// the reminders not yet done.
+  @visibleForTesting
+  static bool staysShown(String? channel, int id, Set<int> open) => switch (channel) {
+        urgentChannel || urgentLoudChannel => true,
+        'hari_reminders_soft' || 'hari_reminders_alarm' => id >= _offlineIds || open.contains(id),
+        _ => false,
+      };
+
+  /// The owner has opened or read an urgent message: its banners go.
+  Future<void> clearUrgent() async {
+    try {
+      for (final n in await _plugin.getActiveNotifications()) {
+        if (n.id != null && (n.channelId == urgentChannel || n.channelId == urgentLoudChannel)) {
+          await _plugin.cancel(n.id!, tag: n.tag);
+        }
+      }
+    } catch (e) {
+      AppLog.add('remind', 'urgent banners not cleared: $e');
+    }
   }
 
   // ---------------------------------------------------- offline reminders
@@ -368,6 +420,7 @@ class ReminderNotifications {
   /// The account left this phone: nothing of theirs rings here any more.
   /// What they set offline waits for them to sign in again.
   Future<void> forgetAccount() async {
+    _visit++;
     synced.value = const [];
     try {
       if (!_ready) await init();
@@ -447,10 +500,12 @@ class ReminderNotifications {
     }
   }
 
+  static const _offlineIds = 1500000000;
+
   /// A notification id of its own, far above the server's reminder ids.
   @visibleForTesting
   static int offlineIdFor(String text, DateTime at) =>
-      1500000000 + (Object.hash(text, at.millisecondsSinceEpoch) & 0x1FFFFFFF) % 600000000;
+      _offlineIds + (Object.hash(text, at.millisecondsSinceEpoch) & 0x1FFFFFFF) % 600000000;
 
   /// Sends the phone's reminders to the server; each one that is saved there
   /// leaves the phone's list (the server's copy rings from then on).

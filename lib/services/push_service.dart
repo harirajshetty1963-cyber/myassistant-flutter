@@ -306,6 +306,8 @@ class PushService {
   /// A tapped urgent alert: it is seen (the pings stop, the sender is
   /// told), and the assistant reads it out.
   Future<void> openUrgent(int? alertId) async {
+    // Every way in comes here: its banners have done their work.
+    unawaited(ReminderNotifications.instance.clearUrgent());
     unawaited(ConnectService.ackUrgent(alertId));
     BriefService.instance.refresh(force: true);
     await _deliver(avatar: false);

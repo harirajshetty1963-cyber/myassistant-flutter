@@ -33,6 +33,7 @@ class BriefService extends ChangeNotifier {
       m.id != null ? 'id${m.id}' : '${m.from}|${m.text}';
 
   void markMessagesRead(Iterable<BriefMessage> ms) {
+    if (ms.any((m) => m.urgent)) unawaited(ReminderNotifications.instance.clearUrgent());
     _readMsgs.addAll(ms.map(msgKey));
     _dropRead(brief);
     notifyListeners();
@@ -75,6 +76,9 @@ class BriefService extends ChangeNotifier {
   /// back for a moment otherwise); one that set off after is the truth.
   final _gone = <String, DateTime>{};
 
+  /// One count for each [reset]: an answer asked for before it is dropped.
+  int _visit = 0;
+
   static const _cacheKey = 'brief_cache_v1';
   static const _cacheAtKey = 'brief_cache_at_v1';
 
@@ -115,6 +119,7 @@ class BriefService extends ChangeNotifier {
         DateTime.now().difference(_fetchedAt!) < const Duration(minutes: 2);
     if (fresh && !force) return;
     _fetching = true;
+    final visit = _visit;
     final started = DateTime.now();
     if (failed) {
       failed = false; // show the spinner while this attempt runs
@@ -122,6 +127,9 @@ class BriefService extends ChangeNotifier {
     }
     try {
       final j = await ApiService.getJson('/brief');
+      // Signed out while this was on its way: it is the last person's day,
+      // not to be shown or saved for the next one (2026-12-25).
+      if (visit != _visit) return;
       if (j == null && !loaded) {
         failed = true;
         notifyListeners();
@@ -154,6 +162,7 @@ class BriefService extends ChangeNotifier {
         unawaited(ReminderNotifications.instance.sync());
         try {
           final prefs = await SharedPreferences.getInstance();
+          if (visit != _visit) return;
           await prefs.setString(_cacheKey, jsonEncode(j));
           await prefs.setInt(_cacheAtKey, _fetchedAt!.millisecondsSinceEpoch);
         } catch (e) {
@@ -161,6 +170,7 @@ class BriefService extends ChangeNotifier {
         }
       }
     } catch (e) {
+      if (visit != _visit) return;
       AppLog.add('brief', 'refresh failed: $e');
       // Keep showing the previous brief — a blip must not blank the home.
       if (!loaded) {
@@ -171,10 +181,12 @@ class BriefService extends ChangeNotifier {
         notifyListeners();
       }
     } finally {
-      _fetching = false;
-      if (_again) {
-        _again = false;
-        unawaited(refresh(force: true));
+      if (visit == _visit) {
+        _fetching = false;
+        if (_again) {
+          _again = false;
+          unawaited(refresh(force: true));
+        }
       }
     }
   }
@@ -184,6 +196,9 @@ class BriefService extends ChangeNotifier {
   /// timer (which kept polling /brief with no one signed in). The next
   /// sign-in's HomeShell calls [start] again.
   Future<void> reset() async {
+    _visit++;
+    _fetching = false;
+    _again = false;
     _auto?.cancel();
     _auto = null;
     brief = const TodayBrief();
