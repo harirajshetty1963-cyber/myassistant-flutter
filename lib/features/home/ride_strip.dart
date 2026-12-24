@@ -61,6 +61,12 @@ class RideService {
     }
   }
 
+  /// The account left: its driver and OTP leave the screen with it.
+  void reset() {
+    _poll?.cancel();
+    ride.value = null;
+  }
+
   Future<bool> cancel() async {
     final r = ride.value;
     if (r == null) return false;

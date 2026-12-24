@@ -169,6 +169,15 @@ class DraftPad extends ChangeNotifier {
   /// Stops a write in progress, keeping what has arrived.
   void stop() => _cancel();
 
+  /// The account left: what it was writing is not shown to the next one.
+  void reset() {
+    _cancel();
+    title = 'Draft';
+    previous = null;
+    text.clear();
+    notifyListeners();
+  }
+
   /// Saves the text into My documents.
   Future<bool> save() async {
     final body = text.text.trim();

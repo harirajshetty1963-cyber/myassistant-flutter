@@ -67,6 +67,12 @@ class OrderService {
     if (orders.value.isNotEmpty) _poll = Timer(const Duration(seconds: 30), refresh);
   }
 
+  /// The account left: its orders leave the screen with it.
+  void reset() {
+    _poll?.cancel();
+    orders.value = const [];
+  }
+
   Future<String?> cancel(ActiveOrder o) async {
     final r = await ApiService.postJson('/orders/${o.id}/cancel', const {});
     await refresh();

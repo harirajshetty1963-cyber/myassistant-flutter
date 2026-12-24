@@ -2,18 +2,24 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/calendar/calendar_service.dart';
 import '../features/cashback/cashback_service.dart';
+import '../features/draft/draft_pad.dart';
+import '../features/home/order_strip.dart';
+import '../features/home/ride_strip.dart';
 import '../features/jyotish/today_horoscope.dart';
 import '../features/wallet/wallet_service.dart';
 import '../features/pricecompare/price_service.dart';
+import '../models/brief.dart';
 import 'assistant_identity.dart';
 import 'avatar_message_service.dart';
 import 'call_notes_service.dart';
 import 'contacts_consent.dart';
 import 'contacts_sync_service.dart';
+import 'home_widgets.dart';
 import 'notification_service.dart';
 import 'phone_verify_service.dart';
 import 'privacy_prefs_service.dart';
 import 'push_service.dart';
+import 'shortcut_runner.dart';
 import 'turn_audio_uploader.dart';
 
 /// WHAT SIGNING OUT LEAVES BEHIND (launch readiness, 2026-11-25).
@@ -53,6 +59,7 @@ class SignOutCleanup {
     PrivacyPrefsService.prefsKey,
     CallNotesService.prefsKey,
     'jyotish.today.v1', // TodayHoroscope: from their birth details
+    ShortcutRunner.tailKey, // the rest of a shortcut that was under way
     'call_notes_intro_v1', // home_shell: the call notes introduction
   ];
 
@@ -69,6 +76,11 @@ class SignOutCleanup {
     CallNotesService.instance.forgetAccount();
     PushService.instance.forgetAccount();
     TodayHoroscopeService.instance.reset();
+    RideService.instance.reset();
+    OrderService.instance.reset();
+    DraftPad.instance.reset();
+    // The home screen widget still showed the last person's next appointment.
+    HomeWidgetsService.instance.syncDay(const TodayBrief()).ignore();
   }
 
   static Future<void> run() async {

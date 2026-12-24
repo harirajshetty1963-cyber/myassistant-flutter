@@ -10,12 +10,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:myassistant/features/assistant/state/assistant_engine.dart';
+import 'package:myassistant/features/draft/draft_pad.dart';
+import 'package:myassistant/features/home/order_strip.dart';
+import 'package:myassistant/features/home/ride_strip.dart';
+import 'package:myassistant/models/brief.dart';
 import 'package:myassistant/services/api_service.dart';
 import 'package:myassistant/services/auth_service.dart';
 import 'package:myassistant/services/brief_service.dart';
 import 'package:myassistant/services/call_notes_service.dart';
 import 'package:myassistant/services/call_recording_watcher.dart';
+import 'package:myassistant/services/home_widgets.dart';
 import 'package:myassistant/services/notification_service.dart';
+import 'package:myassistant/services/shortcut_runner.dart';
 import 'package:myassistant/services/sign_out_cleanup.dart';
 import 'package:myassistant/shell/home_shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -126,6 +132,36 @@ void main() {
     expect(prefs.getBool(CallNotesService.prefsKey), isTrue);
     await auth.signOut();
     expect(prefs.getBool(CallNotesService.prefsKey), isNull);
+  });
+
+  check('a ride, an order, a draft, the day widget and a running shortcut leave with their owner', () async {
+    final widget = <Object?>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('hari/widgets'), (c) async {
+      if (c.method == 'saveDay') widget.add((c.arguments as Map)['next']);
+      return null;
+    });
+    signIn(1);
+    answers['/rides/active'] = () async => {'ride': {'id': 3, 'otp': '4821', 'status': 'accepted'}};
+    answers['/orders/active'] = () async => {'orders': [{'id': 8, 'status': 'placed'}]};
+    await RideService.instance.refresh();
+    await OrderService.instance.refresh();
+    DraftPad.instance.text.text = 'Notice to the tenant';
+    await HomeWidgetsService.instance.syncDay(TodayBrief.fromJson({
+      'agenda': [{'kind': 'reminder', 'title': 'Clinic review'}],
+    }));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(ShortcutRunner.tailKey, '{}');
+    expect(RideService.instance.ride.value?.otp, '4821');
+    expect(OrderService.instance.orders.value, hasLength(1));
+    expect(widget, [contains('Clinic review')]);
+
+    await auth.signOut();
+    expect(RideService.instance.ride.value, isNull);
+    expect(OrderService.instance.orders.value, isEmpty);
+    expect(DraftPad.instance.text.text, isEmpty);
+    expect(widget.last, '');
+    expect(prefs.getString(ShortcutRunner.tailKey), isNull);
   });
 
   testWidgets('signing back in to the same account starts Home again', (t) async {
