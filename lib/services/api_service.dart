@@ -117,6 +117,7 @@ class ApiService {
       {String method = 'POST',
       Object? body,
       Duration timeout = const Duration(seconds: 20)}) async {
+    final visit = _visit;
     try {
       final uri = Uri.parse('$baseUrl$path');
       final headers = {..._authHeaders, 'Content-Type': 'application/json'};
@@ -140,6 +141,7 @@ class ApiService {
               .post(uri, headers: headers, body: payload)
               .timeout(timeout);
       }
+      if (_leftSince(visit, path)) return null;
       if (r.statusCode >= 300) {
         _flagAuthFailure(r.statusCode);
         AppLog.add('api', '$method $path -> ${r.statusCode}');
@@ -190,6 +192,7 @@ class ApiService {
   /// they fail as "unreachable" while the server is still working.
   static Future<Map<String, dynamic>?> getJson(String path,
       {Duration timeout = const Duration(seconds: 6)}) async {
+    final visit = _visit;
     try {
       http.Response r;
       try {
@@ -208,6 +211,7 @@ class ApiService {
             .get(Uri.parse('$baseUrl$path'), headers: _authHeaders)
             .timeout(timeout);
       }
+      if (_leftSince(visit, path)) return null;
       if (r.statusCode != 200) {
         _flagAuthFailure(r.statusCode);
         AppLog.add('api', '$path -> ${r.statusCode}');
@@ -230,11 +234,13 @@ class ApiService {
 
   static Future<Map<String, dynamic>?> postJson(String path, Object body,
       {Duration timeout = const Duration(seconds: 12)}) async {
+    final visit = _visit;
     try {
       final r = await _client
           .post(Uri.parse('$baseUrl$path'),
               headers: _authHeaders, body: jsonEncode(body))
           .timeout(timeout);
+      if (_leftSince(visit, path)) return null;
       if (r.statusCode < 200 || r.statusCode >= 300) {
         _flagAuthFailure(r.statusCode);
         AppLog.add('api', '$path -> ${r.statusCode}');
@@ -292,12 +298,14 @@ class ApiService {
   /// Uses the same authentication and failure logging as the JSON helpers.
   static Future<Uint8List?> getBytes(String path,
       {Duration timeout = const Duration(seconds: 40)}) async {
+    final visit = _visit;
     try {
       final headers = Map<String, String>.of(_authHeaders)
         ..remove('Content-Type');
       final r = await _client
           .get(Uri.parse('$baseUrl$path'), headers: headers)
           .timeout(timeout);
+      if (_leftSince(visit, path)) return null;
       if (r.statusCode < 200 || r.statusCode >= 300) {
         _flagAuthFailure(r.statusCode);
         AppLog.add('api', 'GET $path -> ${r.statusCode}');
@@ -317,10 +325,12 @@ class ApiService {
   /// network.
   static Future<Map<String, dynamic>?> deleteJson(String path,
       {Duration timeout = const Duration(seconds: 12)}) async {
+    final visit = _visit;
     try {
       final r = await _client
           .delete(Uri.parse('$baseUrl$path'), headers: _authHeaders)
           .timeout(timeout);
+      if (_leftSince(visit, path)) return null;
       if (r.statusCode < 200 || r.statusCode >= 300) {
         _flagAuthFailure(r.statusCode);
         AppLog.add('api', '$path -> ${r.statusCode}');
@@ -338,7 +348,24 @@ class ApiService {
 
   /// Session JWT issued by the backend after any sign-in (email/Google/Apple).
   /// Managed by AuthService — set on sign-in, cleared on sign-out.
-  static String? sessionToken;
+  static String? get sessionToken => _sessionToken;
+  static String? _sessionToken;
+  static set sessionToken(String? v) {
+    if (v == null && _sessionToken != null) _visit++;
+    _sessionToken = v;
+  }
+
+  /// One count for each session that ended here. An answer asked for in one
+  /// session and arriving in the next is no answer: it was the last
+  /// person's wallet, name or messages (2026-12-25). A renewed token is
+  /// still the same session.
+  static int _visit = 0;
+
+  static bool _leftSince(int visit, String path) {
+    if (visit == _visit) return false;
+    AppLog.add('api', '$path -> dropped, signed out meanwhile');
+    return true;
+  }
 
   /// Last known GPS fix — set from LocationService;
   /// lets the backend answer "what's the weather" without a city name.

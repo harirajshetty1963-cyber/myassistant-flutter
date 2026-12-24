@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:myassistant/models/brief.dart';
+import 'package:myassistant/features/wallet/wallet_service.dart';
+import 'package:myassistant/services/api_service.dart';
 import 'package:myassistant/services/brief_service.dart';
 import 'package:myassistant/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -113,5 +115,31 @@ void main() {
     final saved = (await SharedPreferences.getInstance()).getString('brief_cache_v1');
     expect(saved, contains('theirs'));
     expect(saved, isNot(contains('the last person promised')));
+  });
+
+  check("an answer to a session that has ended is no answer, whichever service asked", () async {
+    ApiService.sessionToken = 'T1';
+    final reply = Completer<Object>();
+    answers['/wallet'] = () => reply.future;
+    final load = WalletService.instance.load();
+    final post = ApiService.postJson('/wallet', {});
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    ApiService.sessionToken = null; // signed out
+    WalletService.instance.reset();
+    ApiService.sessionToken = 'T2'; // someone else signs in
+    reply.complete({'enabled': true, 'total': 900});
+    expect(await load, isNull);
+    expect(await post, isNull);
+    expect(WalletService.instance.summary.value, isNull);
+  });
+
+  check('a renewed token is still the same session', () async {
+    ApiService.sessionToken = 'T1';
+    final reply = Completer<Object>();
+    answers['/wallet'] = () => reply.future;
+    final load = ApiService.getJson('/wallet');
+    ApiService.sessionToken = 'T1-new';
+    reply.complete({'enabled': true});
+    expect(await load, {'enabled': true});
   });
 }
