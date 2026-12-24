@@ -35,7 +35,7 @@ class ScreensServer extends HttpOverrides {
   (int, String) answer(String method, Uri u) {
     final mine = _answers[persona];
     if (mine == null || method != 'GET') return (400, '{"error":"not in a test"}');
-    final path = u.path.replaceFirst(RegExp(r'^/api(?=/)'), '');
+    final path = Uri.decodeComponent(u.path);
     final hit = mine[path] ?? mine[path.replaceFirst(RegExp(r'/\d+$'), '/1')];
     if (hit == null) {
       missing.add(path);

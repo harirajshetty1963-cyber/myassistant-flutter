@@ -116,6 +116,7 @@ class HomeDashboard extends StatelessWidget {
                 ),
                 // The agents' hexagon was removed (owner, 2026-11-04).
                 // Credits, always in sight (owner, 2026-12-21).
+                const SizedBox(width: 10),
                 const CreditsChip(),
                 _SearchRing(
                   onTap: () => Navigator.of(context).push(

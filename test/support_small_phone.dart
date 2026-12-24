@@ -2,6 +2,7 @@
 // text at 1.4 times. Each screen opens four times: without a server, then as
 // a doctor, an advocate and a business owner with a full day of data. Nothing
 // may overflow or fail, from the top of the screen to the bottom.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -60,6 +61,7 @@ import 'package:myassistant/screens/news_screen.dart';
 import 'package:myassistant/screens/notification_settings_screen.dart';
 import 'package:myassistant/screens/phone/call_notes_screen.dart';
 import 'package:myassistant/features/assistant/state/assistant_engine.dart';
+import 'package:myassistant/services/brief_service.dart';
 import 'package:myassistant/services/call_recording_watcher.dart';
 import 'package:myassistant/shell/home_shell.dart';
 import 'package:myassistant/services/persona.dart';
@@ -206,7 +208,8 @@ void sweepScreens(String persona) {
               MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.4)), child: child!),
           home: Material(child: e.value()), // as the shell hosts its tabs
         ));
-        for (var i = 0; i < 6; i++) {
+        unawaited(BriefService.instance.reset().then((_) => BriefService.instance.refresh(force: true)));
+      for (var i = 0; i < 6; i++) {
           await t.pump(const Duration(milliseconds: 400));
         }
         for (var i = 0; i < 8; i++) {

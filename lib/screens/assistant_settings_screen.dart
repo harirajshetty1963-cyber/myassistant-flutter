@@ -544,7 +544,9 @@ class _AssistantAndPlan extends StatelessWidget {
               leading: IconTile(Icons.workspace_premium_outlined,
                   AppleColors.purple),
               title: live ? '${s.planName} Plan' : 'Wallet and Plans',
-              trailing: Row(
+              trailing: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.42),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (live)
@@ -565,7 +567,7 @@ class _AssistantAndPlan extends StatelessWidget {
                   Icon(Icons.chevron_right_rounded,
                       color: Neon.textDim, size: 18),
                 ],
-              ),
+              ))),
               onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const WalletEntry())),
             );

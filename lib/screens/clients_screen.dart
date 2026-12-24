@@ -27,6 +27,7 @@ import 'clinic/prescription_screen.dart';
 import 'pro/cases_screen.dart';
 import 'pro/invoices_screen.dart';
 import 'pro/legal_draft_screen.dart';
+import 'package:myassistant/models/clinic.dart' show rupees;
 
 /// PROFESSIONAL MODE — the case-file workspace.
 ///
@@ -860,13 +861,10 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
   }
 
   String _balanceLine() {
-    if (_balance > 0) return 'Outstanding ₹${_fmtAmt(_balance)}';
-    if (_balance < 0) return 'In credit ₹${_fmtAmt(-_balance)}';
+    if (_balance > 0) return 'Outstanding ${rupees(_balance)}';
+    if (_balance < 0) return 'In credit ${rupees(-_balance)}';
     return '';
   }
-
-  static String _fmtAmt(double v) =>
-      v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(2);
 
   Widget _detailsGroup(Client c) {
     final recallLine = _recallLine();

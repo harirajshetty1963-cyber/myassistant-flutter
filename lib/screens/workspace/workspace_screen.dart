@@ -1012,11 +1012,18 @@ class _DueRow extends StatelessWidget {
                     TextStyle(color: Neon.textHi, fontSize: 14, height: 1.3)),
           ),
           const SizedBox(width: 8),
-          Text(trailing,
-              style: TextStyle(
-                  color: Neon.textLo,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600)),
+          // A person's full name can be long: it never pushes the task out.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 110),
+            child: Text(trailing,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                    color: Neon.textLo,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600)),
+          ),
         ]),
       );
 }

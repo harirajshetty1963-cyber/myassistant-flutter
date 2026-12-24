@@ -18,6 +18,7 @@ import '../../services/listing_service.dart';
 import '../../services/persona.dart';
 import '../../services/pro_words.dart';
 import '../clinic/clinic_settings_screen.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  YOUR PUBLIC PAGE — a doctor's clinic, an advocate's chambers or a
@@ -602,7 +603,7 @@ class _StatusCard extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: Neon.success, padding: const EdgeInsets.symmetric(vertical: 13)),
+              style: FilledButton.styleFrom(backgroundBuilder: ownFill, backgroundColor: Neon.success, padding: const EdgeInsets.symmetric(vertical: 13)),
               onPressed: busy ? null : onPublish,
               icon: const Icon(Icons.campaign_rounded),
               label: Text(busy ? 'Processing…' : 'Go Public'),

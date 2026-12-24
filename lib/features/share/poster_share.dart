@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/log.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// What the phone said to "send this picture to WhatsApp"
 /// (android PosterShareBridge.shareImageTo).
@@ -275,6 +276,7 @@ class _WhatsAppShareButtonState extends State<WhatsAppShareButton> {
     }
     return FilledButton.icon(
       style: FilledButton.styleFrom(
+        backgroundBuilder: ownFill,
         backgroundColor: WhatsAppShareButton.green,
         foregroundColor: Colors.white,
         minimumSize: const Size(48, 48),

@@ -9,6 +9,7 @@ import '../../services/app_feedback.dart';
 import '../../services/clinic_service.dart';
 import '../../services/pro_words.dart';
 import '../../services/persona.dart';
+import 'package:myassistant/models/clinic.dart' show rupees;
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  CLINIC SHEETS — the three things a doctor does between patients.
@@ -466,7 +467,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
     }
     HapticFeedback.lightImpact();
     AppFeedback.toast(bal > 0
-        ? '$_name has pending dues of ₹${bal.toStringAsFixed(bal % 1 == 0 ? 0 : 2)}.'
+        ? '$_name has pending dues of ${rupees(bal)}.'
         : '$_name has no pending dues.');
     Navigator.pop(context, true);
   }

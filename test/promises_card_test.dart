@@ -73,7 +73,7 @@ void main() {
     expect(find.text('Pay Meena back'), findsOneWidget);
     expect(find.text('Overdue'), findsOneWidget);
     expect(find.text('Send the quote'), findsOneWidget);
-    expect(find.text('To Ravi · Due tomorrow'), findsOneWidget);
+    expect(find.text('Due tomorrow · To Ravi'), findsOneWidget);
     expect(find.text('Due Sat 19 Dec'), findsOneWidget);
     expect(find.text('Call the bank'), findsNothing, reason: 'undated last, three shown');
     expect(find.text('+1 more'), findsOneWidget);

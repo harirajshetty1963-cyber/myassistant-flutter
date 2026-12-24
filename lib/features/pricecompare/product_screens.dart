@@ -12,6 +12,7 @@ import 'price_models.dart';
 import 'price_service.dart';
 import 'price_widgets.dart';
 import 'shop_browser.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  PRODUCT COMPARE, AS THE SHOPPING APPS LAY IT OUT (2026-11-07, Manish,
@@ -1058,7 +1059,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(width: 8),
           FilledButton(
             onPressed: () => _setAlert(r),
-            style: FilledButton.styleFrom(backgroundColor: _accent, shape: const StadiumBorder()),
+            style: FilledButton.styleFrom(backgroundBuilder: ownFill, backgroundColor: _accent, shape: const StadiumBorder()),
             child: Text(w == null ? 'Enable' : 'Edit'),
           ),
         ],
@@ -1297,6 +1298,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: FilledButton(
                 onPressed: r == null ? null : () => _setAlert(r),
                 style: FilledButton.styleFrom(
+                  backgroundBuilder: ownFill,
                   backgroundColor: Neon.violet.withValues(alpha: Neon.isDark ? 0.18 : 0.10),
                   // Violet ink on a violet tint in the dark read as grey on
                   // grey: lift it toward white there.
@@ -1316,6 +1318,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: FilledButton(
                 onPressed: link.isEmpty ? null : () => openInShopBrowser(context, link, PriceCategory.shopping),
                 style: FilledButton.styleFrom(
+                  backgroundBuilder: ownFill,
                   backgroundColor: _accent,
                   foregroundColor: Colors.white,
                   // While prices load: a plain, legible "not yet", not a
@@ -1386,7 +1389,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     final v = double.tryParse(c.text);
                     if (v != null && v > 0) Navigator.pop(ctx, v);
                   },
-                  style: FilledButton.styleFrom(backgroundColor: _accent),
+                  style: FilledButton.styleFrom(backgroundBuilder: ownFill, backgroundColor: _accent),
                   child: const Text('Set Alert'),
                 ),
               ),

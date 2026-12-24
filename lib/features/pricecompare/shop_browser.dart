@@ -16,6 +16,7 @@ import 'price_result_screen.dart';
 import 'product_screens.dart';
 import 'price_service.dart';
 import 'price_widgets.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  SHOP IN THE APP (2026-11-07, Manish: "an in-app browser so the other
@@ -923,6 +924,7 @@ class _CompareBar extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: onCompare,
                       style: FilledButton.styleFrom(
+                        backgroundBuilder: ownFill,
                         backgroundColor: _ink,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -937,6 +939,7 @@ class _CompareBar extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: onAsk,
                       style: FilledButton.styleFrom(
+                        backgroundBuilder: ownFill,
                         backgroundColor: const Color(0xFF5B5BF0),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),

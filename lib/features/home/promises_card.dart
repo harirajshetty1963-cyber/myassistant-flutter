@@ -272,7 +272,7 @@ class _PromisesCardState extends State<PromisesCard> {
     final title = prefix != null && p.text.startsWith(prefix) ? p.text.substring(prefix.length) : p.text;
     final due = PromisesCard.dueText(p, now);
     final overdue = due == 'Overdue';
-    final meta = [if (who != null) 'To $who', if (due != null) due].join(' · ');
+    final meta = [if (due != null) due, if (who != null) 'To $who'].join(' · ');
     final busy = _busy.contains(p);
     return Semantics(
       container: true,

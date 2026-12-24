@@ -51,6 +51,7 @@ import 'my_assistant_banner.dart';
 import 'connect_card.dart';
 import '../../screens/connect/assistants_screen.dart';
 import '../../screens/workspace/workspace_screen.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// A button's background work failed: logged, and said in a toast (there is
 /// no screen context down here).
@@ -1156,6 +1157,7 @@ class _HomeFeedViewState extends State<HomeFeedView> {
           : Icon(a.icon ?? Icons.arrow_forward_rounded, size: 18),
       label: Text(a.label),
       style: FilledButton.styleFrom(
+        backgroundBuilder: onBrand ? ownFill : null,
         backgroundColor: bg,
         foregroundColor: fg,
         disabledBackgroundColor: bg.withValues(alpha: 0.6),

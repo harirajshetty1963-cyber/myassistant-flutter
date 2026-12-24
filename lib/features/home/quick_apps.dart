@@ -9,6 +9,7 @@ import '../../design/motion.dart';
 import '../../design/neon_tokens.dart';
 import '../../design/neon_widgets.dart' show NeonLoader;
 import 'quick_app_store.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// QUICK APPS (2026-11-08): the apps people open most, one tap away on
 /// Home — where the "Order and shop" banners used to be. Each opens the
@@ -265,6 +266,7 @@ Future<void> _notInstalled(BuildContext context, QuickApp a, Widget icon) {
               width: double.infinity,
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
+                  backgroundBuilder: ownFill,
                   backgroundColor: Neon.cyan,
                   foregroundColor: Neon.cyanInk,
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -571,6 +573,7 @@ Future<void> _editSection(BuildContext context, String section, String title,
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(
+                      backgroundBuilder: ownFill,
                       backgroundColor: Neon.cyan,
                       foregroundColor: Neon.cyanInk,
                       padding: const EdgeInsets.symmetric(vertical: 14),

@@ -13,6 +13,7 @@ import '../../services/api_service.dart';
 import '../../services/app_feedback.dart';
 import '../../services/auth_service.dart';
 import '../../services/listing_service.dart';
+import 'package:myassistant/models/clinic.dart' show rupees;
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  PROFESSIONALS NEAR YOU — doctors, advocates and businesses on
@@ -492,7 +493,7 @@ class _ProDetailScreenState extends State<ProDetailScreen> {
                       if (c.qualification.isNotEmpty) _fact(Icons.school_rounded, 'Qualification', c.qualification),
                       if (c.regNo.isNotEmpty) _fact(Icons.verified_user_rounded, c.persona == 'advocate' ? 'Enrolment No.' : 'Registration No.', c.regNo),
                       if (c.hours.isNotEmpty) _fact(Icons.schedule_rounded, 'Timings', c.hours),
-                      if (c.fee > 0 && c.persona == 'doctor') _fact(Icons.currency_rupee_rounded, 'Consultation', '₹${c.fee.round()}'),
+                      if (c.fee > 0 && c.persona == 'doctor') _fact(Icons.currency_rupee_rounded, 'Consultation', rupees(c.fee.toDouble())),
                       if (c.languages.isNotEmpty) _fact(Icons.translate_rounded, 'Languages', c.languages),
                       _fact(Icons.place_rounded, 'Address', [c.address, c.where].where((s) => s.isNotEmpty).join(', ')),
                     ]),

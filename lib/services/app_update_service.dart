@@ -20,6 +20,7 @@ import '../design/motion.dart';
 import '../design/neon_tokens.dart';
 import '../models/remote_config.dart';
 import 'api_service.dart';
+import 'package:myassistant/design/own_fill.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────
 ///  SELF-UPDATE — the app is its own distribution channel while it is
@@ -813,6 +814,7 @@ class _UpdateSheetState extends State<_UpdateSheet> {
                     FilledButton.icon(
                       onPressed: _update,
                       style: FilledButton.styleFrom(
+                          backgroundBuilder: ownFill,
                           backgroundColor: Neon.textHi,
                           foregroundColor: Neon.onInk),
                       icon: const Icon(Icons.download_rounded, size: 18),
