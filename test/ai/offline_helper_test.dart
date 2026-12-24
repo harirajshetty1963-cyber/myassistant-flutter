@@ -130,6 +130,46 @@ void main() {
     });
   });
 
+  // Tuesday 15 December 2026, 2 PM.
+  group('the right day and time, or none (2026-12-24)', () {
+    test('weekdays and the day after tomorrow', () async {
+      await helper.tryAnswer('remind me to call Ravi on Friday at 5 pm');
+      await helper.tryAnswer('remind me to pay rent day after tomorrow at 9 am');
+      await helper.tryAnswer('remind me to stretch on Tuesday at 10 am');
+      expect(reminders[0], ('Call Ravi', DateTime(2026, 12, 18, 17)));
+      expect(reminders[1], ('Pay rent', DateTime(2026, 12, 17, 9)));
+      expect(reminders[2].$2, DateTime(2026, 12, 22, 10), reason: 'today at 10 is over');
+    });
+
+    test('a number of people is not the time', () async {
+      await helper.tryAnswer('remind me to book a table for 2 at 8 pm');
+      expect(reminders.single, ('Book a table for 2', DateTime(2026, 12, 15, 20)));
+    });
+
+    test('repeats and dates are said to be beyond it, never set wrongly', () async {
+      for (final s in ['remind me every day at 9 am to walk', 'remind me on 25 December at 9 am to call mom',
+          'remind me to pay on the 5th at 10 am']) {
+        expect(await helper.tryAnswer(s), OfflineHelper.beyondLine, reason: s);
+      }
+      expect(reminders, isEmpty);
+      expect(await helper.tryAnswer('set an alarm for 6 am on Friday'), contains('next 24 hours'));
+      expect(alarms, isEmpty);
+    });
+
+    test('"may" the verb is not the month', () async {
+      await helper.tryAnswer('remind me that I may leave at 5 pm');
+      expect(reminders, hasLength(1));
+    });
+
+    test('a question naming an everyday word opens nothing', () async {
+      for (final s in ['which phone is best under 20000', 'my contacts are missing', 'why is Swiggy so slow']) {
+        expect(await helper.tryAnswer(s), isNull, reason: s);
+      }
+      expect(opened, isEmpty);
+      expect(await helper.tryAnswer('open camera'), 'Opening Camera.');
+    });
+  });
+
   group('alarm, timer, torch', () {
     test('alarm', () async {
       expect(await helper.tryAnswer('set an alarm for 6 am'), 'Your alarm is set for 6:00 AM tomorrow.');

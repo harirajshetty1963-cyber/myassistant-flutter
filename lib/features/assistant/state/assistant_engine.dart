@@ -1354,6 +1354,8 @@ class AssistantEngine extends ChangeNotifier {
     _sayEpoch++;
     greetingPlaying = false;
     unawaited(GreetingVoice.instance.stopOnCall());
+    // Lines said by the phone's own voice have no speech stream to cancel.
+    PhoneVoice.stop().ignore();
     _notes.clear();
     if (was) {
       AppLog.add('voice', 'conversation ends');
@@ -1774,7 +1776,7 @@ class AssistantEngine extends ChangeNotifier {
       // A NEW QUESTION RETIRES THE LAST ANSWER'S CARDS, as a cascade turn
       // does.
       _clearAnswerCards();
-      pendingConfirmation = null;
+      _retireConfirmation(text);
       _maybeAskLocationFor(text);
     }
     if (delta != null && startMs != null && endMs != null) {
@@ -2215,7 +2217,7 @@ class AssistantEngine extends ChangeNotifier {
       // moves on from, a question still on screen). The news and schedule
       // panels stay: the owner dismisses those.
       _clearAnswerCards();
-      pendingConfirmation = null;
+      _retireConfirmation(words);
       transcript.add(TranscriptEntry(TranscriptRole.user, words));
       _captionLine('you', words);
       _maybeAskLocationFor(words);
@@ -2561,12 +2563,30 @@ class AssistantEngine extends ChangeNotifier {
   /// conversation, so nothing of the previous account runs behind the
   /// login screen.
   Future<void> _onSignedOut() async {
+    _forgetPerson();
     try {
       await leaveConversation();
     } catch (_) {}
     _brainMade?.reset();
     resetGreeting();
     _sessionUid = null;
+  }
+
+  /// Everything on screen or in memory that belongs to the person who just
+  /// left: a draft, a picture, the day's plan, a text waiting to be sent.
+  /// The engine outlives the account, so the next one saw them (2026-12-24).
+  void _forgetPerson() {
+    _pendingSms = null;
+    _localCallFlow = false;
+    transcript.clear();
+    partial = '';
+    scheduleItems = const [];
+    newsItems = const [];
+    newsTopic = '';
+    _closedNews = const [];
+    _closedNewsTopic = '';
+    AssistantRole.current.value = null;
+    _resetTurn();
   }
 
   Future<void> ensureFreshSession() async {
@@ -2578,6 +2598,7 @@ class AssistantEngine extends ChangeNotifier {
     }
     AppLog.add('engine', 'account changed — a new conversation');
     _sessionUid = uid;
+    _forgetPerson();
     await leaveConversation();
     _brainMade?.reset();
     resetGreeting();
@@ -2790,6 +2811,30 @@ class AssistantEngine extends ChangeNotifier {
 
   /// The SMS waiting on the confirmation card (SEC-H5).
   ({String to, String who, String message})? _pendingSms;
+
+  static final _saidNo = RegExp(
+      r"^(?:no|nope|cancel|stop|don'?t|do not|never mind|nahi|mat|beda)\b",
+      caseSensitive: false);
+
+  /// New words from the owner retire the question on screen, except an SMS
+  /// waiting for its tap: "yes, send it" used to take the card away, so
+  /// nothing was sent and nothing was left to tap (2026-12-24). A spoken no
+  /// drops it; only the tap ever sends it.
+  @visibleForTesting
+  void debugRetireConfirmation(String words) => _retireConfirmation(words);
+
+  @visibleForTesting
+  void debugForgetPerson() => _forgetPerson();
+
+  void _retireConfirmation(String words) {
+    if (_pendingSms != null &&
+        pendingConfirmation?.action == 'send_sms' &&
+        !_saidNo.hasMatch(words.trim())) {
+      return;
+    }
+    _pendingSms = null;
+    pendingConfirmation = null;
+  }
 
   /// Why the assistant may not text [to] at all, or null when it may:
   /// short codes and premium-rate numbers are refused outright (SEC-H5).
@@ -3040,7 +3085,8 @@ class AssistantEngine extends ChangeNotifier {
               '[SYSTEM] The text to $who is on a confirmation card with the '
               'number and the full message. It has NOT been sent and is sent '
               'only if I tap to confirm. Ask me in ONE short sentence to check '
-              'it and confirm; do not say it was sent.');
+              'it and tap to confirm. If I only say yes, ask me to tap the '
+              'card; do not say it was sent.');
         }
         break;
 

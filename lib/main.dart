@@ -12,6 +12,7 @@ import 'ai/config.dart' show AiConfigStore;
 import 'services/overlay_bridge.dart';
 import 'core/build_error_note.dart';
 import 'core/bundled_fonts.dart';
+import 'core/store_build.dart';
 import 'design/accent_controller.dart';
 import 'design/motion.dart';
 import 'design/theme_controller.dart';
@@ -23,6 +24,7 @@ import 'services/phone_verify_service.dart';
 import 'screens/lock_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/api_service.dart';
+import 'features/wallet/play_billing.dart';
 import 'features/wallet/wallet_service.dart';
 import 'features/wallet/wallet_screen.dart' show WalletNav;
 import 'services/screen_awake.dart';
@@ -68,6 +70,13 @@ Future<void> main() async {
   AuthService.instance.onSignIn(() async {
     await AiConfigStore.instance.refresh();
   });
+  // A Google Play payment that was never credited is picked up at sign-in.
+  if (kPlayStoreBuild) {
+    AuthService.instance.onSignIn(() async {
+      final uid = AuthService.instance.user?.id;
+      if (uid != null) await PlayBilling.instance.recover(userId: uid);
+    });
+  }
   AuthService.instance.onSignOut(() async => AiConfigStore.instance.clear());
   // The next account starts clean, and an ended session returns to the
   // sign-in screen instead of leaving a dead screen on top of it.

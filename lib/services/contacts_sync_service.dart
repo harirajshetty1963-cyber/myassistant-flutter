@@ -19,7 +19,7 @@ class ContactsSyncService {
   ContactsSyncService._();
   static final ContactsSyncService instance = ContactsSyncService._();
 
-  static const _lastSyncKey = 'contacts_last_sync_ms';
+  static const lastSyncKey = 'contacts_last_sync_ms';
 
   /// Re-sync at most this often. The address book changes rarely, and a
   /// sync on every launch would be a lot of data for no new information.
@@ -34,7 +34,7 @@ class ContactsSyncService {
     _running = true;
     try {
       final prefs = await SharedPreferences.getInstance();
-      final last = prefs.getInt(_lastSyncKey) ?? 0;
+      final last = prefs.getInt(lastSyncKey) ?? 0;
       final due = DateTime.now().millisecondsSinceEpoch - last > _minInterval.inMilliseconds;
       if (!force && !due) return;
       // Nothing leaves the phone until the user agreed on the disclosure
@@ -70,7 +70,7 @@ class ContactsSyncService {
           method: 'POST', body: {'contacts': payload});
       if (r != null) {
         await prefs.setInt(
-            _lastSyncKey, DateTime.now().millisecondsSinceEpoch);
+            lastSyncKey, DateTime.now().millisecondsSinceEpoch);
         AppLog.add('contacts', 'synced ${r['stored'] ?? 0} numbers');
       }
     } catch (e) {

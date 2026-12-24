@@ -2,11 +2,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/calendar/calendar_service.dart';
 import '../features/cashback/cashback_service.dart';
+import '../features/jyotish/today_horoscope.dart';
 import '../features/wallet/wallet_service.dart';
 import '../features/pricecompare/price_service.dart';
 import 'assistant_identity.dart';
 import 'avatar_message_service.dart';
+import 'call_notes_service.dart';
+import 'contacts_consent.dart';
+import 'contacts_sync_service.dart';
+import 'notification_service.dart';
 import 'phone_verify_service.dart';
+import 'privacy_prefs_service.dart';
+import 'turn_audio_uploader.dart';
 
 /// WHAT SIGNING OUT LEAVES BEHIND (launch readiness, 2026-11-25).
 ///
@@ -38,6 +45,14 @@ class SignOutCleanup {
     'price_compare.watches.v1',
     'cal_extras_v1', // CalendarService: saved festival and holiday windows
     PhoneGateSkip.prefKey, // the testing skip of number verification
+    // Consent is a person's, not the phone's (2026-12-24): the next account
+    // is asked itself before its contacts or call recordings are uploaded.
+    ContactsConsent.prefsKey,
+    ContactsSyncService.lastSyncKey,
+    PrivacyPrefsService.prefsKey,
+    CallNotesService.prefsKey,
+    'jyotish.today.v1', // TodayHoroscope: from their birth details
+    'call_notes_intro_v1', // home_shell: the call notes introduction
   ];
 
   /// What is held in memory for the signed-in account and shown on Home:
@@ -48,6 +63,10 @@ class SignOutCleanup {
   static void forgetAccountCaches() {
     CashbackService.instance.reset();
     WalletService.instance.reset();
+    PrivacyPrefsService.instance.reset();
+    TurnAudioUploader.forgetAccount();
+    CallNotesService.instance.forgetAccount();
+    TodayHoroscopeService.instance.reset();
   }
 
   static Future<void> run() async {
@@ -64,6 +83,8 @@ class SignOutCleanup {
     forgetAccountCaches();
     PhoneGateSkip.active.value = false;
     CalendarService.reset();
+    // Their reminders stop ringing here; the server still has them.
+    await ReminderNotifications.instance.forgetAccount();
     // Back to the root, where AuthGate shows the sign-in screen.
     try {
       AvatarMessageService.navigatorKey.currentState?.popUntil((r) => r.isFirst);

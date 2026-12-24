@@ -21,11 +21,23 @@ class CallNotesService extends ChangeNotifier {
   static final CallNotesService instance = CallNotesService._();
 
   static const _ch = MethodChannel('hari/callrec');
-  static const _prefsKey = 'call_analysis_enabled_v1';
+  static const prefsKey = 'call_analysis_enabled_v1';
 
   bool analysisEnabled = false;
   List<Map<String, dynamic>> recent = const [];
   bool _started = false;
+  int _account = 0; // an answer for an account that has left is dropped
+
+  /// The account left: its consent to call analysis is not the next one's.
+  /// The next [start] reads the new account's own answer.
+  void forgetAccount() {
+    _account++;
+    _started = false;
+    analysisEnabled = false;
+    recent = const [];
+    BackgroundScan.setEnabled(false).ignore();
+    notifyListeners();
+  }
 
   void start() {
     if (_started) return;
@@ -34,16 +46,18 @@ class CallNotesService extends ChangeNotifier {
   }
 
   Future<void> _hydrate() async {
+    final account = _account;
     try {
       final prefs = await SharedPreferences.getInstance();
-      final cached = prefs.getBool(_prefsKey);
-      if (cached != null) {
+      final cached = prefs.getBool(prefsKey);
+      if (cached != null && account == _account) {
         analysisEnabled = cached;
         notifyListeners();
       }
     } catch (_) {}
     try {
       final r = await ApiService.getJson('/calls/analysis');
+      if (account != _account) return;
       if (r != null) {
         analysisEnabled = r['enabled'] == true;
         notifyListeners();
@@ -65,7 +79,7 @@ class CallNotesService extends ChangeNotifier {
     analysisEnabled = r['enabled'] == true;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefsKey, analysisEnabled);
+      await prefs.setBool(prefsKey, analysisEnabled);
     } catch (_) {}
     if (analysisEnabled) CallRecordingWatcher.instance.start();
     await BackgroundScan.setEnabled(analysisEnabled);

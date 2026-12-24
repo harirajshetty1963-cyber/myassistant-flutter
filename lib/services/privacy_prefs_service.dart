@@ -28,7 +28,7 @@ class PrivacyPrefsService extends ChangeNotifier {
 
   /// The wording the user was shown. The server stores it with the choice.
   static const noticeVersion = 'help-improve-v1';
-  static const _prefsKey = 'help_improve_v1';
+  static const prefsKey = 'help_improve_v1';
 
   @visibleForTesting
   static JsonTransport transport = apiTransport;
@@ -45,17 +45,51 @@ class PrivacyPrefsService extends ChangeNotifier {
 
   bool get isOn => effective ?? helpImprove == true;
 
+  Future<void>? _loading;
+  DateTime? _triedAt;
+
+  /// [load] for a caller that only needs the answer to be known: one request
+  /// at a time, and at most one a minute while the server cannot be reached.
+  Future<void> loadOnce() {
+    final running = _loading;
+    if (running != null) return running;
+    final t = _triedAt;
+    if (loaded || (t != null && DateTime.now().difference(t) < const Duration(minutes: 1))) {
+      return Future.value();
+    }
+    _triedAt = DateTime.now();
+    return _loading = load().whenComplete(() => _loading = null);
+  }
+
+  /// Counts accounts, so an answer that arrives after its account has left
+  /// is dropped.
+  int _account = 0;
+
+  /// The account left: its choice is not the next person's.
+  void reset() {
+    _account++;
+    helpImprove = null;
+    effective = null;
+    ask = false;
+    recordingDays = 14;
+    loaded = false;
+    _triedAt = null;
+    _loading = null;
+    notifyListeners();
+  }
+
   Future<void> load() async {
+    final account = _account;
     // The last known answer paints the switch at once.
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.containsKey(_prefsKey)) {
-        helpImprove = prefs.getBool(_prefsKey);
+      if (prefs.containsKey(prefsKey)) {
+        helpImprove = prefs.getBool(prefsKey);
         notifyListeners();
       }
     } catch (_) {}
     final r = await transport('GET', '/privacy/prefs');
-    if (r == null) return;
+    if (r == null || account != _account) return;
     final v = r['helpImprove'];
     helpImprove = v is bool ? v : null;
     effective = r['effective'] is bool ? r['effective'] as bool : null;
@@ -91,18 +125,13 @@ class PrivacyPrefsService extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       if (helpImprove == null) {
-        await prefs.remove(_prefsKey);
+        await prefs.remove(prefsKey);
       } else {
-        await prefs.setBool(_prefsKey, helpImprove!);
+        await prefs.setBool(prefsKey, helpImprove!);
       }
     } catch (_) {}
   }
 
   @visibleForTesting
-  void resetForTest() {
-    helpImprove = null;
-    ask = false;
-    recordingDays = 14;
-    loaded = false;
-  }
+  void resetForTest() => reset();
 }

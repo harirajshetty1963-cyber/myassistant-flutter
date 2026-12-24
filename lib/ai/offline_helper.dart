@@ -124,11 +124,20 @@ class OfflineHelper {
       r'^(?:please |can you |could you |hey )?(?:open|launch|start|run|show me|go to|kholo|khol do|tere|open maadi|open madi)\s+(?:the |my )?(.+?)(?:\s+app(?:lication)?)?(?:\s+(?:please|kholo|khol do|maadi|madi))?$');
   static final _openAfter = RegExp(r'^(.+?)\s+(?:open karo|kholo|khol do|open maadi|open madi|tere)$');
 
+  static final _question = RegExp(
+      r"^(?:what|which|who|whose|when|where|why|how|is|are|was|were|do|does|did|should|tell me|explain|kya|kaun|kaise|kyun)\b");
+  static const _everyday = {
+    'maps', 'camera', 'gallery', 'photos', 'calculator', 'calendar', 'clock',
+    'settings', 'contacts', 'phone', 'messages', 'google', 'files', 'whats', 'fb', 'yt',
+  };
+
   Future<String?> _open(String t) async {
     var name = (_openWords.firstMatch(t) ?? _openAfter.firstMatch(t))?.group(1)?.trim();
-    // The app named anywhere in what was said ("order food on Swiggy").
-    if (name == null) {
-      for (final k in knownApps.keys) {
+    // The app named anywhere in what was said ("order food on Swiggy"). Not
+    // in a question, and not a name that is also an everyday word: "which
+    // phone is best" used to open the dialler (2026-12-24).
+    if (name == null && !_question.hasMatch(t)) {
+      for (final k in knownApps.keys.where((k) => !_everyday.contains(k))) {
         if (RegExp('\\b${RegExp.escape(k)}\\b').hasMatch(t)) {
           name = k;
           break;
@@ -182,8 +191,11 @@ class OfflineHelper {
       if (inMatch.group(1)!.startsWith('half')) return now.add(const Duration(minutes: 30));
       return now.add(unit.startsWith('h') ? Duration(hours: n) : Duration(minutes: n));
     }
-    final m = RegExp(r'\b(?:at|by|for)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a m|p m)?\b').firstMatch(t) ??
-        RegExp(r'\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a m|p m)\b').firstMatch(t);
+    // A time with am or pm first, then "at 5"; "for 2" last, because it is
+    // as often a number of people ("a table for 2 at 8 pm").
+    final m = RegExp(r'\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a m|p m)\b').firstMatch(t) ??
+        RegExp(r'\b(?:at|by)\s+(\d{1,2})(?:[:.](\d{2}))?()\b').firstMatch(t) ??
+        RegExp(r'\bfor\s+(\d{1,2})(?:[:.](\d{2}))?()\b').firstMatch(t);
     if (m == null) return null;
     var hour = int.parse(m.group(1)!);
     final minute = int.tryParse(m.group(2) ?? '') ?? 0;
@@ -194,6 +206,17 @@ class OfflineHelper {
     final evening = RegExp(r'\b(tonight|evening|night)\b').hasMatch(t);
     if (ampm.isEmpty && evening && hour < 12) hour += 12;
     var at = DateTime(now.year, now.month, now.day, hour, minute);
+    if (RegExp(r'\bday after tomorrow\b').hasMatch(t)) {
+      return DateTime(now.year, now.month, now.day + 2, hour, minute);
+    }
+    final named = _weekday.firstMatch(t);
+    if (named != null) {
+      // The coming one: today only when the time is still ahead.
+      final day = _days.indexWhere((d) => d.toLowerCase() == named.group(1)) + 1;
+      final ahead = (day - now.weekday) % 7;
+      at = DateTime(now.year, now.month, now.day + ahead, hour, minute);
+      return at.isAfter(now) ? at : DateTime(now.year, now.month, now.day + 7, hour, minute);
+    }
     final tomorrow = RegExp(r'\btomorrow\b').hasMatch(t);
     if (tomorrow) {
       at = at.add(const Duration(days: 1));
@@ -208,6 +231,20 @@ class OfflineHelper {
     return at;
   }
 
+  static final _weekday = RegExp(
+      r'\b(?:on |this |next |coming )?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b');
+
+  /// A repeat or a calendar date, which these plain rules cannot set. Said
+  /// so, instead of a reminder on the wrong day.
+  static final _beyond = RegExp(
+      r'\b(?:every|everyday|daily|weekly|monthly|yearly|weekdays?|weekends?|next (?:week|month|year)|'
+      r'january|february|march|april|june|july|august|september|october|november|december|'
+      r'jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|may \d{1,2}|\d{1,2}(?:st|nd|rd|th)?(?: of)? may|'
+      r'\d{1,2}(?:st|nd|rd|th)|\d{1,2}/\d{1,2})\b');
+  static const beyondLine =
+      'I can only set reminders for today, tomorrow or a day of the coming week right now. '
+      'Please try again a little later for a date or a repeating reminder.';
+
   static int _count(String s) => switch (s) { 'a' || 'an' || 'one' => 1, _ => int.tryParse(s) ?? 1 };
 
   String _spokenTime(DateTime at) {
@@ -217,7 +254,11 @@ class OfflineHelper {
     final clock = '$h:$mm ${at.hour < 12 ? 'AM' : 'PM'}';
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(at.year, at.month, at.day).difference(today).inDays;
-    return day == 0 ? '$clock today' : day == 1 ? '$clock tomorrow' : '$clock on ${at.day}/${at.month}';
+    return day == 0
+        ? '$clock today'
+        : day == 1
+            ? '$clock tomorrow'
+            : '$clock on ${_days[at.weekday - 1]}, ${at.day} ${_months[at.month - 1]}';
   }
 
   // ------------------------------------------------------------ reminders
@@ -227,13 +268,16 @@ class OfflineHelper {
 
   Future<String?> _reminder(String t, String original) async {
     if (!_remindWords.hasMatch(t) && !t.contains('remind me')) return null;
+    if (_beyond.hasMatch(t)) return beyondLine;
     final at = _when(t);
     var what = t
         .replaceFirst(_remindWords, '')
         .replaceAll(RegExp(r'\b(?:in \d+|in an?|in one|in half an?) (?:minute|minutes|min|mins|hour|hours|hr|hrs)\b'), '')
-        .replaceAll(RegExp(r'\b(?:at|by|for)\s+\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a m|p m)?\b'), '')
+        .replaceAll(RegExp(r'\b(?:at|by|for)\s+\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a m|p m)\b'), '')
+        .replaceAll(RegExp(r'\b(?:at|by)\s+\d{1,2}(?:[:.]\d{2})?\b'), '')
         .replaceAll(RegExp(r'\b\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a m|p m)\b'), '')
-        .replaceAll(RegExp(r'\b(?:today|tomorrow|tonight|this evening|in the evening|in the morning)\b'), '')
+        .replaceAll(RegExp(r'\b(?:today|day after tomorrow|tomorrow|tonight|this evening|in the evening|in the morning)\b'), '')
+        .replaceAll(_weekday, '')
         .replaceFirst(RegExp(r'^\s*(?:to|for|about|that)\s+'), '')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
@@ -266,6 +310,10 @@ class OfflineHelper {
   Future<String?> _alarm(String t) async {
     if (!RegExp(r'\b(?:set (?:an |the )?alarm|wake me(?: up)?|alarm (?:for|at))\b').hasMatch(t)) return null;
     final at = _when(t);
+    // The phone's clock takes a time, not a day.
+    if (_beyond.hasMatch(t) || (at != null && at.difference(_now()) > const Duration(hours: 24))) {
+      return 'I can only set an alarm for the next 24 hours right now. Please try again a little later for another day.';
+    }
     if (at == null) return 'Please tell me the time for the alarm, for example: set an alarm for 6 am.';
     final ok = await actions.setAlarm(at.hour, at.minute).catchError((Object _) => false);
     return ok ? 'Your alarm is set for ${_spokenTime(at)}.' : 'I could not open the clock to set the alarm.';

@@ -39,4 +39,24 @@ void main() {
     expect(engine.pendingConfirmation, isNull);
     expect(sent, isEmpty);
   });
+
+  // 2026-12-24: "yes, send it" took the card away without sending anything.
+  test('words keep the card on screen; a spoken no drops it; neither sends', () async {
+    final sent = <Object?>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('hari/sms'), (c) async {
+      sent.add(c.arguments);
+      return true;
+    });
+    final engine = AssistantEngine.instance;
+    engine.debugUse(brain: FakeBrain());
+    engine.debugHandleEvent({'type': 'send_sms', 'to': '+91 98765 43210', 'name': 'Ravi', 'message': 'Hello'});
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    engine.debugRetireConfirmation('Yes, send it');
+    expect(engine.pendingConfirmation?.action, 'send_sms');
+    engine.debugRetireConfirmation('No, cancel that');
+    expect(engine.pendingConfirmation, isNull);
+    await engine.confirm(true);
+    expect(sent, isEmpty, reason: 'a dropped text can never be sent later');
+  });
 }

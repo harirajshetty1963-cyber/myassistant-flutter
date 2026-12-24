@@ -16,9 +16,11 @@ import '../../services/api_service.dart';
 /// billing/play.js). The account id rides along as Play's obfuscated
 /// account id, so a token cannot be redeemed by another account.
 ///
-/// A purchase that is still unconfirmed when the app closes (a pending UPI
-/// payment, a lost connection) is delivered again on the next listen, and
-/// the server's answer is idempotent, so nothing is lost or doubled.
+/// A purchase still unconfirmed when the app closes (a pending UPI payment,
+/// a lost connection) is NOT delivered again by itself on Android: Play has
+/// to be asked ([recover], 2026-12-24). The app asks at sign-in, when the
+/// wallet opens and when it returns to the wallet. The server's answer is
+/// idempotent, so nothing is lost or doubled.
 class PlayBilling {
   PlayBilling._();
   static final PlayBilling instance = PlayBilling._();
@@ -35,9 +37,28 @@ class PlayBilling {
 
   StreamSubscription<List<PurchaseDetails>>? _sub;
   Completer<String?>? _waiting;
+  String? _waitingSku;
+  DateTime? _recoveredAt;
 
-  /// Starts listening for purchase updates (and redelivered unfinished
-  /// ones). Safe to call more than once.
+  /// Asks Play for purchases that were paid but never credited; they arrive
+  /// as `restored` and are sent to the server. Quiet, and at most once every
+  /// 30 seconds.
+  Future<void> recover({required int userId, DateTime? now}) async {
+    final t = now ?? DateTime.now();
+    final last = _recoveredAt;
+    if (_waiting != null || (last != null && t.difference(last) < const Duration(seconds: 30))) return;
+    _recoveredAt = t;
+    try {
+      final iap = store();
+      if (!await iap.isAvailable()) return;
+      listen();
+      await iap.restorePurchases(applicationUserName: '$userId');
+    } catch (e) {
+      AppLog.add('play', 'recover: $e');
+    }
+  }
+
+  /// Starts listening for purchase updates. Safe to call more than once.
   void listen() {
     if (_sub != null) return;
     try {
@@ -63,6 +84,7 @@ class PlayBilling {
       }
       listen();
       final waiting = _waiting = Completer<String?>();
+      _waitingSku = sku;
       final started = await iap.buyConsumable(
         purchaseParam: PurchaseParam(
             productDetails: r.productDetails.first,
@@ -72,7 +94,10 @@ class PlayBilling {
       );
       if (!started) {
         _waiting = null;
-        return 'The purchase could not be started. Please try again.';
+        // Often an earlier purchase of the same pack that was never credited.
+        _recoveredAt = null;
+        unawaited(recover(userId: userId));
+        return 'The purchase could not be started. Please try again in a moment.';
       }
       return await waiting.future.timeout(const Duration(minutes: 10),
           onTimeout: () => 'Your purchase is still being confirmed. Your credits appear in the wallet as soon as Google Play confirms it.');
@@ -81,6 +106,7 @@ class PlayBilling {
       return 'The purchase could not be completed. Please try again.';
     } finally {
       _waiting = null;
+      _waitingSku = null;
     }
   }
 
@@ -101,8 +127,12 @@ class PlayBilling {
           AppLog.add('play', '${p.productID} error: ${p.error?.code}');
           _finish('The purchase could not be completed. Please try again.');
         case PurchaseStatus.purchased:
+          final said = await redeem(p);
+          // An earlier pending payment can complete during another purchase.
+          if (_waitingSku == null || _waitingSku == p.productID) _finish(said);
         case PurchaseStatus.restored:
-          _finish(await redeem(p));
+          final said = await redeem(p);
+          if (said != null) AppLog.add('play', '${p.productID} still open: $said');
       }
     }
   }

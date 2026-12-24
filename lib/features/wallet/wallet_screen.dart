@@ -137,8 +137,16 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
       PlayBilling.instance.onCredited = () {
         if (mounted) _load();
       };
-      PlayBilling.instance.listen();
+      _recoverPlay();
     }
+  }
+
+  /// Paid on Google Play but never credited (the app closed, no network, a
+  /// UPI payment that completed later): ask Play for it.
+  void _recoverPlay() {
+    PlayBilling.instance.listen();
+    final uid = AuthService.instance.user?.id;
+    if (uid != null) unawaited(PlayBilling.instance.recover(userId: uid));
   }
 
   @override
@@ -151,6 +159,7 @@ class _WalletScreenState extends State<WalletScreen> with WidgetsBindingObserver
   /// confirmed to the server, so look again.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.playBuild) _recoverPlay();
     if (state == AppLifecycleState.resumed && _awaitingPayment) {
       _awaitingPayment = false;
       unawaited(_confirm());

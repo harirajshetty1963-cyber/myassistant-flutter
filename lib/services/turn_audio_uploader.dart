@@ -24,11 +24,20 @@ class TurnAudioUploader {
 
   static const _timeout = Duration(seconds: 25);
 
-  /// Always upload (2026-10-01, owner: pre-release internal testers, record
-  /// every conversation for the admin panel). The server still decides
-  /// whether to keep it (helpImprove policy, default on). A test can
-  /// override this to false.
-  static bool Function() enabled = () => true;
+  /// Only for a person whose "Help improve the assistant" is on, by their
+  /// own choice or the server's policy (2026-12-24). The server never KEPT
+  /// anyone else's audio, but it was still sent, which is not what the
+  /// privacy policy says. Unknown (the choice could not be read) = no.
+  static Future<bool> Function() allowed = _allowed;
+
+  static Future<bool> _allowed() async {
+    final prefs = PrivacyPrefsService.instance;
+    if (!prefs.loaded) await prefs.loadOnce();
+    return prefs.loaded && prefs.isOn;
+  }
+
+  /// Another account on this phone: the last one's answer is not theirs.
+  static void forgetAccount() => _declinedAt = null;
 
   /// One classic-voice turn, recorded (record mode): the microphone's WAV
   /// goes up as the user half; the reply was text, so there is no agent
@@ -57,7 +66,7 @@ class TurnAudioUploader {
   }
 
   static Future<void> send(LiveTurnAudio a) async {
-    if (!enabled()) return;
+    if (!await allowed()) return;
     final user = _join(a.user);
     final agent = _join(a.agent);
     if (user.length < 3200 && agent.length < 3200) return;
@@ -94,9 +103,7 @@ class TurnAudioUploader {
   /// One piece of the whole conversation (SessionTape, 2026-12-20). True
   /// when it needs no retry: stored, declined, or not wanted at all.
   static Future<bool> sendPiece(TapePiece p) async {
-    if (!enabled()) return true;
-    final prefs = PrivacyPrefsService.instance;
-    if (prefs.loaded && !prefs.isOn) return true;
+    if (!await allowed()) return true;
     final d = _declinedAt;
     if (d != null && DateTime.now().difference(d) < const Duration(minutes: 10)) return true;
     try {

@@ -920,10 +920,15 @@ class LiveVoice {
     _ready = ready;
     LiveSessionPort? s;
     final deadline = DateTime.now().add(timeouts.connect);
+    final connecting = _connector.connect(setup, resumeHandle: handle);
     try {
-      s = await _connector
-          .connect(setup, resumeHandle: handle)
-          .timeout(timeouts.connect);
+      s = await connecting.timeout(timeouts.connect, onTimeout: () {
+        // The connection attempt goes on after we stop waiting. A session
+        // that arrives late belongs to nobody and is still billed: close it.
+        unawaited(connecting.then<void>((late) => _closeQuietly(late),
+            onError: (Object _) {}));
+        throw TimeoutException('live connect', timeouts.connect);
+      });
       final session = s;
       _sub = session.messages.listen(
         (m) => _onIn(gen, m),

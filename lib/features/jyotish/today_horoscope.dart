@@ -130,6 +130,18 @@ class TodayHoroscopeService extends ValueNotifier<DailyHoroscope?> {
   Future<void>? _loading;
   DateTime? _lastTry;
 
+  int _account = 0;
+
+  /// The account left: the readings come from its birth details.
+  void reset() {
+    _account++;
+    _restored = false;
+    _lastTry = null;
+    _loading = null;
+    failed.value = false;
+    value = null;
+  }
+
   /// Shows the kept set at once, then fetches when it is from another day
   /// (or every 30 minutes at most while it is missing).
   Future<void> refresh({bool force = false}) {
@@ -138,6 +150,7 @@ class TodayHoroscopeService extends ValueNotifier<DailyHoroscope?> {
   }
 
   Future<void> _refresh(bool force) async {
+    final account = _account;
     if (!_restored) {
       _restored = true;
       try {
@@ -153,6 +166,7 @@ class TodayHoroscopeService extends ValueNotifier<DailyHoroscope?> {
     if (!force && (current || recent)) return;
     _lastTry = DateTime.now();
     final j = await (fetch ?? () => ApiService.getJson('/jyotish/today', timeout: const Duration(seconds: 70)))();
+    if (account != _account) return;
     final got = DailyHoroscope.fromJson(j);
     if (got == null) {
       failed.value = value == null;

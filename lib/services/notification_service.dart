@@ -12,6 +12,7 @@ import '../features/shopping/shop_handoff.dart';
 import '../models/reminder.dart';
 import '../core/log.dart';
 import 'api_service.dart';
+import 'auth_service.dart';
 import 'focus_service.dart';
 
 /// Turns backend reminders into LOCAL notifications, so "remind me to
@@ -355,7 +356,26 @@ class ReminderNotifications {
 
   // ---------------------------------------------------- offline reminders
 
-  static const _offlineKey = 'offline_reminders_v1';
+  static const _offlineBase = 'offline_reminders_v1';
+
+  /// One list per account (2026-12-24): a reminder set offline used to be
+  /// uploaded into whichever account signed in next on this phone.
+  static String get _offlineKey {
+    final uid = AuthService.instance.user?.id;
+    return uid == null ? _offlineBase : '$_offlineBase:$uid';
+  }
+
+  /// The account left this phone: nothing of theirs rings here any more.
+  /// What they set offline waits for them to sign in again.
+  Future<void> forgetAccount() async {
+    synced.value = const [];
+    try {
+      if (!_ready) await init();
+      if (_ready) await _plugin.cancelAll();
+    } catch (e) {
+      AppLog.add('remind', 'could not clear reminders: $e');
+    }
+  }
 
   /// Reminders set while the server could not be reached (the offline
   /// helper, 2026-12-15): kept on the phone, ringing from the phone, and
@@ -363,7 +383,14 @@ class ReminderNotifications {
   Future<List<(String, DateTime)>> offlineReminders() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getStringList(_offlineKey) ?? const [];
+      final key = _offlineKey;
+      // Saved before lists were per account: the person using the app now.
+      final old = prefs.getStringList(_offlineBase);
+      if (old != null && key != _offlineBase) {
+        await prefs.setStringList(key, [...?prefs.getStringList(key), ...old]);
+        await prefs.remove(_offlineBase);
+      }
+      final raw = prefs.getStringList(key) ?? const [];
       return [
         for (final r in raw)
           if (jsonDecode(r) case {'text': final String t, 'at': final int at})
